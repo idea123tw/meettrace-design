@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-43 草稿文件也能分享</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; width:560px; }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .modal { width:500px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); }
+  .alert { display:flex; gap:8px; padding:10px 12px; border-radius:8px; background:var(--warn-soft); color:#7c4a03; border:1px solid #f5d9a8; margin:8px 0 12px; line-height:1.6; }
+  .doc-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); } .doc-row .sub { color:var(--muted); font-size:12px; }
+  .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; } .seg span { padding:5px 12px; font-size:13px; } .seg span.on { background:var(--info-soft); color:var(--primary); }
+  .phone { width:340px; background:#fff; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:20px 18px; font-size:14px; }
+  .phone h4 { margin:4px 0 12px; } .big { font-size:18px; font-weight:600; margin:8px 0; } .muted { color:var(--muted); font-size:13px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; }
+</style></head><body>
+<header class="doc">
+  <h1>FBK-43 草稿文件也能分享</h1>
+  <p>回報 FB-20261218-0005：文件頁寫「草稿不能分享，發布後才能分享」，但使用者就是要把草稿發給別人確認。使用者 12/18 決定：<b>草稿可以手動分享</b>，自動發送（發送位置）仍只送正式版。</p>
+  <p>草稿檔案本來就印「草稿」浮水印（DOC-40），所以對方打開就知道還會改；分享視窗與開啟頁再各講一次。</p>
+</header>
+
+<section class="board">
+  <h2>1. 後台：會議 → 文件 → 草稿區</h2>
+  <p class="why">草稿每份的「分享」不再是灰的。草稿區的說明拿掉「發布後才有正式版」的暗示，改成「可以分享給別人確認，正式版發布後另外產生」。</p>
+  <div class="row">
+    <div class="card">
+      <h3>草稿 <span class="tag warn">有浮水印</span></h3>
+      <div class="muted">AI 整理記錄後產生的草稿，每份都印「草稿」浮水印，可以分享給別人確認；發布後另外產生正式版。</div>
+      <div class="doc-row"><div>週會_會議記錄_草稿.docx<div class="sub">第 3 版記錄 · 12/18 14:20</div></div><div><span class="btn sm">下載</span> <span class="btn sm">分享</span></div></div>
+      <div class="doc-row"><div>週會_待辦清單_草稿.pdf<div class="sub">第 3 版記錄 · 12/18 14:20 · 1 個分享連結有效</div></div><div><span class="btn sm">下載</span> <span class="btn sm">分享</span></div></div>
+    </div>
+  </div>
+
+  <h2>2. 分享視窗（草稿時多一行提醒）</h2>
+  <p class="why">只有草稿才出現橘色提醒；正式版的視窗不變。連結綁的是這一份檔案：之後重新產生或發布，連結給的還是這份草稿，要給新的就另外開。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>分享連結</h3><span>✕</span></div>
+      <div class="mb">
+        <div>拿到連結的人不用登入，就能看和下載「週會_會議記錄_草稿.docx」。看不到會議的其他內容。</div>
+        <div class="alert">⚠ 這是草稿，內容還會改。檔案上有「草稿」浮水印；之後發布的正式版不會自動換進這個連結，要給正式版請另外開。</div>
+        <div><b>多久有效</b></div>
+        <div style="margin:6px 0 12px; display:flex; gap:8px; align-items:center"><span class="seg"><span>1 天</span><span class="on">7 天</span><span>30 天</span><span>自訂</span></span><span class="btn primary">產生連結</span></div>
+        <div><b>開過的連結</b></div><div class="muted">還沒開過連結</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. 對方打開連結的頁面（App 網頁版 /share）</h2>
+  <p class="why">開啟頁照樣只給檔名、下載、預覽，看不到會議其他內容；草稿在檔名上方多一個「草稿」標籤與一句說明。</p>
+  <div class="row">
+    <div class="phone">
+      <div class="muted">示範科技</div>
+      <h4>有人分享了一份文件給你</h4>
+      <span class="tag warn">草稿</span>
+      <div class="big">週會_會議記錄_草稿.docx</div>
+      <div class="muted">這是草稿，內容還會改，以正式發布的版本為準。</div>
+      <div style="margin-top:14px; display:flex; gap:8px"><span class="btn primary">下載</span></div>
+      <div class="note">連結有效到 12/25 14:20 · 議跡</div>
+    </div>
+    <div class="phone">
+      <h4>App：文件分頁 → 分享（草稿）</h4>
+      <div class="alert">⚠ 這是草稿，內容還會改。檔案上有「草稿」浮水印；正式版要另外開連結。</div>
+      <div class="muted">多久有效：1 天 · <b>7 天</b> · 30 天 · 自訂</div>
+      <div style="margin-top:10px"><span class="btn primary">產生連結</span></div>
+    </div>
+  </div>
+
+  <h2>規則</h2>
+  <ol class="rules">
+    <li>草稿、正式版都能開分享連結；條件照舊：產生好、有 <code>doc:send</code>、自己下載得了（草稿只有記錄人、主席、指定審核人）、會議是「一般」、組織沒關掉。</li>
+    <li>自動發送（發送位置、發布後寄出）照舊只送正式版，草稿進發送流程照樣擋 <code>DOC_DRAFT_NOT_DELIVERABLE</code>。</li>
+    <li>草稿被刪掉（重新產生會把舊草稿刪掉）連結就打不開，跟正式版刪掉一樣回「連結打不開」。</li>
+    <li>規格 §8A 第 1 點與 AC29 改成「草稿可以手動分享，自動發送只送正式版」。</li>
+  </ol>
+  <p class="why">自審：草稿區、分享視窗、開啟頁三個地方都講「草稿、還會改」，對方不會誤當正式版；按鈕、色彩照既有元件（橘色提醒＝alert-warning、標籤＝tag-warning），沒有新元件。</p>
+</section>
+</body></html>

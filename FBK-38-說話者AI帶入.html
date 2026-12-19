@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-38 說話者：參與人事先放好，AI 直接帶入</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:640px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); background:#fafbfc; border-radius:0 0 12px 12px; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; } .btn.sm { height:28px; padding:0 10px; font-size:13px; }
+  .hint { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; } .bar .muted { color:var(--muted); font-size:13px; }
+  .sp { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:12px 0; border-top:1px solid var(--line); } .sub { color:var(--muted); font-size:13px; }
+  .sel { height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; display:flex; align-items:center; justify-content:space-between; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); margin-top:4px; }
+  .note { border-left:3px solid var(--primary); background:#fff; padding:10px 14px; margin:12px 0 0; font-size:13px; color:#374151; width:640px; line-height:1.6; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; font-size:14px; }
+  .seg { padding:8px 0; border-bottom:1px solid var(--line); } .seg b { font-size:13px; }
+</style></head><body>
+<header class="doc"><h1>FBK-38 說話者：參與人事先放好，轉完逐字稿就有名字</h1>
+<p>回報：範例電子那場說話者全是「未知」。使用者要的是：開會前指定參與人，轉逐字稿時交給 AI 對名字，對得上就直接帶入（12/18 決定：把握度高的直接帶入，低的維持建議）。</p>
+<p>畫面只動「說話者對應」對話框：上面一列兩個動作，每一位帶入的標「AI 帶入」。其他照舊。</p></header>
+<section class="board"><h2>1. 後台：說話者對應</h2>
+<p class="why">「依參與人重新判斷」：補了參與人之後只重判說話者、不重轉文字，按鈕旁先寫大約幾點（跟重新轉逐字稿同一種寫法）。「還原 AI 帶入的（2）」：有 AI 帶入的才出現，一次全部回到「說話者 N」，建議留著。每一列：帶入的下拉直接是那個人、下面一個「AI 帶入」小籤（滑過寫把握度與理由）；要改就直接選別人。把握度低的照舊是「AI 建議：○○（62%）［套用］」。</p>
+<div class="row"><div>
+<div class="modal"><div class="mh"><h3>說話者對應</h3><span>✕</span></div><div class="mb">
+  <p class="hint">選一位參與人，整份逐字稿這位說話者的段落一起換過去。</p>
+  <div class="bar"><span class="btn sm">✦ 依參與人重新判斷</span><span class="muted">大約 3 點</span><span style="flex:1"></span><span class="btn sm">↺ 還原 AI 帶入的（2）</span></div>
+  <div class="sp"><div><b>說話者 1</b><div class="sub">42 段・第一次 00:12</div></div><div><div class="sel">王經理（範例電子 經理）<span>⌄</span></div><span class="tag">AI 帶入</span></div></div>
+  <div class="sp"><div><b>說話者 2</b><div class="sub">31 段・第一次 00:40</div></div><div><div class="sel">林顧問（顧問公司）<span>⌄</span></div><span class="tag">AI 帶入</span></div></div>
+  <div class="sp"><div><b>說話者 3</b><div class="sub">9 段・第一次 05:02</div></div><div><div class="sel"><span style="color:var(--muted)">還沒指定</span><span>⌄</span></div><div class="sub" style="margin-top:4px">AI 建議：陳工程師（62%） <span class="btn sm">套用</span></div></div></div>
+</div><div class="mf"><span class="btn">關閉</span></div></div>
+<div class="note">按「依參與人重新判斷」：送出後 toast「已送出，判斷完把握度高的會直接帶入」。人自己指定過的不會被 AI 改掉。</div>
+</div>
+<div class="phone"><b>App 說話者面板</b><div class="seg"><b>王經理</b> <span class="tag">AI 帶入</span><div>那我們先看上週的進度…</div></div><div class="seg"><b>林顧問</b> <span class="tag">AI 帶入</span><div>報表這邊我補充一下…</div></div><div class="seg"><b>說話者 3</b><div>測試環境下週可以好。</div></div>
+<p class="sub">名字下面標「AI 帶入」；按「更換」照舊可改，改了就不標。逐字稿段落顯示帶入的名字。</p></div>
+</div></section></body></html>

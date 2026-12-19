@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-44 管理後台：會議處理進度條、目前步驟、預計完成時間</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --primary-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --warn-soft: #fef3c7; --danger: #dc2626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ph h1 { font-size: 20px; margin: 0; }
+  .ph .sub { color: var(--muted); font-size: 13px; }
+  .ph .acts { display: flex; gap: 8px; align-items: center; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .ch h2 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn.link { border: 0; background: none; color: var(--primary); padding: 0 4px; }
+  a { color: var(--primary); text-decoration: none; }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid #f0f1f3; height: 40px; vertical-align: middle; }
+  .num { text-align: right; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tag.info { background: var(--primary-soft); color: #0b4f8a; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.neutral { background: #eef2f7; color: #475569; }
+  .tag.danger { background: #fee2e2; color: #991b1b; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .note { margin-top: 12px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1118px; line-height: 1.6; }
+  .strip { display: flex; gap: 8px; margin-bottom: 16px; }
+  .strip .s { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; display: flex; gap: 8px; align-items: center; font-size: 13px; height: 34px; }
+  /* 進度卡 */
+  .pg-top { display: flex; align-items: center; gap: 16px; }
+  .pg-now { font-weight: 600; font-size: 14.5px; display: flex; gap: 8px; align-items: center; }
+  .pg-now .spin { width: 14px; height: 14px; border: 2px solid #bcd7f1; border-top-color: var(--primary); border-radius: 50%; display: inline-block; }
+  .pg-meta { color: var(--muted); font-size: 13px; margin-left: auto; display: flex; gap: 16px; white-space: nowrap; }
+  .pg-meta b { color: var(--ink); font-weight: 600; }
+  .pg-bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .bar { flex: 1; height: 8px; border-radius: 4px; background: #e5e7eb; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--primary); }
+  .bar.red > span { background: var(--danger); }
+  .pct { font-weight: 700; font-size: 15px; width: 44px; text-align: right; }
+  .steps { margin-top: 12px; border-top: 1px solid #f0f1f3; padding-top: 8px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .st { font-size: 12.5px; display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 6px; }
+  .st .n { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+  .st.done .n { color: var(--ok); }
+  .st.run { background: var(--primary-soft); }
+  .st.run .n { color: #0b4f8a; }
+  .st.wait .n { color: #9ca3af; font-weight: 500; }
+  .st.skip .n { color: #9ca3af; font-weight: 500; }
+  .st.fail { background: #fef2f2; }
+  .st.fail .n { color: var(--danger); }
+  .st .d { color: var(--muted); }
+  .err { margin-top: 10px; background: #fef2f2; border-radius: 6px; padding: 8px 12px; font-size: 13px; color: #7f1d1d; display: flex; gap: 12px; align-items: center; }
+  .toast { width: 380px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.12); padding: 12px 14px; font-size: 13.5px; }
+  .toast b { display: block; margin-bottom: 4px; }
+  .row-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .mini { display: flex; align-items: center; gap: 6px; }
+  .mini .bar { width: 72px; flex: none; height: 6px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TAD-44 管理後台：會議處理進度</h1>
+  <p>用 TAD-43 的 <code>GET /meetings/{id}/processing</code>。12/09 那場（95 分鐘）上傳到全部完成要 14 分鐘，原本整段只看到「處理中」、做完也不會自己變。這份稿畫四個地方：單場詳細的進度卡（進行中、失敗、完成）、來源列、會議資料管理列表。</p>
+  <ul>
+    <li>有東西在處理時每 4 秒查一次；分頁不在前景時 20 秒一次；處理完或失敗就停；離開頁面就停。</li>
+    <li>進度卡只在「還在處理」或「這一輪有一步失敗」時出現；處理完的會議不佔版面（只在剛完成的那一刻跳提示）。</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>1. 單場詳細：處理中（語音辨識第 4／10 段）</h2>
+  <p class="why">進度卡放在概況數字列上面、頁籤之前：一進來就看得到。第一行是「目前在做什麼」，右邊是預計幾點完成、大約還要幾分鐘、已經跑了多久；第二行進度條＋百分比。步驟清單預設展開一行七格（窄螢幕自動換行），收合鈕在卡片右上角。預估是用預設倍率（這家還沒有辨識紀錄）時，時間前面加「約」並在小問號說明。</p>
+  <div class="admin">
+    <div class="ph">
+      <div><h1>產品週會</h1><span class="sub"><span style="font-family:monospace">MT-202612-0021</span> · 2026-12-09 10:00 · 週會 · 產品部</span></div>
+      <div class="acts"><span class="tag info">處理中</span><span class="btn">⟳ 重新整理</span></div>
+    </div>
+    <div class="card pad">
+      <div class="pg-top">
+        <span class="pg-now"><span class="spin"></span>語音辨識中：第 4／10 段</span>
+        <span class="pg-meta"><span>預計 <b>10:20</b> 完成（約 9 分鐘）</span><span>已經跑了 5 分鐘</span><span class="btn link sm">收合步驟 ▴</span></span>
+      </div>
+      <div class="pg-bar"><div class="bar"><span style="width:38%"></span></div><span class="pct">38%</span></div>
+      <div class="steps">
+        <div class="st done"><span class="n">✓ 轉格式</span><span class="d">15 秒</span></div>
+        <div class="st done"><span class="n">✓ 切段</span><span class="d">25 秒</span></div>
+        <div class="st run"><span class="n">◌ 語音辨識</span><span class="d">4／10 段</span></div>
+        <div class="st wait"><span class="n">○ 組逐字稿</span><span class="d">等待中</span></div>
+        <div class="st wait"><span class="n">○ AI 會議記錄</span><span class="d">等待中</span></div>
+        <div class="st wait"><span class="n">○ 擷取追蹤事項</span><span class="d">等待中</span></div>
+        <div class="st wait"><span class="n">○ 產生文件</span><span class="d">等待中</span></div>
+      </div>
+    </div>
+    <div class="strip"><span class="s">🎙 來源 1 · 1:35:12</span><span class="s">🗄 檔案大小 37.0 MB</span><span class="s">📄 正式文件 0</span><span class="s">☑ 追蹤事項 0</span></div>
+    <div class="tabs"><span class="on">來源 1</span><span>逐字稿</span><span>正式文件</span><span>授權</span><span>存取紀錄</span></div>
+    <div class="card">
+      <div style="padding:12px 16px 0" class="ch"><h2>來源</h2><span class="muted">⟳ 處理中，自動更新</span></div>
+      <table class="dt">
+        <tr><th>種類</th><th>檔案</th><th class="num">長度</th><th class="num">大小</th><th>狀態</th><th>上傳時間</th><th></th></tr>
+        <tr><td>🎙 錄音</td><td>產品週會-1209.m4a</td><td class="num">1:35:12</td><td class="num">37.0 MB</td>
+          <td><span class="mini"><span class="tag info">處理中 · 語音辨識 4／10 段</span></span></td><td style="font-family:monospace">2026-12-09 10:06</td><td class="muted">⬇ 🗑</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">來源列：狀態標籤裡直接寫這個來源目前的步驟，語音辨識帶段數（「處理中 · 語音辨識 4／10 段」）。來源已經 ready、AI 還在寫記錄時，來源列顯示「完成」，後面還在跑的事由上面的進度卡交代（「AI 正在寫會議記錄草稿」），不會再讓人以為全部做完了。</p>
+</section>
+
+<section class="board">
+  <h2>2. 失敗：哪一步、什麼原因、怎麼重來</h2>
+  <p class="why">失敗的那步標紅，下面一列紅底寫原因（後端給的說明，沒有就用錯誤碼對照表）；右邊「去重新處理」切到來源頁籤（重新處理的按鈕在來源列，沿用 TAD-20 的確認視窗）。失敗以後後面的步驟顯示「略過」，進度條變紅、停止查詢。</p>
+  <div class="admin">
+    <div class="card pad" style="margin-bottom:0">
+      <div class="pg-top">
+        <span class="pg-now" style="color:var(--danger)">✕ 處理失敗：語音辨識</span>
+        <span class="pg-meta"><span>跑了 6 分鐘後停止</span><span class="btn link sm">收合步驟 ▴</span></span>
+      </div>
+      <div class="pg-bar"><div class="bar red"><span style="width:41%"></span></div><span class="pct">41%</span></div>
+      <div class="steps">
+        <div class="st done"><span class="n">✓ 轉格式</span><span class="d">15 秒</span></div>
+        <div class="st done"><span class="n">✓ 切段</span><span class="d">25 秒</span></div>
+        <div class="st fail"><span class="n">✕ 語音辨識</span><span class="d">9／10 段</span></div>
+        <div class="st skip"><span class="n">組逐字稿</span><span class="d">略過</span></div>
+        <div class="st skip"><span class="n">AI 會議記錄</span><span class="d">略過</span></div>
+        <div class="st skip"><span class="n">擷取追蹤事項</span><span class="d">略過</span></div>
+        <div class="st skip"><span class="n">產生文件</span><span class="d">略過</span></div>
+      </div>
+      <div class="err">語音辨識服務沒有回應（STT_PROVIDER_ERROR）<span style="margin-left:auto" class="btn sm">⟲ 去重新處理</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>3. 剛處理完：提示、自動重抓</h2>
+  <p class="why">從「處理中」變成「沒在處理」的那一次查詢：頁首狀態、概況數字、目前開著的逐字稿／正式文件頁籤一起重抓；右上角提示 10 秒，按鈕「看逐字稿」切到逐字稿頁籤。進度卡收起來。打開頁面時就已經是處理完的會議不跳提示。</p>
+  <div style="display:flex;gap:24px;align-items:flex-start">
+    <div class="toast"><b>處理完成</b>逐字稿與會議記錄草稿已產生。<div style="text-align:right;margin-top:6px"><span class="btn sm">看逐字稿</span></div></div>
+    <div class="toast" style="border-left-color:var(--primary)"><b>處理完成</b>逐字稿已產生（這個組織沒有設定文字 AI，沒有自動產生會議記錄草稿）。<div style="text-align:right;margin-top:6px"><span class="btn sm">看逐字稿</span></div></div>
+  </div>
+  <p class="note">第二種：AI 那幾步是「略過」時，提示不說「會議記錄草稿已產生」。</p>
+</section>
+
+<section class="board">
+  <h2>4. 會議資料管理列表：處理中的那幾場</h2>
+  <p class="why">狀態欄的「處理中」標籤下面一行小字：百分比＋預計完成時間（小進度條 72px）。列表有處理中的會議時每 10 秒安靜重讀一次（不蓋遮罩、不改頁碼），都處理完就停。進度由列表 API 一起帶（`admin.processing`，只算這一頁還在處理的那幾場）。</p>
+  <div class="admin">
+    <div class="card">
+      <table class="dt">
+        <tr><th>日期</th><th>名稱</th><th>類型</th><th>主辦單位</th><th>機密等級</th><th>狀態</th><th class="num">來源</th><th class="num">大小</th><th class="num">正式文件</th></tr>
+        <tr><td style="font-family:monospace">2026-12-09 <span class="muted">10:00</span></td><td><a>產品週會</a></td><td>週會</td><td>產品部</td><td>一般</td>
+          <td><span class="tag info">處理中</span><div class="row-sub mini"><span class="bar"><span style="width:38%"></span></span>38% · 預計 10:20</div></td><td class="num">1<div class="muted">1:35:12</div></td><td class="num">37.0 MB</td><td class="num">0</td></tr>
+        <tr><td style="font-family:monospace">2026-12-08 <span class="muted">14:00</span></td><td><a>業務月會</a></td><td>月會</td><td>業務部</td><td>內部機密</td>
+          <td><span class="tag info">編輯中</span></td><td class="num">2<div class="muted">0:52:40</div></td><td class="num">21.4 MB</td><td class="num">0</td></tr>
+        <tr><td style="font-family:monospace">2026-12-08 <span class="muted">09:30</span></td><td><a>專案啟動會</a></td><td>專案會議</td><td>研發部</td><td>一般</td>
+          <td><span class="tag info">處理中</span><div class="row-sub" style="color:var(--danger)">語音辨識失敗</div></td><td class="num">1<div class="muted">0:41:05</div></td><td class="num">15.2 MB</td><td class="num">0</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

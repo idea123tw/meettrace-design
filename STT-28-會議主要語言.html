@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜STT-28 會議的主要語言（辨識語言）</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --line: #ece6db; --warn-sub: #fff4dc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1180px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 32px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col.wide { width: 560px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .sec { padding: 14px 16px 4px; font-weight: 800; font-size: 15px; }
+  .field { margin: 6px 16px 0; }
+  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .select { height: 48px; border: 1.5px solid #c9cdd6; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 14.5px; }
+  .select .v small { color: var(--muted); }
+  .hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: 6px; }
+  .switch { margin: 10px 16px 0; background: #fff; border-radius: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+  .switch .knob { width: 40px; height: 24px; border-radius: 12px; background: #c9cdd6; flex: none; margin-top: 2px; }
+  .switch b { display: block; font-size: 14px; }
+  .switch span { color: var(--muted); font-size: 12.5px; }
+  .btn { height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; margin: 0 16px; }
+  .btn.fill { background: var(--primary); color: #fff; }
+  .btn.out { border: 1.5px solid #c9cdd6; background: #fff; }
+  .big { text-align: center; padding-top: 60px; }
+  .big .tm { font-size: 52px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .lang { margin: 18px auto 0; display: inline-flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 13.5px; }
+  .lang a { color: var(--primary); font-weight: 800; text-decoration: none; }
+  .rec { width: 84px; height: 84px; border-radius: 50%; background: #d64545; margin: 40px auto 10px; border: 6px solid #fff; box-shadow: 0 0 0 2px #d64545; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 28px 28px 0 0; padding: 14px 0 18px; box-shadow: 0 -8px 24px rgba(0,0,0,.12); }
+  .sheet .grip { width: 40px; height: 4px; border-radius: 2px; background: #d6d9e0; margin: 0 auto 10px; }
+  .sheet h3 { margin: 0 20px 6px; font-size: 16px; }
+  .opt { display: flex; gap: 12px; padding: 11px 20px; align-items: center; font-size: 14.5px; }
+  .opt .r { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #9aa0ad; flex: none; }
+  .opt.on .r { border: 6px solid var(--primary); }
+  .opt small { display: block; color: var(--muted); font-size: 12px; }
+  .scrim { position: absolute; inset: 0; background: rgba(20,24,32,.45); }
+  .dialog { position: absolute; left: 20px; right: 20px; top: 200px; background: #fff; border-radius: 28px; padding: 22px 20px 16px; }
+  .dialog h3 { margin: 0 0 10px; font-size: 17px; }
+  .dialog p { margin: 0 0 8px; color: #3b4050; line-height: 1.6; font-size: 14px; }
+  .dialog .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .dialog .acts span { padding: 10px 14px; font-weight: 800; border-radius: 14px; }
+  .dialog .acts span.p { background: var(--primary); color: #fff; }
+  .warn { background: var(--warn-sub); border-radius: 14px; padding: 8px 12px; font-size: 13px; color: #5b4500; line-height: 1.5; }
+  /* 後台 */
+  .win { width: 560px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.12); font-size: 14px; }
+  .win .t { padding: 16px 20px; border-bottom: 1px solid #e5e7eb; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; }
+  .win .b { padding: 16px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .win .f label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; font-weight: 600; }
+  .win .f .in { height: 38px; border: 1px solid #d1d5db; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; justify-content: space-between; color: #111827; }
+  .win .f .in.ph { color: #9ca3af; }
+  .win .f small { display: block; color: #6b7280; font-size: 12px; margin-top: 4px; line-height: 1.5; }
+  .win .f.full { grid-column: 1 / -1; }
+  .win .foot { padding: 12px 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 8px; }
+  .win .foot span { padding: 8px 14px; border-radius: 6px; font-weight: 600; border: 1px solid #d1d5db; }
+  .win .foot span.p { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>STT-28 會議的主要語言（辨識語言）</h1>
+  <p>語音辨識照會議的主要語言送（STT-27）。平常不用動：預設是組織的設定「中文（可夾英文）」，中文會議夾英文名詞選預設就好。
+  要改時從哪裡來：<b>會議自己設 &gt; 建會議時從系列、會議類型帶入 &gt; 組織預設</b>（系統參數 → AI → 會議預設辨識語言）。</p>
+  <ul>
+    <li>選項：組織預設（顯示目前是哪個）、中文（可夾英文）、只有中文、英文、日文、韓文、泰文、越南文、印尼文（目前三家服務商都支援）</li>
+    <li>已經辨識完的錄音改了語言不會自己重跑；存檔後問「要用新的語言重新辨識嗎？」，要才重跑（會取代逐字稿、會再計費）</li>
+  </ul>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>① App 建會議、改會議</h2>
+    <p class="why">放在「不得送外部 AI」下面（同樣是給 AI 的設定）。預設選「組織預設」並寫出目前是哪個語言；說明一句什麼時候要改。從系列、會議類型建的會議帶入它們的預設。</p>
+    <div class="phone">
+      <div class="bar">← 新增會議</div>
+      <div class="sec">機密等級</div>
+      <div class="switch"><div class="knob"></div><div><b>不得送外部 AI</b><span>開了這場只能用組織自架的 AI</span></div></div>
+      <div class="sec">辨識語言</div>
+      <div class="field">
+        <div class="select"><span class="v">組織預設：<small>中文（可夾英文）</small></span><span>▾</span></div>
+        <div class="hint">錄音轉逐字稿用的語言。中文會議夾英文名詞選預設就好；整場講英文、日文時再改。</div>
+      </div>
+      <div style="height:220px"></div>
+      <div class="btn fill">建立會議</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>② 錄音前</h2>
+    <p class="why">開始錄音前的畫面中間一行「辨識語言：中文（可夾英文）　更改」。點「更改」從下面拉出選單，選了馬上存到這場會議。錄音中、上傳中不顯示（改了也來不及）。</p>
+    <div class="phone">
+      <div class="bar">← 產品週會</div>
+      <div class="big">
+        <div class="tm">00:00</div>
+        <div class="lang">辨識語言：中文（可夾英文）<a>更改</a></div>
+      </div>
+      <div class="rec"></div>
+      <div style="text-align:center;color:var(--muted);font-size:13px">按一下開始錄音</div>
+      <div class="scrim" style="top:430px;display:none"></div>
+      <div class="sheet">
+        <div class="grip"></div>
+        <h3>辨識語言</h3>
+        <div class="opt on"><div class="r"></div><div>組織預設<small>中文（可夾英文）</small></div></div>
+        <div class="opt"><div class="r"></div><div>只有中文</div></div>
+        <div class="opt"><div class="r"></div><div>英文</div></div>
+        <div class="opt"><div class="r"></div><div>日文</div></div>
+        <div class="opt"><div class="r"></div><div>韓文 · 泰文 · 越南文 · 印尼文…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>③ 改了語言、已經有辨識完的錄音</h2>
+    <p class="why">存檔後才問（不擋存檔）。說清楚會發生什麼：用新的語言再跑一次、取代目前的逐字稿（修正過的地方會不見）、會再計費。按「先不要」只改設定，之後的錄音才用新的語言。</p>
+    <div class="phone">
+      <div class="bar">← 編輯會議</div>
+      <div class="scrim"></div>
+      <div class="dialog">
+        <h3>要用新的語言重新辨識嗎？</h3>
+        <p>這場已經有 2 個錄音辨識完。重新辨識會用「英文」再跑一次。</p>
+        <div class="warn">會取代目前的逐字稿，修正過的地方會不見；也會再算一次語音辨識的費用。</div>
+        <div class="acts"><span>先不要</span><span class="p">重新辨識</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>④ App 系列的預設</h2>
+    <p class="why">系列編輯多一欄「預設辨識語言」，跟地點、時間一樣是「從這個系列建會議時帶入」。空的＝用組織預設。</p>
+    <div class="phone">
+      <div class="bar">← 編輯系列</div>
+      <div class="sec">預設值</div>
+      <div class="field"><label>預設地點</label><div class="select"><span>3F 大會議室</span></div></div>
+      <div class="field" style="margin-top:12px"><label>預設辨識語言</label>
+        <div class="select"><span class="v">組織預設：<small>中文（可夾英文）</small></span><span>▾</span></div>
+        <div class="hint">從這個系列建的會議會帶入；每場會議還是可以自己改。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col wide">
+    <h2>⑤ 管理後台：新增會議對話框</h2>
+    <p class="why" style="min-height:0">機密等級旁邊一欄「辨識語言」，選項同 App。選了會議類型時帶入類型的預設（使用者動過就不蓋掉）。</p>
+    <div class="win">
+      <div class="t">新增會議 <span>✕</span></div>
+      <div class="b">
+        <div class="f"><label>會議類型</label><div class="in">專案會議 ▾</div></div>
+        <div class="f"><label>日期</label><div class="in">2026-12-10</div></div>
+        <div class="f"><label>機密等級</label><div class="in">一般 ▾</div></div>
+        <div class="f"><label>辨識語言</label><div class="in">組織預設：中文（可夾英文） ▾</div><small>錄音轉逐字稿用的語言；整場講英文、日文時再改</small></div>
+      </div>
+      <div class="foot"><span>取消</span><span class="p">建立</span></div>
+    </div>
+  </div>
+  <div class="col wide">
+    <h2>⑥ 管理後台：會議類型的預設</h2>
+    <p class="why" style="min-height:0">會議類型編輯多一欄「預設辨識語言」，例如「客戶會議（日本）」設日文。建會議時帶入，空的＝組織預設。</p>
+    <div class="win">
+      <div class="t">編輯會議類型 <span>✕</span></div>
+      <div class="b">
+        <div class="f"><label>名稱</label><div class="in">客戶會議（日本）</div></div>
+        <div class="f"><label>預設會議記錄範本</label><div class="in">客戶會議 ▾</div></div>
+        <div class="f full"><label>預設辨識語言</label><div class="in">日文 ▾</div><small>這個類型的會議建立時帶入；每場會議還是可以自己改</small></div>
+      </div>
+      <div class="foot"><span>取消</span><span class="p">儲存</span></div>
+    </div>
+  </div>
+</div>
+<p class="note">組織預設在「系統參數 → AI」的「會議預設辨識語言」（一般的參數頁，選項照上面），不另外做畫面。網頁版（Flutter web）與 App 同一份程式。</p>
+</body>
+</html>

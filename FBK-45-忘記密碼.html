@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-45 忘記密碼</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; width:560px; }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .modal { width:500px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); }
+  .alert { display:flex; gap:8px; padding:10px 12px; border-radius:8px; background:var(--warn-soft); color:#7c4a03; border:1px solid #f5d9a8; margin:8px 0 12px; line-height:1.6; }
+  .doc-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); } .doc-row .sub { color:var(--muted); font-size:12px; }
+  .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; } .seg span { padding:5px 12px; font-size:13px; } .seg span.on { background:var(--info-soft); color:var(--primary); }
+  .phone { width:340px; background:#fff; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:20px 18px; font-size:14px; }
+  .phone h4 { margin:4px 0 12px; } .big { font-size:18px; font-weight:600; margin:8px 0; } .muted { color:var(--muted); font-size:13px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; }
+</style><style>
+  .field { margin:0 0 10px; } .field label { display:block; font-weight:600; margin-bottom:4px; } .input { height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; display:flex; align-items:center; color:var(--ink); background:#fff; }
+  .input.ph { color:#9ca3af; } .frow { display:flex; gap:10px; } .frow .field { flex:1; } .hint { color:var(--muted); font-size:12px; margin-top:3px; }
+  .ok { background:var(--ok-soft); border:1px solid #b7e2c7; color:#14532d; border-radius:8px; padding:10px 12px; line-height:1.7; }
+  .mono { font-family:Consolas,monospace; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); }
+  .slip { width:420px; background:#fff; border:1px dashed #9ca3af; padding:18px 22px; font-size:14px; line-height:1.9; }
+  .table { width:100%; border-collapse:collapse; font-size:13px; } .table th,.table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  .hdr { display:flex; justify-content:space-between; align-items:center; background:#eef5fc; border-radius:12px; padding:16px 20px; width:1000px; }
+</style></head><body>
+<header class="doc">
+  <h1>FBK-45 忘記密碼：自己重設、管理員寄連結</h1>
+  <p>回報 FB-20261218-0007：「最高管理員為什麼不能改別人的密碼？忘記密碼可以寄連結嗎？」改別人的密碼 FBK-19 已經有（成員列的鑰匙），只是不會出現在自己那一列；忘記密碼現在只說找誰。</p>
+  <p>業界常見做法：登入頁填帳號或 Email → 寄一封 30 分鐘有效、用一次就失效的連結；回應一律同一句，不透露帳號存不存在。管理員也能替成員寄這封信（自己設新密碼，管理員不知道）。</p>
+</header>
+
+<section class="board">
+  <h2>1. 登入頁「忘記密碼？」：展開後可以直接寄</h2>
+  <p class="why">原本三行「找誰」的說明縮成一行放下面；上面一格帳號或 Email（帶入登入框已經打的字）＋「寄重設連結」。送出後不管有沒有這個帳號都顯示同一句。後台與 App 同一套。</p>
+  <div class="row">
+    <div class="card" style="width:420px">
+      <h3>忘記密碼？</h3>
+      <div class="field"><label>帳號或 Email</label><div class="input">amy@example.com</div></div>
+      <span class="btn primary">寄重設連結</span>
+      <div class="note">用 Google、LINE 登入或沒有 Email 的帳號，請找組織管理員到「成員」幫你重設。組織擁有者也可以聯絡議跡客服。</div>
+    </div>
+    <div class="card" style="width:420px">
+      <h3>忘記密碼？</h3>
+      <div class="ok">如果這個帳號存在而且有 Email，重設連結已經寄出（30 分鐘內有效）。沒收到的話看一下垃圾郵件匣。</div>
+      <div class="note">用 Google、LINE 登入或沒有 Email 的帳號，請找組織管理員。</div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>2. 信裡的連結打開（網頁版 /reset-password）</h2>
+  <p class="why">先檢查連結還能不能用，顯示帳號讓對方確認；設好之後所有裝置登出，帶去登入頁。過期、用過的直接說原因，給「回登入頁重新申請」。</p>
+  <div class="row">
+    <div class="phone">
+      <h4>設定新密碼</h4>
+      <div class="muted">帳號 amy@example.com</div>
+      <div class="field" style="margin-top:10px"><label>新密碼</label><div class="input">••••••••••</div></div>
+      <div class="muted">✔ 8 字以上　✔ 小寫　✔ 大寫　○ 數字</div>
+      <div class="field" style="margin-top:10px"><label>再輸入一次</label><div class="input">••••••••••</div></div>
+      <span class="btn primary" style="width:100%;justify-content:center">設定新密碼</span>
+    </div>
+    <div class="phone">
+      <h4>連結已經過期</h4>
+      <div class="muted">重設連結 30 分鐘內有效，請回登入頁重新申請。</div>
+      <span class="btn primary" style="width:100%;justify-content:center;margin-top:16px">回到登入頁</span>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>3. 成員頁：鑰匙圖示裡兩個做法；自己那一列放「改我的密碼」</h2>
+  <p class="why">原本的對話框上面加一組切換：「寄重設連結」（有 Email 才能選，預設）／「設臨時密碼」（原本的）。自己那一列不再空著：鑰匙改成「改我的密碼」，帶去個人資料。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>重設「王小明」的密碼</h3><span>✕</span></div>
+      <div class="mb">
+        <span class="seg"><span class="on">寄重設連結</span><span>設臨時密碼</span></span>
+        <div class="note">寄一封信到 demo@example.com，他自己設新密碼，你不會知道。連結 30 分鐘內有效、用一次就失效。</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">寄出</span></div>
+    </div>
+    <div class="card" style="width:460px">
+      <table class="table"><tr><th>姓名</th><th>帳號</th><th>操作</th></tr>
+        <tr><td>陳經理（我）</td><td class="mono">chen</td><td>✎ <span class="tag">🔑 改我的密碼</span></td></tr>
+        <tr><td>王小明</td><td class="mono">ming</td><td>✎ 🔑 ⊘</td></tr>
+      </table>
+    </div>
+  </div>
+  <ol class="rules"><li>自審：回應不透露帳號存不存在 ✔；連結一次性（密碼指紋）＋30 分鐘 ✔；重設後全部登出 ✔；管理員只能對同級以下 ✔；沒 Email、社群登入的說找管理員 ✔</li></ol>
+</section>
+</body></html>

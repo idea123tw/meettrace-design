@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-24、FBK-25 後台會議頁：會議記錄與確認建議</title>
+<style>
+  :root { --ink:#14213d; --muted:#5b6b82; --line:#dfe7f0; --primary:#0078d4; --soft:#e6f2fa; --warn:#92400e; --warn-soft:#fff7e6; --ok:#027a48; --bad:#c5221f; --art:../../web/meettrace-admin/public/art/icons/; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#f5f8fc; font-size:14px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2 { font-size:18px; margin:14px 0 4px; }
+  .n { color:var(--muted); margin:0 0 12px; line-height:1.6; max-width:1180px; }
+  .page { width:1180px; } .card { background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:16px; }
+  .tabs { display:flex; gap:8px; margin-bottom:16px; } .tab { display:flex; align-items:center; gap:8px; height:44px; padding:0 14px 0 10px; border-radius:12px; background:#fff; border:1px solid var(--line); font-weight:600; } .tab.on { background:var(--soft); border-color:#8cc4ee; color:#005a9e; } .tab img { width:28px; } .ct { background:#fff0d6; color:var(--warn); border-radius:10px; padding:1px 8px; font-size:12px; }
+  .bar { display:flex; align-items:center; gap:10px; padding:14px 20px; flex-wrap:wrap; } .sp { flex:1; }
+  .b { display:inline-flex; align-items:center; height:34px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:#fff; font-weight:600; } .b.p { background:var(--primary); border-color:var(--primary); color:#fff; } .b.d { color:var(--bad); } .b.off { background:#b9d7ee; border-color:#b9d7ee; } .b.s { height:28px; padding:0 10px; font-size:13px; }
+  .t { display:inline-block; border-radius:10px; padding:1px 9px; font-size:12px; background:#eef2f7; color:var(--muted); } .t.i { background:var(--soft); color:#005a9e; } .t.w { background:#fff0d6; color:var(--warn); } .t.o { background:#e7f8ef; color:var(--ok); }
+  .note { display:flex; gap:10px; align-items:center; margin:0 20px 14px; padding:10px 14px; border-radius:12px; background:var(--soft); } .note.w { background:var(--warn-soft); color:var(--warn); } .note img { width:32px; } a { color:var(--primary); font-weight:600; }
+  .sec { padding:4px 20px 16px; } .sec h3 { font-size:15px; margin:10px 0 8px; display:flex; gap:8px; align-items:center; }
+  .ta { border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; line-height:1.7; } .row { display:grid; grid-template-columns:24px 1fr 150px 130px 28px; gap:8px; align-items:center; margin-bottom:8px; } .in { border:1px solid #cbd5e1; border-radius:8px; height:34px; display:flex; align-items:center; padding:0 10px; } .in.y { border-color:#e5a73b; background:var(--warn-soft); } .x { color:var(--bad); text-align:center; }
+  .ref { grid-column:2 / -1; display:flex; gap:6px; align-items:center; color:var(--muted); font-size:12.5px; } .chip { border:1px solid #bcdcf3; background:#f3f9ff; color:#005a9e; border-radius:12px; padding:1px 9px; font-size:12px; } .q { grid-column:2 / -1; background:#f8fafd; border-left:3px solid #8cc4ee; border-radius:0 8px 8px 0; padding:8px 12px; line-height:1.6; color:#33415c; }
+  .save { position:relative; border-top:1px solid var(--line); background:#fffdf5; border-radius:0 0 16px 16px; padding:10px 20px; display:flex; gap:10px; align-items:center; }
+  .two { display:grid; grid-template-columns:1fr 430px; gap:16px; align-items:start; }
+  .g { display:flex; align-items:center; gap:8px; padding:10px 16px; background:#f3f7fc; border-top:1px solid var(--line); font-weight:700; } .g img { width:24px; } .g:first-of-type { border-top:0; }
+  .it { display:grid; grid-template-columns:22px 1fr auto; gap:10px; padding:10px 16px; border-top:1px solid #edf1f6; align-items:start; } .it.on { background:var(--soft); box-shadow:inset 3px 0 0 var(--primary); } .it small { display:block; color:var(--muted); font-size:12.5px; margin-top:3px; } .it.done { color:var(--muted); } .cb { width:18px; height:18px; border:1.5px solid #9fb0c5; border-radius:5px; margin-top:1px; } .cb.on { background:var(--primary); border-color:var(--primary); }
+  .f { margin-bottom:12px; } .f label { display:block; font-weight:600; font-size:13px; margin-bottom:5px; } .ff { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .prog { height:8px; border-radius:4px; background:#e3ebf4; overflow:hidden; width:240px; } .prog i { display:block; height:100%; width:27%; background:var(--primary); }
+  .dlg { width:500px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 12px 40px rgb(20 33 61/.18); } .dh { display:flex; align-items:center; gap:12px; padding:10px 20px; background:linear-gradient(100deg,#dcebfa,#f3f9ff); font-size:18px; font-weight:700; } .dh img { width:40px; } .db { padding:16px 20px; } .df { background:#f8fafd; border-top:1px solid var(--line); padding:12px 20px; display:flex; justify-content:flex-end; gap:8px; }
+  .r { display:flex; align-items:center; gap:12px; padding:8px 0; border-bottom:1px solid #edf1f6; } .r img { width:32px; } .r b { margin-left:auto; } .flex { display:flex; gap:24px; align-items:flex-start; }
+  .ph { width:390px; } ins { background:#e7f8ef; text-decoration:none; } del { background:#fdecea; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-24、FBK-25 後台會議頁：會議記錄與確認建議</h1>
+  <p class="n">示範科技問翻譯版、追蹤事項要怎麼才有：要先逐項確認 AI 建議、再把會議記錄發布。這兩步以前只能去網頁版做，現在後台會議頁就能做完。規則跟 App 一樣：AI 只提出建議，人確認、發布後才算數；記錄人、主席能確認與產生，審核人能審核。</p>
+</header>
+<section>
+  <h2>1｜頁籤順序</h2>
+  <p class="n">照做事的順序：來源 → 逐字稿 → 建議事項 → 會議記錄 → 翻譯版 → 正式文件。還沒確認的數字標在「建議事項」上。「下一步」卡的按鈕改成直接切頁籤，不再開網頁版。</p>
+  <div class="tabs page">
+    <div class="tab"><img src="_assets/admin/art/icons/record.webp">來源</div><div class="tab"><img src="_assets/admin/art/icons/transcript.webp">逐字稿</div>
+    <div class="tab on"><img src="_assets/admin/art/icons/checklist.webp">建議事項 <span class="ct">37</span></div><div class="tab"><img src="_assets/admin/art/icons/minutes.webp">會議記錄</div><div class="tab"><img src="_assets/admin/art/icons/language.webp">翻譯版</div><div class="tab"><img src="_assets/admin/art/icons/documents.webp">正式文件</div>
+  </div>
+</section>
+<section>
+  <h2>2｜建議事項（FBK-25）：左邊清單、右邊看一項做一項</h2>
+  <p class="n">示範科技那場有 51 項，一項一個對話框會點到手痠。左邊照種類分組，點一項，右邊直接看依據、改主責人和期限；按「採用」自動跳到下一個待確認。資料齊全的可以勾幾項一次採用，或「採用資料齊全的」一次處理，缺主責人、可能重複的會留下來。</p>
+  <div class="page two">
+    <div class="card" style="overflow:hidden">
+      <div class="bar"><b>AI 找出 51 項，還有 37 項要你決定</b><div class="prog"><i></i></div><span class="sp"></span><span class="b s">新增</span><span class="b s">採用資料齊全的</span></div>
+      <div class="bar" style="padding-top:0"><span class="t i">要決定 37</span><span class="t">已採用 12</span><span class="t">不採用 2</span><span class="sp"></span><span class="b s">↑ 上一個</span><span class="b s">↓ 下一個待確認</span></div>
+      <div class="g"><img src="_assets/admin/art/icons/actions.webp">待辦 <span class="t">18 項，剩 14</span></div>
+      <div class="it on"><span class="cb"></span><div>把修改後的報價單寄給客戶<small>主責人 待指定（會議裡說「小王」）· 12/22（下週二）· 把握度 62%</small></div><span class="t w">主責人要指定</span></div>
+      <div class="it"><span class="cb on"></span><div>確認機房進場時間<small>陳美玲 · 12/19 · 把握度 91%</small></div><span class="t i">要決定</span></div>
+      <div class="it"><span class="cb"></span><div>整理弱點掃描的改善清單<small>張大同 · 未定 · 把握度 85%</small></div><span class="t w">可能重複</span></div>
+      <div class="it done"><span></span><div>更新官網價格頁<small>李佳蓉 · 12/20 · 發布後建立追蹤事項</small></div><span class="t o">已採用</span></div>
+      <div class="g"><img src="_assets/admin/art/icons/approvals.webp">決議 <span class="t">9 項，剩 6</span></div>
+      <div class="it"><span class="cb"></span><div>主機採購改用三年保固方案<small>王小明 · 把握度 94%</small></div><span class="t i">要決定</span></div>
+    </div>
+    <div class="card" style="overflow:hidden">
+      <div class="bar" style="background:linear-gradient(100deg,#dcebfa,#f3f9ff)"><span class="t i">待辦</span><b>第 1 項</b><span class="sp"></span><span class="t w">把握度 62%</span></div>
+      <div style="padding:14px 18px">
+        <div class="f"><label>內容</label><div class="ta">把修改後的報價單寄給客戶</div></div>
+        <div class="q" style="margin-bottom:12px"><span class="chip">00:12:30</span> 「那報價單小王你改完，下週二前寄給他們。」<br><a>到逐字稿看前後文</a></div>
+        <div class="f"><label>主責人 *</label><div class="in y">搜尋成員…</div><div style="margin-top:6px"><span class="chip">王小明・與會者</span> <span class="chip">王建國</span></div></div>
+        <div class="ff"><div class="f"><label>期限</label><div class="in">2026/12/22</div><small class="n">會議裡說「下週二」，請確認</small></div><div class="f"><label>優先順序</label><div class="in">中</div></div></div>
+        <a>更多：種類、主責單位、協辦、確認人</a>
+      </div>
+      <div class="df"><span class="b d">不採用</span><span class="b p">採用，看下一個</span></div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>3｜會議記錄（FBK-24）</h2>
+  <p class="n">上面一列：狀態、第幾版、版本紀錄；右邊是這個人現在能做的動作（送審／退回／審核通過並發布）。還有建議沒確認時，發布按不下去並說還剩幾項。每一項下面是依據，點時間展開原話。沒存的修改會停一條儲存列在下面，離開頁籤、關分頁前會問。</p>
+  <div class="page card">
+    <div class="bar"><span class="t i">AI 草稿</span><b>第 3 版</b><a>版本紀錄</a><span class="sp"></span><span class="b">重新產生</span><span class="b p">送審給 陳經理</span></div>
+    <div class="note"><img src="_assets/admin/art/icons/ai_settings.webp">這是 AI 整理的草稿，要你看過、修改後送審，確認後才會正式發布。</div>
+    <div class="note w"><img src="_assets/admin/art/icons/checklist.webp">還有 37 筆事項未確認，確認完才能發布。<a>前往確認</a></div>
+    <div class="sec"><h3>會議摘要 <span class="t i">AI 草稿</span></h3><div class="ta">本次會議確認機房搬遷時程，報價單依客戶意見調整後下週二前寄出；弱點掃描結果列為下週追蹤重點。</div></div>
+    <div class="sec"><h3>討論內容 <span class="t o">已修改</span></h3><div class="ta">一、機房搬遷：廠商 12/19 進場，當天由資訊部陪同……</div></div>
+    <div class="sec"><h3>待辦事項 <span class="t">2</span></h3>
+      <div class="row"><span>1</span><div class="in">把修改後的報價單寄給客戶</div><div class="in">小王</div><div class="in">下週二</div><span class="x">🗑</span><div class="ref">依據 <span class="chip">00:12:30</span><span class="chip">00:48:02</span></div><div class="q">「那報價單小王你改完，下週二前寄給他們。」　<a>到逐字稿看前後文</a></div></div>
+      <div class="row"><span>2</span><div class="in">確認機房進場時間</div><div class="in">陳美玲</div><div class="in">12/19</div><span class="x">🗑</span><div class="ref">依據 <span class="chip">00:31:10</span></div></div>
+      <a>＋ 新增待辦</a>
+    </div>
+    <div class="save">有修改還沒儲存<span class="sp"></span><span class="b">取消修改</span><span class="b p">儲存</span></div>
+  </div>
+</section>
+<section>
+  <h2>4｜對話框</h2>
+  <div class="flex" style="padding-bottom:40px">
+    <div class="dlg"><div class="dh"><img src="_assets/admin/art/icons/minutes.webp">發布會議記錄</div><div class="db"><p class="n">發布後就是正式記錄，參與人都看得到；要改得開新版本。</p>
+      <div class="r"><img src="_assets/admin/art/icons/approvals.webp">決議<b>9 項</b></div><div class="r"><img src="_assets/admin/art/icons/actions.webp">建立追蹤事項<b>24 項</b></div><div class="r"><img src="_assets/admin/art/icons/notifications.webp">通知參與人<b>6 人</b></div><div class="r"><img src="_assets/admin/art/icons/documents.webp">產出文件<b>會議記錄（DOCX、PDF）、追蹤事項清單（XLSX）</b></div></div>
+      <div class="df"><span class="b">再看一下</span><span class="b p">確認發布</span></div></div>
+    <div class="dlg"><div class="dh"><img src="_assets/admin/art/icons/minutes.webp">版本紀錄</div><div class="db"><div class="r">第 3 版<span class="t">人工編修</span><b style="font-weight:400">王小明 · 12/17 10:20</b></div><div class="r">第 2 版<span class="t i">AI 產生</span><b style="font-weight:400">12/16 18:02</b></div><p style="line-height:1.7"><b>第 2 版 → 第 3 版</b>：修改 1 處<br>討論內容：廠商 <del>12/18</del> <ins>12/19</ins> 進場，當天由資訊部陪同</p></div><div class="df"><span class="b">關閉</span></div></div>
+  </div>
+</section>
+</body>
+</html>

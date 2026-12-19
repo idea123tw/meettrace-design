@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-61 後台管理參與人、從逐字稿找可能的參與人</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --primary: #0078d4; --info-soft: #e6f1fb; --warn: #b45309; --warn-soft: #fef3c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 24px; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .modal { width: 800px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; font-size: 14px; }
+  .modal.sm { width: 640px; }
+  .mh { background: var(--info-soft); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; } .mh h3 { margin: 0; font-size: 17px; }
+  .mb { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  h4 { margin: 0 0 6px; font-size: 14px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ai { border: 1px solid #bfdbfe; background: #f8fbff; border-radius: 10px; padding: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--info-soft); color: var(--primary); }
+  .tag.n { background: #f3f4f6; color: #4b5563; } .tag.w { background: var(--warn-soft); color: var(--warn); }
+  .btn { height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: 8px; font-size: 13px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.p { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; color: var(--muted); }
+  .mf { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 40px; }
+</style>
+</head>
+<body>
+<div style="margin:20px 40px 0;padding:14px 18px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:15px;line-height:1.7;color:#78350f;max-width:1180px">
+  <b>⚠ 12/19 更新：名單管理的方式已由 FBK-62 改成勾選後一次儲存。</b>
+  使用者：「這參與人的方式很不友善，不能一次勾一勾再存嗎？」下面的參與人對話框（一個一個加、一個一個移除、改了馬上存）是舊做法，
+  以 <code>FBK-62-參與人勾選.html</code> 為準；「從逐字稿找到的人」這一塊的內容不變。
+</div>
+<header class="doc">
+  <h1>FBK-61 後台管理參與人、從逐字稿找可能的參與人</h1>
+  <p>使用者 12/19：「我怎麼才可以選擇會議參與者…你給 NLM 判斷講者，或是取回逐字稿的時候給 Claude 整理也行…句子有提及誰的，你自己想辦法判斷…
+  後端網頁功能應該是最齊全且豐富的，APP 有的功能，網頁後台應該都要有才對，我目前找不到參與者怎麼加」。
+  原本後台的編輯會議資料寫「主席、參與人、審核人在網頁版的會議頁修改」，後台沒有地方加。</p>
+</header>
+<section class="board">
+  <div>
+    <div class="label">① 會議詳細頁的統計列多一格「參與人 N」（點了開對話框）；編輯會議資料也有「參與人」按鈕</div>
+    <div class="modal">
+      <div class="mh"><h3>參與人（5 位）</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="ai">
+          <h4>✨ 從逐字稿找到的人 <span class="muted">（不花點數，加不加由你決定）</span></h4>
+          <div class="row"><div><b>王冠宇</b> <span class="tag n">外部</span> <span class="muted">客戶公司 · 業務經理</span><br><span class="muted">NotebookLM 猜「說話者 2」是他 · 提到 4 次：「…冠宇說下週會給報價…」</span></div><span class="btn p">加入</span></div>
+          <div class="row"><div><b>曾建華</b> <span class="muted">資訊部 · 經理</span><br><span class="muted">提到 3 次：「…曾經理你那邊進度如何…」</span></div><span class="btn p">加入</span></div>
+          <div class="row"><div class="muted">還有 NotebookLM 猜到、但這家找不到的人：<b>林顧問</b>（說話者 3，顧問公司）→ 到「外部人員」新增後就會出現在這裡</div></div>
+          <div style="text-align:right;margin-top:6px"><span class="btn">全部加入（2）</span></div>
+        </div>
+        <div class="split">
+          <div>
+            <h4>名單</h4>
+            <div class="row"><div><b>陳主任</b> <span class="tag">主席</span></div><span class="muted">—</span></div>
+            <div class="row"><div><b>曾建華</b> <span class="tag">記錄人</span></div><span class="muted">—</span></div>
+            <div class="row"><div><b>李小華</b> <span class="muted">業務部</span></div><span class="btn">設為主席 ▾</span> <span class="btn" style="color:#dc2626">移除</span></div>
+            <div class="row"><div><b>王冠宇</b> <span class="tag n">外部</span> <span class="muted">客戶公司</span></div><span class="btn" style="color:#dc2626">移除</span></div>
+          </div>
+          <div>
+            <h4>加入</h4>
+            <div class="muted" style="margin-bottom:4px">同事</div><div class="in">🔍 打姓名、帳號、職稱…</div>
+            <div class="muted" style="margin:10px 0 4px">外部人員</div><div class="in">🔍 打姓名、公司、Email…</div>
+            <div class="muted" style="margin:10px 0 4px">整個單位</div><div style="display:flex;gap:8px"><div class="in" style="flex:1">選單位 ▾</div><span class="btn" style="height:34px">加入成員</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mf"><span class="muted">加了人之後，可以請 AI 依新名單重新判斷說話者（約 2 點）</span><span><span class="btn">依新名單重新判斷說話者</span> <span class="btn">關閉</span></span></div>
+    </div>
+  </div>
+  <div>
+    <div class="label">② 編輯會議資料：補上主席、審核人（原本只有記錄人），拿掉「請到網頁版」那句</div>
+    <div class="modal sm">
+      <div class="mh"><h3>編輯會議資料</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="grid">
+          <div><div class="muted">記錄人 *</div><div class="in">曾建華</div></div>
+          <div><div class="muted">主席</div><div class="in">陳主任</div></div>
+          <div><div class="muted">審核人</div><div class="in">沒指定＝主席審核</div></div>
+        </div>
+        <div class="row"><span>參與人 5 位：陳主任、曾建華、李小華、王冠宇…</span><span class="btn">管理參與人</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="note">
+  <b>AI 怎麼找人</b>（不花點數、馬上有結果）：① NotebookLM 辨識時從內容猜每個說話者是誰，猜的名字對得上這家的同事或外部人員；② 逐字稿裡提到姓名、別名、名字（「建華」）、姓＋稱呼（「曾經理」，同姓只有一位才算）。
+  已經在名單上的不列。規格 §1.5：只列建議，加不加由人按。<br>
+  <b>加完之後</b>：說話者對應（TRN-06）只從名單裡挑，所以名單補好再按「依新名單重新判斷說話者」，那一步才用文字 AI（Claude）看逐字稿的自我介紹、互相稱呼，把「說話者 2」對到人。<br>
+  <b>沒做</b>：用聲音比對（「找音很相似的」）要替每個人存聲紋、跨會議比對，現在的辨識服務都不提供，也牽涉個資同意，先不做。<br>
+  <b>App</b>：參與人面板（MTG-29）本來就有加人、改身分、移除；這次把「從逐字稿找到的人」也加到 App 的面板。
+</div>
+</body>
+</html>

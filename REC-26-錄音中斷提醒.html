@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜REC-26 錄音被中斷時更容易發現</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --warn: #b26a00; --warn-sub: #fff1d6; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; display: flex; flex-direction: column; }
+  .phone.dim { background: #3b4150; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+  .card { background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); margin-bottom: 12px; }
+  .card.warn { background: var(--warn-sub); }
+  .card.info { background: var(--info-sub); }
+  .card .t { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .card .b { margin-top: 6px; line-height: 1.55; font-size: 13.5px; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .tm { font-size: 52px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .btn { height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; background: var(--primary); color: #fff; }
+  .btn.out { background: #fff; color: var(--ink); border: 1.5px solid #c9cdd6; }
+  .rbtn { align-self: flex-end; margin-top: 10px; height: 40px; padding: 0 16px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 800; display: inline-flex; align-items: center; }
+  .noti { margin: 10px; background: #fff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 13px; }
+  .noti .app { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; }
+  .noti b { display: block; margin-top: 4px; font-size: 14px; }
+  .noti .act { margin-top: 8px; color: var(--primary); font-weight: 800; }
+  .lock { color: #fff; text-align: center; padding-top: 40px; font-size: 56px; font-weight: 300; }
+  .dlg { position: absolute; left: 12px; right: 12px; top: 120px; background: #fff; border-radius: 28px; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .dlg h3 { margin: 0 0 10px; font-size: 17px; display: flex; justify-content: space-between; }
+  .dlg ol { padding-left: 20px; margin: 8px 0; line-height: 1.6; font-size: 13.5px; }
+  .dlg .btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; align-items: center; }
+  .dlg .btns .p { background: var(--primary); color: #fff; border-radius: 14px; padding: 10px 16px; font-weight: 800; }
+  .dlg .btns .s { color: var(--primary); font-weight: 800; padding: 10px 8px; }
+  .shade { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .sw { display: flex; gap: 12px; align-items: flex-start; }
+  .sw .k { width: 44px; height: 26px; border-radius: 13px; background: #c9cdd6; flex: none; position: relative; margin-top: 2px; }
+  .sw .k::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .sec { font-weight: 800; margin: 16px 0 8px; font-size: 14px; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>REC-26 錄音被中斷時更容易發現</h1>
+  <p>來電、LINE／Teams 通話、播放語音訊息或影片會搶走麥克風，錄音自動暫停（一定要按「繼續錄音」才接著錄）。問題是沒注意到就一直停著。這次加：</p>
+  <ul>
+    <li>中斷時手機震動，跳一則<b>高優先通知</b>「錄音已暫停，點這裡繼續」；通話結束再提醒一次；暫停超過 5 分鐘，每 5 分鐘提醒一次（最多 1 小時）。按繼續或停止就全部收掉。</li>
+    <li>個人設定「通話結束後自動繼續錄音」（預設關）。開了之後，通話結束系統還回麥克風時直接接著錄，不再提醒。</li>
+    <li>Android 第一次錄音前檢查「電池最佳化」，有開就說明怎麼關（只問一次，可以跳過）。</li>
+    <li>停止錄音後顯示「中途暫停 2 次，共 3 分鐘」。</li>
+  </ul>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>1. 中斷當下：高優先通知</h2>
+    <p class="why">鎖螢幕、在別的 App 都看得到，從上方滑下來並震動。點通知回到 App 的錄音畫面（那裡有大顆的「繼續錄音」）。常駐的「錄音中」通知同時變成「錄音被中斷，已暫停」。</p>
+    <div class="phone dim">
+      <div class="noti"><div class="app">🔔 議跡 · 現在</div><b>錄音已暫停，點這裡繼續</b>產品週會：來電或其他 App 用了麥克風，錄音自動暫停，不會自己繼續。</div>
+      <div class="lock">10:24</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>2. 通話結束：再提醒一次</h2>
+    <p class="why">系統還回麥克風時（通話掛斷、語音訊息播完）再跳一次；之後每 5 分鐘一次「錄音已經暫停 10 分鐘」。iOS 有些情況系統不通知結束（例如播影片），那就只靠每 5 分鐘的提醒。</p>
+    <div class="phone dim">
+      <div class="noti"><div class="app">🔔 議跡 · 現在</div><b>通話結束了，錄音還暫停著</b>產品週會：點這裡回到錄音畫面，按「繼續錄音」接著錄。</div>
+      <div class="noti"><div class="app">🔔 議跡 · 5 分鐘前</div><b>錄音已經暫停 5 分鐘</b>產品週會：點這裡繼續錄音。</div>
+      <div class="lock">10:34</div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>3. 第一次錄音前：電池最佳化（Android）</h2>
+    <p class="why">只有 Android、而且這個 App 還在電池最佳化名單裡才問，只問一次。「去設定」打開系統的電池最佳化清單；「稍後」照樣開始錄音。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音</div>
+      <div class="shade"></div>
+      <div class="dlg">
+        <h3>讓錄音不被省電關掉 <span>✕</span></h3>
+        <div class="muted" style="color:var(--ink)">有些手機（例如三星、小米）會把背景的 App 關掉省電，錄音就停了。建議把「議跡」設成不要最佳化：</div>
+        <ol><li>按「去設定」</li><li>上方選「全部應用程式」，找到「議跡」</li><li>選「不要最佳化」（或「不受限制」）</li></ol>
+        <div class="btns"><span class="s">稍後</span><span class="p">去設定</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>4. 停止後：暫停了幾次</h2>
+    <p class="why">上傳中畫面的狀態下面加一行「中途暫停 2 次，共 3 分鐘」（自己按暫停和被中斷都算）；沒暫停過就不顯示。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音</div>
+      <div class="body">
+        <div class="center">
+          <div style="font-weight:800">產品週會</div>
+          <div class="tm">1:32:05</div>
+          <div class="muted">上傳中，可以離開這個畫面</div>
+          <div class="muted">中途暫停 2 次，共 3 分鐘</div>
+        </div>
+        <div class="btn out">← 回到會議</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>5. 個人設定：通話結束後自動繼續</h2>
+    <p class="why">「我的 → 設定」多一個「錄音」小節，一個開關、下面一句說明。預設關（2026-12-09 確認）：自動繼續可能錄到通話剛結束時的私人對話。</p>
+    <div class="phone">
+      <div class="bar">我的</div>
+      <div class="body">
+        <div class="sec">錄音</div>
+        <div class="card"><div class="sw"><div><b>通話結束後自動繼續錄音</b><div class="muted">來電、LINE 通話結束後直接接著錄，不用回 App 按「繼續錄音」。關著時會用通知提醒你。</div></div><div class="k"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">自審：通知文字都在 25 字內，鎖螢幕上看得完；提醒最多 12 則（1 小時），避免整晚一直響。中斷提示卡（REC-09）沿用，按繼續時通知一起收掉。</p>
+</body>
+</html>

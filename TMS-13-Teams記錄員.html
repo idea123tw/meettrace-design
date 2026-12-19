@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TMS-13 Teams 記錄員的畫面</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f3f5f9; --card: #fff;
+    --primary: #0078d4; --primary-soft: #e6f1fb;
+    --info: #0369a1; --info-soft: #e0f2fe; --warn: #b45309; --warn-soft: #fef3c7;
+    --ok: #15803d; --ok-soft: #dcfce7; --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { margin: 4px 0; color: var(--muted); max-width: 980px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 980px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  /* 手機框 */
+  .phone { width: 375px; background: var(--bg); border-radius: 28px; border: 10px solid #111827; overflow: hidden; }
+  .appbar { background: #fff; padding: 14px 16px; font-weight: 600; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .screen { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .lead { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tile { display: flex; gap: 12px; align-items: flex-start; }
+  .tile .ico { width: 28px; height: 28px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .tile .t { font-weight: 600; }
+  .tile .s { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+  .switch .txt { font-size: 14px; }
+  .switch .hint { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .tog { width: 40px; height: 24px; border-radius: 12px; background: #cbd5e1; position: relative; flex: none; }
+  .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .tog.on { background: var(--primary); }
+  .tog.on::after { left: 19px; }
+  .tog.off-dis { background: #e5e7eb; }
+  .divider { height: 1px; background: var(--line); margin: 6px 0 8px; }
+  .sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; letter-spacing: .02em; }
+  .kw { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px; }
+  .kw .v { color: var(--muted); font-size: 13px; }
+  .status { font-size: 12.5px; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .status.err { color: var(--danger); background: #fef2f2; }
+  .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .btn-tonal { background: var(--primary-soft); color: var(--primary); border-radius: 20px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+  .btn-text-danger { color: var(--danger); font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
+
+  .chip { display: inline-flex; gap: 4px; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: none; }
+  .chip.info { background: var(--info-soft); color: var(--info); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.neutral { background: #eef2f7; color: #475569; }
+  .mcard .top { display: flex; justify-content: space-between; gap: 8px; }
+  .mcard .name { font-weight: 600; font-size: 15.5px; }
+  .mcard .when { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+
+  /* 關鍵字對話框 */
+  .sheet { background: #fff; border-radius: 16px; padding: 16px; margin: 0 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .sheet h3 { margin: 0 0 6px; font-size: 16px; }
+  .field { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0 4px; }
+  .help { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .sheet .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+  .btn { border-radius: 20px; padding: 7px 16px; font-size: 14px; font-weight: 600; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.ghost { color: var(--primary); }
+
+  /* 後台 */
+  .admin { width: 1080px; background: #f5f7fa; border-radius: 10px; border: 1px solid #d1d5db; overflow: hidden; }
+  .admin .top { background: #fff; padding: 18px 24px 0; }
+  .admin h1 { font-size: 20px; margin: 0; }
+  .admin .subtitle { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 24px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .tabs span { padding: 10px 2px; font-size: 14px; color: var(--muted); }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .admin .body { padding: 20px 24px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .acard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .acard h3 { margin: 0 0 4px; font-size: 15px; }
+  .acard .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .frow { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; align-items: start; }
+  .frow:first-of-type { border-top: 0; }
+  .frow label { font-size: 14px; font-weight: 600; padding-top: 6px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 14px; background: #fff; }
+  .input.small { width: 90px; }
+  .afoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .abtn { border-radius: 6px; padding: 7px 14px; font-size: 14px; border: 1px solid #cbd5e1; background: #fff; }
+  .abtn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stat { font-size: 28px; font-weight: 700; color: var(--primary); }
+  .rule li { margin: 4px 0; font-size: 13px; color: #374151; line-height: 1.5; }
+  table.grid { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+  table.grid th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+  table.grid td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .decisions { background: #fff; border-radius: 10px; padding: 16px 20px; max-width: 1080px; }
+  .decisions li { margin: 6px 0; line-height: 1.6; font-size: 14px; }
+
+  .banner { border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .banner.info { background: var(--info-soft); }
+  .banner.ok { background: var(--ok-soft); }
+  .banner.warn { background: var(--warn-soft); }
+  .banner.neutral { background: #eef2f7; }
+  .banner .bi { font-size: 18px; line-height: 1; }
+  .banner .bt { font-weight: 600; font-size: 14px; }
+  .banner .bs { font-size: 12.5px; color: #374151; line-height: 1.5; margin-top: 2px; }
+  .banner .ba { margin-top: 8px; }
+  .scard .h { display: flex; gap: 10px; align-items: flex-start; }
+  .scard .n { font-weight: 600; font-size: 14px; }
+  .scard .m { font-size: 12.5px; color: var(--muted); }
+  .formf { margin: 4px 0; }
+  .formf .fl { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .formf .fv { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; background: #fff; }
+  .formf .fh { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .formf .fh.ok { color: var(--ok); }
+</style>
+<style>
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); display: inline-block; flex: none; margin-top: 4px; }
+  .banner.live { background: #fff; border: 1px solid #fee4e2; }
+  .btn-outline { border: 1px solid #cbd5e1; border-radius: 20px; padding: 6px 14px; font-size: 13.5px; font-weight: 600; color: var(--danger); background: #fff; }
+  .chk { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; margin: 8px 0; }
+  .chk .b { width: 18px; height: 18px; border: 2px solid var(--primary); border-radius: 4px; flex: none; margin-top: 2px; }
+  .chk .b.on { background: var(--primary); }
+  .tag { display: inline-block; border-radius: 4px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); } .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.neutral { background: #eef2f7; color: #475569; } .tag.danger { background: #fee2e2; color: var(--danger); }
+  .strip { display: flex; gap: 12px; margin-bottom: 12px; }
+  .strip div { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+  .strip b { margin-left: 6px; }
+  .secret { font-family: Consolas, monospace; background: #f8fafc; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 13px; word-break: break-all; }
+  .grid1 { grid-template-columns: 1fr !important; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TMS-13 Teams 記錄員的畫面</h1>
+  <p>後端在 TMS-11：<code>GET/POST/DELETE /meetings/{id}/teams-bot</code> 回 <code>{available, status, auto, display_name, session}</code>，
+  session 有 <code>status</code>（queued／joining／in_meeting／left／failed）、<code>reason</code>、<code>parts_received</code>、<code>joined_at</code>、<code>left_at</code>、<code>leave_requested</code>；
+  平台 <code>/platform/teams-bot/hosts</code>。本票補：組織設定 <code>GET/PUT /teams-bot/settings</code>（記錄員名字、開始時自動派；要 <code>meeting:configure</code>），
+  「App 錄音中」卡不再列記錄員的上傳（記錄員有自己的卡；逐字稿頁的即時逐字稿照樣顯示）。</p>
+  <p>App 與 Flutter Web 同一套；Angular 後台：會議資料的資料來源分頁、會議設定多一個「Teams 記錄員」分頁、平台方多一頁「Teams 記錄員主機」。</p>
+</header>
+
+<section class="board">
+  <h2>1. App／Web：資料來源分頁的「Teams 記錄員」卡</h2>
+  <p class="why">只有 Teams 會議才出現，放在 Teams 逐字稿橫幅上面（開會中最常用的是它）。同一張卡依狀態換樣子，圖示＋文字，不只靠顏色。
+  排隊、加入中、在會議裡每 5 秒重讀一次；離開後重讀資料來源（合併成的錄音出現在清單裡）。
+  按鈕只給能上傳資料來源的人（跟後端一樣：能編輯會議、還沒發布）。</p>
+  <div class="row">
+    <div><div class="label">A. 還沒派（說明＋派的按鈕）</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="banner neutral"><div class="bi">🤖</div><div>
+          <div class="bt">Teams 記錄員</div>
+          <div class="bs">「議跡記錄員」會以來賓身分加入這場 Teams 會議，邊開會邊轉逐字稿。進會議後 Teams 會顯示「錄製中」。</div>
+          <div class="ba"><span class="btn-tonal">派記錄員進會議</span></div>
+        </div></div>
+      </div></div></div>
+    <div><div class="label">B. 排隊／加入中（提醒主辦人在大廳放行）</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="banner info"><div class="bi">⏳</div><div>
+          <div class="bt">記錄員加入中</div>
+          <div class="bs">如果會議有大廳，請主辦人讓「議跡記錄員」進來；15 分鐘沒被放行會自動放棄。</div>
+          <div class="ba"><span class="btn-outline">取消</span></div>
+        </div></div>
+      </div></div></div>
+    <div><div class="label">C. 在會議裡</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="banner live"><span class="dot"></span><div>
+          <div class="bt">記錄員在會議裡 <span class="chip warn" style="background:#fee2e2;color:#b91c1c">錄音中</span></div>
+          <div class="bs">14:02 加入・已收到 3 段（約 15 分鐘）。逐字稿分頁看得到即時逐字稿。</div>
+          <div class="ba"><span class="btn-outline">請它離開</span></div>
+        </div></div>
+        <div class="note">按了「請它離開」：按鈕變「離開中…」（約 30 秒內離開），不能再按。</div>
+      </div></div></div>
+  </div>
+  <div class="row" style="margin-top:24px">
+    <div><div class="label">D. 已離開（成功）</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="banner ok"><div class="bi">✅</div><div>
+          <div class="bt">記錄員已離開：會議結束</div>
+          <div class="bs">共收到 12 段（約 60 分鐘），已合併成一筆錄音，接著產生逐字稿與會議記錄草稿。</div>
+          <div class="ba"><span class="btn-tonal">再派一次</span></div>
+        </div></div>
+      </div></div></div>
+    <div><div class="label">E. 失敗（原因說成怎麼做）</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="banner warn"><div class="bi">⚠️</div><div>
+          <div class="bt">記錄員沒進到會議</div>
+          <div class="bs">對方組織不讓外部來賓加入 Teams 會議。請主辦人開放來賓，或改用 App 錄音。</div>
+          <div class="ba"><span class="btn-tonal">再派一次</span></div>
+        </div></div>
+        <div class="banner warn"><div class="bi">⚠️</div><div>
+          <div class="bt">記錄員中途斷線</div>
+          <div class="bs">斷線超過 2 分鐘。已經收到的 5 段照樣轉成逐字稿。</div>
+        </div></div>
+      </div></div></div>
+    <div><div class="label">F. 派之前的確認（底部對話框）</div>
+      <div class="phone"><div class="appbar">客戶季度檢討</div><div class="screen">
+        <div class="sheet">
+          <h3>派記錄員進會議？</h3>
+          <div class="help">「議跡記錄員」會用會議的 Teams 連結加入，收整場的聲音、邊開會邊轉逐字稿，會議結束就離開。不錄影、不收聊天內容。</div>
+          <div class="chk"><span class="b"></span><span>我已告知與會者這場會議會錄音轉文字</span></div>
+          <div class="help">（已經確認過告知的會議不出現這一項）</div>
+          <div class="foot"><span class="btn ghost">取消</span><span class="btn primary">派記錄員</span></div>
+        </div>
+        <div class="note">記錄員都在忙：toast「記錄員都在忙，請稍後再派或改用錄音」。</div>
+      </div></div></div>
+  </div>
+  <div class="decisions" style="margin-top:20px"><b>失敗、離開的原因</b>（8 種語言）
+    <ul>
+      <li>離開：會議結束／被移出會議／有人請它離開／取消（排隊中按取消）</li>
+      <li>失敗：沒被放進來（大廳 15 分鐘）／對方不讓外部來賓加入／對方設定不允許錄製／連結不是公司版 Teams 會議／進不了會議／斷線超過 2 分鐘／記錄員都在忙（排不到、自動派時）／還沒確認告知錄音（自動派時）／收聲音出錯／記錄員主機重新啟動／錄音讀不懂／其他</li>
+    </ul></div>
+</section>
+
+<section class="board">
+  <h2>2. 後台：會議資料 → 資料來源分頁</h2>
+  <p class="why">同 App 的五種狀態，做成一張 <code>data-card</code>，放在「App 錄音中」卡的位置（上面）。按鈕用全域 <code>.btn</code>；派之前用頁內對話框（不能用 confirm()）。</p>
+  <div class="admin"><div class="body grid1">
+    <div class="acard">
+      <div style="display:flex;align-items:center;gap:8px"><span class="dot" style="margin:0"></span><h3 style="margin:0">Teams 記錄員</h3><span class="tag danger">在會議裡</span><span class="hint" style="margin-left:auto">自動更新</span></div>
+      <div class="hint" style="margin-top:6px">議跡記錄員・14:02 加入・已收到 3 段（約 15 分鐘）。逐字稿分頁看得到即時逐字稿。</div>
+      <div class="afoot" style="justify-content:flex-start"><span class="abtn">請它離開</span></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="board">
+  <h2>3. 組織設定：記錄員的名字、會議開始時自動派</h2>
+  <p class="why">App「組織管理 → 會議設定」多一個分段「Teams 記錄員」；後台「會議設定」多一個頁籤「Teams 記錄員」。手機只看不改（照 ADM-23）。</p>
+  <div class="row">
+    <div><div class="label">App（Flutter Web 可改）</div>
+      <div class="phone"><div class="appbar">會議設定</div><div class="screen">
+        <div class="card">
+          <div class="formf"><div class="fl">記錄員的名字</div><div class="fv">議跡記錄員</div><div class="fh">與會者在 Teams 名單上看到的名字。下一次派的記錄員才用新名字。</div></div>
+          <div class="divider"></div>
+          <div class="switch"><div><div class="txt">會議開始時自動派</div><div class="hint">有 Teams 連結的會議，開始前 1 分鐘用記錄人的名義派記錄員；要先確認已告知錄音。會扣語音辨識時數。</div></div><span class="tog"></span></div>
+          <div class="actions"><span></span><span class="btn primary">儲存</span></div>
+        </div>
+      </div></div></div>
+    <div><div class="label">後台：會議設定 → Teams 記錄員</div>
+      <div class="admin" style="width:760px"><div class="top"><h1>會議設定</h1><div class="tabs"><span>會議類型</span><span>會議記錄範本</span><span>行事曆同步</span><span class="on">Teams 記錄員</span></div></div>
+      <div class="body"><div class="acard"><h3>Teams 記錄員</h3><div class="hint">議跡記錄員以來賓身分加入 Teams 會議，邊開會邊轉逐字稿。</div>
+        <div class="frow"><label>記錄員的名字</label><div><div class="input">議跡記錄員</div><div class="hint">與會者在 Teams 名單上看到的名字</div></div></div>
+        <div class="frow"><label>自動派</label><div><span class="tog" style="display:inline-block;vertical-align:middle"></span> 會議開始時自動派<div class="hint">開始前 1 分鐘用記錄人的名義派；沒確認告知錄音的會議不派</div></div></div>
+        <div class="afoot"><span class="abtn">放棄修改</span><span class="abtn primary">儲存</span></div></div>
+        <div class="acard"><h3>使用前提</h3><ul class="rule"><li>會議要有 Teams 會議連結（公司版）</li><li>對方要允許外部來賓；有大廳時主辦人要放行</li><li>進會議後 Teams 會對所有人顯示「錄製中」</li><li>時數照錄音的規則扣</li></ul></div>
+      </div></div></div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>4. 平台後台：Teams 記錄員主機</h2>
+  <p class="why">平台方「系統維護」底下一頁。一列統計（在線幾台、名額、還能派幾場）＋表格（不分頁：主機是個位數的固定少量資料，寫 ui-lint-allow 理由）。
+  新增：對話框填名稱、名額 → 建好後另一個對話框顯示金鑰（只這一次，有「複製」）。撤銷：紅色垃圾桶 → 危險確認（後果：金鑰立刻失效，正在跑的場次 2 分鐘後標斷線）。</p>
+  <div class="admin"><div class="top"><h1>Teams 記錄員主機</h1><div class="subtitle">共 3 台</div><div style="height:12px"></div></div>
+  <div class="body grid1"><div>
+    <div class="strip"><div>在線 <b>2</b></div><div>名額 <b>8</b></div><div>還能派 <b>5</b></div></div>
+    <table class="grid"><tr><th>名稱</th><th>狀態</th><th>正在跑／名額</th><th>版本</th><th>最後心跳</th><th>建立</th><th></th></tr>
+      <tr><td>bot-tw-1</td><td><span class="tag ok">在線</span></td><td>2 / 4</td><td>0.1.0</td><td>12-10 14:20:31</td><td>12-10</td><td>🗑</td></tr>
+      <tr><td>bot-tw-2</td><td><span class="tag ok">在線</span></td><td>1 / 4</td><td>0.1.0</td><td>12-10 14:20:12</td><td>12-10</td><td>🗑</td></tr>
+      <tr><td>bot-old</td><td><span class="tag neutral">已撤銷</span></td><td>0 / 4</td><td>0.0.9</td><td>12-01 09:00:00</td><td>11-20</td><td></td></tr>
+    </table>
+    <div class="row" style="margin-top:16px">
+      <div class="acard" style="width:420px"><h3>主機已建立</h3><div class="hint">把主機 ID 與金鑰放到那台主機的環境變數（Bot__HostId、Bot__HostSecret）。金鑰只顯示這一次。</div>
+        <div class="formf"><div class="fl">主機 ID</div><div class="secret">5b0c…e21</div></div>
+        <div class="formf"><div class="fl">金鑰</div><div class="secret">mtb_Q2x…（複製）</div></div>
+        <div class="afoot"><span class="abtn primary">我已存好</span></div></div>
+    </div>
+  </div></div></div>
+</section>
+
+<section class="board">
+  <h2>自己看過的修改</h2>
+  <div class="decisions"><ul>
+    <li>第一版把記錄員狀態放在「App 錄音中」卡裡：記錄員的上傳會被當成某人在用 App 錄（名字是派的人），容易誤會 → 改成獨立的卡，後端錄音中清單排除記錄員</li>
+    <li>失敗原因一開始只寫代碼翻譯（「guests_blocked」）→ 改成「發生什麼＋怎麼做」，並在斷線、被移出時補一句「已收到的照樣轉逐字稿」</li>
+    <li>在會議裡的「請它離開」原本用藍色 → 改白底紅字（結束動作），但不用紅底：不是刪除、不需要再確認</li>
+    <li>平台主機表格不分頁：個位數台、固定少量（照後台鐵則 5-1 的例外寫理由）</li>
+  </ul></div>
+</section>
+</body></html>

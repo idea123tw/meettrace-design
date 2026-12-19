@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TMS-05 Teams 逐字稿帶入的畫面</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f3f5f9; --card: #fff;
+    --primary: #0078d4; --primary-soft: #e6f1fb;
+    --info: #0369a1; --info-soft: #e0f2fe; --warn: #b45309; --warn-soft: #fef3c7;
+    --ok: #15803d; --ok-soft: #dcfce7; --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { margin: 4px 0; color: var(--muted); max-width: 980px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 980px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  /* 手機框 */
+  .phone { width: 375px; background: var(--bg); border-radius: 28px; border: 10px solid #111827; overflow: hidden; }
+  .appbar { background: #fff; padding: 14px 16px; font-weight: 600; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .screen { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .lead { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tile { display: flex; gap: 12px; align-items: flex-start; }
+  .tile .ico { width: 28px; height: 28px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .tile .t { font-weight: 600; }
+  .tile .s { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+  .switch .txt { font-size: 14px; }
+  .switch .hint { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .tog { width: 40px; height: 24px; border-radius: 12px; background: #cbd5e1; position: relative; flex: none; }
+  .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .tog.on { background: var(--primary); }
+  .tog.on::after { left: 19px; }
+  .tog.off-dis { background: #e5e7eb; }
+  .divider { height: 1px; background: var(--line); margin: 6px 0 8px; }
+  .sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; letter-spacing: .02em; }
+  .kw { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px; }
+  .kw .v { color: var(--muted); font-size: 13px; }
+  .status { font-size: 12.5px; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .status.err { color: var(--danger); background: #fef2f2; }
+  .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .btn-tonal { background: var(--primary-soft); color: var(--primary); border-radius: 20px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+  .btn-text-danger { color: var(--danger); font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
+
+  .chip { display: inline-flex; gap: 4px; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; flex: none; }
+  .chip.info { background: var(--info-soft); color: var(--info); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.neutral { background: #eef2f7; color: #475569; }
+  .mcard .top { display: flex; justify-content: space-between; gap: 8px; }
+  .mcard .name { font-weight: 600; font-size: 15.5px; }
+  .mcard .when { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+
+  /* 關鍵字對話框 */
+  .sheet { background: #fff; border-radius: 16px; padding: 16px; margin: 0 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .sheet h3 { margin: 0 0 6px; font-size: 16px; }
+  .field { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0 4px; }
+  .help { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .sheet .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+  .btn { border-radius: 20px; padding: 7px 16px; font-size: 14px; font-weight: 600; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.ghost { color: var(--primary); }
+
+  /* 後台 */
+  .admin { width: 1080px; background: #f5f7fa; border-radius: 10px; border: 1px solid #d1d5db; overflow: hidden; }
+  .admin .top { background: #fff; padding: 18px 24px 0; }
+  .admin h1 { font-size: 20px; margin: 0; }
+  .admin .subtitle { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 24px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .tabs span { padding: 10px 2px; font-size: 14px; color: var(--muted); }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .admin .body { padding: 20px 24px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .acard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .acard h3 { margin: 0 0 4px; font-size: 15px; }
+  .acard .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .frow { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; align-items: start; }
+  .frow:first-of-type { border-top: 0; }
+  .frow label { font-size: 14px; font-weight: 600; padding-top: 6px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 14px; background: #fff; }
+  .input.small { width: 90px; }
+  .afoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .abtn { border-radius: 6px; padding: 7px 14px; font-size: 14px; border: 1px solid #cbd5e1; background: #fff; }
+  .abtn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stat { font-size: 28px; font-weight: 700; color: var(--primary); }
+  .rule li { margin: 4px 0; font-size: 13px; color: #374151; line-height: 1.5; }
+  table.grid { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+  table.grid th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+  table.grid td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .decisions { background: #fff; border-radius: 10px; padding: 16px 20px; max-width: 1080px; }
+  .decisions li { margin: 6px 0; line-height: 1.6; font-size: 14px; }
+
+  .banner { border-radius: 12px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .banner.info { background: var(--info-soft); }
+  .banner.ok { background: var(--ok-soft); }
+  .banner.warn { background: var(--warn-soft); }
+  .banner.neutral { background: #eef2f7; }
+  .banner .bi { font-size: 18px; line-height: 1; }
+  .banner .bt { font-weight: 600; font-size: 14px; }
+  .banner .bs { font-size: 12.5px; color: #374151; line-height: 1.5; margin-top: 2px; }
+  .banner .ba { margin-top: 8px; }
+  .scard .h { display: flex; gap: 10px; align-items: flex-start; }
+  .scard .n { font-weight: 600; font-size: 14px; }
+  .scard .m { font-size: 12.5px; color: var(--muted); }
+  .formf { margin: 4px 0; }
+  .formf .fl { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .formf .fv { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; background: #fff; }
+  .formf .fh { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+  .formf .fh.ok { color: var(--ok); }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TMS-05 Teams 逐字稿帶入的畫面</h1>
+  <p>後端在 TMS-02～04：會議多 <code>online_url</code>；<code>GET/POST /meetings/{id}/teams-transcript</code> 回 <code>{status, reason, imported, last_checked_at, next_check_at, auto}</code>；
+  Outlook 連結多 <code>teams</code> 狀態（ready／reconnect／not_connected），連結時可帶 <code>teams: true</code> 另外要逐字稿與錄影的授權；組織開關 <code>teams_transcript_auto_import</code>、<code>teams_recording_import</code>。
+  App 與 Flutter Web 同一套程式；組織開關放在 Angular 後台「會議設定 → 行事曆」分頁。</p>
+</header>
+
+<section class="board">
+  <h2>1. App／Web：會議詳細 → 資料來源分頁頂端的 Teams 橫幅</h2>
+  <p class="why">只有 <code>online_url</code> 是 Teams 連結的會議才出現，放在保留期限橫幅下面、資料來源清單上面。
+  一張橫幅、四種顏色對應狀態（圖示＋文字，不只靠顏色）：等會議結束（資訊）、已帶入（成功）、找不到／不能帶（中性或警示）。
+  「從 Teams 帶入」按鈕只給能上傳資料來源的人；正在檢查時按鈕轉圈。原因說成要怎麼做，不講技術名詞。</p>
+  <div class="row">
+    <div>
+      <div class="label">A. 會議還沒結束／等 Teams 產生逐字稿</div>
+      <div class="phone">
+        <div class="appbar">部門週會</div>
+        <div class="screen">
+          <div class="banner info"><div class="bi">🕒</div><div>
+            <div class="bt">Teams 逐字稿：等會議結束</div>
+            <div class="bs">會議結束後約 15 分鐘自動帶入；下次檢查 12/9 15:20。</div>
+            <div class="ba"><span class="btn-tonal">從 Teams 帶入</span></div></div></div>
+          <div class="lead">還沒有資料來源。可以上傳錄音、逐字稿或文件。</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">B. 已帶入（清單出現 Teams 來源）</div>
+      <div class="phone">
+        <div class="appbar">部門週會</div>
+        <div class="screen">
+          <div class="banner ok"><div class="bi">✅</div><div>
+            <div class="bt">Teams 逐字稿：已帶入 1 份</div>
+            <div class="bs">發言人已依姓名對上 3 位參與人，可在逐字稿裡改。上次檢查 12/9 15:22。</div>
+            <div class="ba"><span class="btn-tonal">再檢查一次</span></div></div></div>
+          <div class="card scard"><div class="h"><div class="ico" style="font-size:18px">📝</div><div style="flex:1">
+            <div class="n">Teams_2026-12-09_1400.vtt</div>
+            <div class="m">逐字稿 · 42 KB</div>
+            <div class="meta" style="margin-top:6px"><span class="chip info">Ⓣ 來自 Teams</span></div></div><span class="chip ok">完成</span></div></div>
+          <div class="card scard"><div class="h"><div class="ico" style="font-size:18px">🎬</div><div style="flex:1">
+            <div class="n">Teams_2026-12-09_1400.mp4</div>
+            <div class="m">影片 · 58:12 · 312 MB</div>
+            <div class="meta" style="margin-top:6px"><span class="chip info">Ⓣ 來自 Teams</span></div></div><span class="chip ok">完成</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">C. 不能帶入（每種原因的說法）</div>
+      <div class="phone">
+        <div class="appbar">部門週會</div>
+        <div class="screen">
+          <div class="banner neutral"><div class="bi">ℹ️</div><div>
+            <div class="bt">Teams 逐字稿：沒有逐字稿</div>
+            <div class="bs">主辦人開會時沒有開啟轉錄。下次在 Teams 會議中按「開始轉錄」。</div></div></div>
+          <div class="banner warn"><div class="bi">⚠️</div><div>
+            <div class="bt">Teams 逐字稿：還沒授權</div>
+            <div class="bs">請主辦人到「我的 → 行事曆連結」連結 Teams 逐字稿。</div></div></div>
+          <div class="banner warn"><div class="bi">⚠️</div><div>
+            <div class="bt">Teams 逐字稿：只有主辦人能帶</div>
+            <div class="bs">Teams 只讓會議主辦人讀逐字稿。請主辦人連結 Teams 後按「從 Teams 帶入」。</div></div></div>
+          <div class="banner neutral"><div class="bi">ℹ️</div><div>
+            <div class="bt">Teams 逐字稿：找不到這場會議</div>
+            <div class="bs">確認會議的 Teams 連結是否正確。</div>
+            <div class="ba"><span class="btn-tonal">從 Teams 帶入</span></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="why">其他原因：<b>平台沒開</b>（not_configured）→「目前沒有開放 Teams 帶入」；<b>資料來源滿了</b>（source_limit）→「這場會議的資料來源已達上限」；
+  <b>錄影太大／太長／讀不了</b> → 只寫在錄影那一行說明，不影響逐字稿；<b>其他錯誤</b> → 「暫時連不上 Teams，稍後會自動再試」。組織沒開自動帶入（auto=false）時說明改成「按『從 Teams 帶入』手動帶入」。</p>
+
+  <h2>2. App／Web：建立、修改會議 → 線上會議連結</h2>
+  <p class="why">地點下面加一欄「線上會議連結」，貼 Teams 或 Meet 連結都可以；地點裡貼了連結就自動帶進來（後端本來就會從地點抓）。
+  是 Teams 連結時欄位下面提示「會議結束後可以帶入 Teams 逐字稿」。</p>
+  <div class="row">
+    <div class="phone">
+      <div class="appbar">建立會議</div>
+      <div class="screen">
+        <div class="formf"><div class="fl">地點</div><div class="fv">3F 大會議室</div></div>
+        <div class="formf"><div class="fl">線上會議連結</div><div class="fv" style="color:#374151">https://teams.microsoft.com/l/meetup-join/19%3ameeting…</div>
+          <div class="fh ok">Ⓣ Teams 會議：結束後可以帶入 Teams 逐字稿</div></div>
+        <div class="formf"><div class="fl">參與人</div><div class="fv">王小明、陳美玲、林大華</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>3. App／Web：我的 → 行事曆連結 → Outlook 卡片</h2>
+  <p class="why">在已連結的 Outlook 卡片多一段「Teams 會議」：狀態一行＋按鈕。沒授權過的顯示「連結 Teams 逐字稿」，按下去重新走授權（多要逐字稿與錄影權限）；
+  需要組織的 IT 先同意時（admin_consent_required）沿用現有的說明。後端的「要重新連結」分不出沒同意過與失效，一律顯示「連結 Teams 逐字稿」；整個 Outlook 授權失效時沿用卡片上方原本的「重新連結」，這段先不顯示。</p>
+  <div class="row">
+    <div>
+      <div class="label">A. 還沒連 Teams</div>
+      <div class="phone">
+        <div class="appbar">行事曆連結</div>
+        <div class="screen">
+          <div class="card">
+            <div class="tile"><div class="ico">🗓</div><div><div class="t">Outlook</div><div class="s">me@example.com<br>上次同步：12/9 14:05</div></div></div>
+            <div class="divider"></div>
+            <div class="sub">Teams 會議</div>
+            <div class="switch"><div><div class="txt">逐字稿與錄影</div><div class="hint">你主辦的 Teams 會議結束後，自動把逐字稿帶進議跡。第一次需要組織 IT 同意授權。</div></div></div>
+            <div class="actions"><span class="btn-tonal">連結 Teams 逐字稿</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="label">B. 已連結</div>
+      <div class="phone">
+        <div class="appbar">行事曆連結</div>
+        <div class="screen">
+          <div class="card">
+            <div class="tile"><div class="ico">🗓</div><div><div class="t">Outlook</div><div class="s">me@example.com</div></div></div>
+            <div class="divider"></div>
+            <div class="sub">Teams 會議</div>
+            <div class="switch"><div><div class="txt">逐字稿與錄影</div><div class="hint">你主辦的 Teams 會議結束後，自動把逐字稿帶進議跡。</div></div><span class="chip ok">✓ 已連結</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. Angular 後台：會議設定 → 行事曆分頁</h2>
+  <p class="why">在 P3-34 的「行事曆自動建立會議」卡片下面加一張「Teams 會議」卡：兩個開關（自動帶入逐字稿、一併帶入錄影），右邊說明卡寫清楚前提：
+  主辦人要連 Outlook 並授權 Teams、Teams 要開轉錄、錄影會占用量。錄影開關不跟著自動帶入停用（手動「從 Teams 帶入」也照這個開關帶錄影）。兩張卡共用一組「儲存」，放在 Teams 卡下面。</p>
+  <div class="row">
+    <div class="admin">
+      <div class="top"><h1>會議設定</h1><div class="subtitle">會議類型、範本與行事曆</div>
+        <div class="tabs"><span>會議類型</span><span>會議範本</span><span class="on">行事曆</span></div></div>
+      <div class="body">
+        <div>
+          <div class="acard" style="margin-bottom:16px"><h3>行事曆自動建立會議</h3><div class="hint">（P3-34 既有內容，略）</div></div>
+          <div class="acard">
+            <h3>Teams 會議</h3>
+            <div class="hint">會議結束後，從 Teams 帶入逐字稿當資料來源。帶入的內容一樣要人確認才會成為正式紀錄。</div>
+            <div class="frow"><label>自動帶入逐字稿</label><div><div class="tog on"></div><div class="hint" style="margin-top:6px">關掉後只能在會議裡按「從 Teams 帶入」。</div></div></div>
+            <div class="frow"><label>一併帶入錄影</label><div><div class="tog"></div><div class="hint" style="margin-top:6px">錄影會占儲存空間與轉錄分鐘數；已經有逐字稿時通常不需要。</div></div></div>
+            <div class="afoot"><span class="abtn">取消</span><span class="abtn primary">儲存</span></div>
+          </div>
+        </div>
+        <div class="acard">
+          <h3>使用前提</h3>
+          <ul class="rule">
+            <li>主辦人在「我的 → 行事曆連結」連 Outlook 並按「連結 Teams 逐字稿」</li>
+            <li>第一次授權需要組織的 Microsoft 365 管理員同意（Entra ID 管理員同意）</li>
+            <li>Teams 會議中要開啟「轉錄」才有逐字稿；Teams 會提示所有與會者，視同已告知</li>
+            <li>只帶主辦人自己的會議（Teams 的限制）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>決定</h2>
+  <div class="decisions"><ul>
+    <li>橫幅只在 Teams 會議出現，不在一般會議放空的 Teams 區塊。</li>
+    <li>「從 Teams 帶入」用 POST，立即檢查一次；按鈕權限跟上傳資料來源一樣（source:upload＋能編輯會議）。</li>
+    <li>來源卡片的「來自 Teams」小標用資訊色＋文字，跟「來自行事曆」一致。</li>
+    <li>發言人對應方式多一種「依姓名」（name_match）：App 只認得這個代碼，不另外顯示（現有的發言人清單也不顯示對應方式）。</li>
+    <li>線上會議連結欄放在地點下面；修改時清空就送空字串（後端存 null）。</li>
+  </ul></div>
+</section>
+</body>
+</html>

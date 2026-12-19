@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜REC-28 App 錄音的操作說明</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --sun: #ffe9a8; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; display: flex; flex-direction: column; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .bar .sp { flex: 1; }
+  .bar .q { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 16px; overflow: hidden; }
+  .card { background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); margin-bottom: 12px; }
+  .card .t { font-weight: 800; }
+  .card .b { margin-top: 6px; line-height: 1.55; font-size: 13.5px; color: #3b4150; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .tm { font-size: 52px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .btn { height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; background: var(--primary); color: #fff; }
+  .btn.tonal { background: #dceafa; color: #0b4f8a; flex: 1; }
+  .two { display: flex; gap: 12px; }
+  .bars { display: flex; gap: 4px; align-items: center; height: 56px; justify-content: center; }
+  .bars i { width: 6px; border-radius: 3px; background: var(--primary); display: block; }
+  .intro { flex: 1; display: flex; flex-direction: column; padding: 16px 24px 24px; }
+  .skip { align-self: flex-end; color: var(--primary); font-weight: 800; height: 48px; display: flex; align-items: center; }
+  .art { width: 200px; height: 200px; border-radius: 50%; background: var(--sun); margin: 12px auto 20px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+  .intro h3 { font-size: 20px; margin: 0 0 12px; text-align: center; }
+  .intro ul { margin: 0; padding-left: 20px; line-height: 1.7; font-size: 14.5px; }
+  .dots { display: flex; gap: 8px; justify-content: center; margin: 16px 0; }
+  .dots i { width: 8px; height: 8px; border-radius: 4px; background: #c9cdd6; display: block; }
+  .dots i.on { width: 24px; background: var(--primary); }
+  .stat { display: flex; gap: 10px; align-items: flex-start; text-align: left; font-size: 13.5px; line-height: 1.5; }
+  .stat .ic { width: 24px; flex: none; text-align: center; }
+  .stats { background: #fff; border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; width: 100%; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .faq h4 { margin: 14px 0 6px; font-size: 14.5px; }
+  .faq p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #3b4150; }
+  .entry { display: flex; gap: 12px; align-items: center; }
+  .entry .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--info-sub); display: flex; align-items: center; justify-content: center; font-size: 20px; flex: none; }
+  .entry b { display: block; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>REC-28 App 錄音的操作說明</h1>
+  <p>第一次按「開始錄音」前先看 3 頁簡短引導（可以略過、看完自動接著開始錄）；錄音畫面右上角「?」隨時打開說明；錄音畫面的文字改白話：存到雲端多久、手機上還有多久等上傳、最長可以錄多久、還剩多久。「使用說明」最上面多一篇「用手機錄會議」（App 內建，跟後端的說明分開，離線也看得到）。</p>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>1. 引導第 1 頁：手機怎麼放</h2>
+    <p class="why">全螢幕，左上返回（這次先不錄）、右上「略過」（不看了、直接錄），下面三個點表示第幾頁、「下一步」。插圖用既有的淡黃圓底（之後 ART 可換成正式插圖）。</p>
+    <div class="phone">
+      <div class="intro">
+        <div class="skip">略過</div>
+        <div class="art">📱</div>
+        <h3>手機怎麼放</h3>
+        <ul><li>放在桌子中間、靠近說話的人</li><li>不要蓋住手機下方的麥克風</li><li>開始前可以先按「試音」</li></ul>
+        <div style="flex:1"></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="btn">下一步</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>2. 引導第 2 頁：錄音中可以做什麼</h2>
+    <p class="why">可以：切到別的 App、關螢幕。會暫停：接電話、LINE 通話、播放語音或影片，要按「繼續錄音」（會用通知提醒）。</p>
+    <div class="phone">
+      <div class="intro">
+        <div class="skip">略過</div>
+        <div class="art">🔒</div>
+        <h3>錄音中可以做什麼</h3>
+        <ul><li>可以切到別的 App、可以關螢幕，錄音會繼續</li><li>接電話、LINE 通話、播放語音或影片會暫停錄音，要按「繼續錄音」才接著錄（會跳通知提醒你）</li></ul>
+        <div style="flex:1"></div>
+        <div class="dots"><i></i><i class="on"></i><i></i></div>
+        <div class="btn">下一步</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>3. 引導第 3 頁：錄完會怎樣</h2>
+    <p class="why">最後一頁按鈕是「開始錄音」：看完直接開始（照樣走告知、權限、空間的確認）。看過一次就不再出現，之後從「?」重看。</p>
+    <div class="phone">
+      <div class="intro">
+        <div class="skip">略過</div>
+        <div class="art">☁️</div>
+        <h3>錄完會怎樣</h3>
+        <ul><li>每 5 分鐘自動存一段到雲端；手機沒電或 App 被關掉，最多只少最後 5 分鐘</li><li>按停止後自動整理逐字稿與會議記錄，大約幾分鐘就好，好了會通知你</li></ul>
+        <div style="flex:1"></div>
+        <div class="dots"><i></i><i></i><i class="on"></i></div>
+        <div class="btn">🎙 開始錄音</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>4. 錄音畫面：白話的進度</h2>
+    <p class="why">「已錄 19 段、已上傳 18 段」改成兩行（做的時候不加圖示，跟上下的狀態文字同一種灰字）：☁ 已存到雲端 90 分鐘，手機上還有 5 分鐘等上傳；⏱ 最長可以錄 4 小時，還可以錄 2 小時 25 分。右上角「?」打開說明。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音<span class="sp"></span><span class="q">?</span></div>
+      <div class="body">
+        <div class="center">
+          <div style="font-weight:800">產品週會</div>
+          <div class="tm">1:35:00</div>
+          <div class="muted">錄音中</div>
+          <div class="bars"><i style="height:20px"></i><i style="height:34px"></i><i style="height:12px"></i><i style="height:40px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:36px"></i><i style="height:14px"></i></div>
+          <div class="stats">
+            <div class="stat"><span class="ic">☁</span><span>已存到雲端 90 分鐘，手機上還有 5 分鐘等上傳</span></div>
+            <div class="stat"><span class="ic">⏱</span><span>最長可以錄 4 小時，還可以錄 2 小時 25 分</span></div>
+          </div>
+          <div class="muted">離開這個畫面、關螢幕都會繼續錄。</div>
+        </div>
+        <div class="two"><div class="btn tonal">⏸ 暫停</div><div class="btn" style="flex:1">■ 停止</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>5. 說明頁「用手機錄會議」</h2>
+    <p class="why">引導的三段（每段一張卡）＋常見問題。從錄音畫面的「?」或「我的 → 使用說明」最上面進來；下面有「再看一次引導」。</p>
+    <div class="phone">
+      <div class="bar">← 用手機錄會議</div>
+      <div class="body" style="overflow:hidden">
+        <div class="card"><div class="t">手機怎麼放</div><div class="b">放在桌子中間、靠近說話的人；不要蓋住手機下方的麥克風。開始前可以先按「試音」。</div></div>
+        <div class="card"><div class="t">錄音中可以做什麼</div><div class="b">可以切到別的 App、關螢幕。接電話、LINE 通話、播放語音會暫停，要按「繼續錄音」。</div></div>
+        <div class="card"><div class="t">錄完會怎樣</div><div class="b">每 5 分鐘自動存一段到雲端……</div></div>
+        <div class="faq">
+          <h4>「5 分鐘一段」是什麼？</h4>
+          <p>錄音時每 5 分鐘存成一個小檔、馬上傳上雲端，手機出狀況也只少最後一段。你不用管這些小檔。</p>
+          <h4>下載到的是完整的一個檔嗎？</h4>
+          <p>是。停止後伺服器會把各段照順序接成一個完整的錄音檔……</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>6. 使用說明最上面的入口</h2>
+    <p class="why">使用說明列表（內容來自後端）上面先放這一篇（App 內建），一張卡片：圖示＋標題＋一句摘要。</p>
+    <div class="phone">
+      <div class="bar">← 使用說明</div>
+      <div class="body">
+        <div class="card"><div class="entry"><span class="ic">🎙</span><div><b>用手機錄會議</b><span class="muted">手機怎麼放、錄音中可以做什麼、錄完會怎樣</span></div></div></div>
+        <div class="card"><div class="t">記錄人</div><div class="b">建立會議、上傳錄音、整理會議記錄</div></div>
+        <div class="card"><div class="t">任務負責人</div><div class="b">回報進度、申請延期</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">自審：引導頁大字級時文字可能超過一屏，中間區要能捲動、按鈕固定在下方。最長可錄的時數讀平台參數（現在 240 分鐘），還沒讀到時不顯示那一行。手機上還有多久＝已錄時間－已存到雲端，所以正在寫的那一段也算在「手機上」。</p>
+</body>
+</html>

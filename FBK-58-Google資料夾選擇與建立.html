@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-58 Google 雲端硬碟資料夾：一層一層選、可以建新的</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --info-soft: #e6f1fb; --warn: #b45309; --warn-soft: #fef3c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .modal { width: 500px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; font-size: 14px; }
+  .mh { background: var(--info-soft); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+  .mh h3 { margin: 0; font-size: 17px; } .x { color: var(--muted); }
+  .mb { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .cur { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .cur b { font-weight: 600; } .muted { color: var(--muted); font-size: 12.5px; }
+  h4 { margin: 0 0 6px; font-size: 14px; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.p { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+  .fg { display: flex; flex-direction: column; gap: 6px; } .fg label { font-size: 13px; color: #374151; }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; min-width: 180px; }
+  .sel { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 28px 0 10px; display: flex; align-items: center; min-width: 220px; position: relative; }
+  .sel::after { content: "▾"; position: absolute; right: 10px; color: var(--muted); }
+  .mf { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: flex-end; }
+  .picker { width: 620px; background: #fff; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.2); font-size: 14px; overflow: hidden; }
+  .ph { padding: 14px 20px 0; font-size: 20px; }
+  .ptabs { display: flex; gap: 24px; padding: 10px 20px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .ptabs span { padding-bottom: 8px; } .ptabs .on { border-bottom: 3px solid var(--primary); font-weight: 600; }
+  .crumb { padding: 10px 20px; color: var(--muted); } .crumb b { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px 16px; }
+  .f { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .f.on { background: var(--info-soft); border-color: var(--primary); }
+  .pf { display: flex; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
+  .pb { background: #4285f4; color: #fff; padding: 6px 18px; border-radius: 4px; } .pc { border: 1px solid #ccc; padding: 6px 18px; border-radius: 4px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 40px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-58 Google 雲端硬碟資料夾：一層一層選、可以建新的</h1>
+  <p>使用者 12/19：選資料夾的 Google 視窗「是完整看到我 GD 資料夾的內容？畫面很不友善的編排方式，沒有 tree 結構嗎？另外我要怎麼建新的資料夾呢？可是我在我的 GD 下也看不到他們」。<br>
+  原因：我們叫 Google 的視窗時沒指定從哪裡開始，Google 就把整個帳號<b>每一層的資料夾全部攤平</b>、照最近修改排（7、6、5、segments 這些其實藏在別的資料夾很深的地方，所以「我的雲端硬碟」最上層看不到）。
+  Google 的視窗本身沒有樹狀、也不能建資料夾，這兩件事由我們自己補。</p>
+</header>
+<section class="board">
+  <div>
+    <div class="label">① 按「選資料夾」（📂）先開這個對話框（Google 的連結才有；OneDrive／SharePoint 照舊一層一層選）</div>
+    <div class="modal">
+      <div class="mh"><h3>選 Google 雲端硬碟的資料夾</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="cur"><span class="muted">目前送到</span><br><b>📁 議跡</b>　<span class="muted">user@example.com</span></div>
+        <div>
+          <h4>選既有的資料夾</h4>
+          <div class="muted" style="margin-bottom:8px">從「我的雲端硬碟」最上層開始，點兩下進到下一層，選好按「選取」。</div>
+          <span class="btn">📂 從雲端硬碟選…</span>
+        </div>
+        <div>
+          <h4>建立新資料夾</h4>
+          <div class="row">
+            <div class="fg"><label>名稱</label><span class="in">議跡</span></div>
+            <div class="fg"><label>建在</label><span class="sel">目前的資料夾「議跡」底下</span></div>
+            <span class="btn p">建立並使用</span>
+          </div>
+          <div class="muted" style="margin-top:6px">「建在」的選項：我的雲端硬碟最上層／目前的資料夾底下（還沒選過就只有最上層）。要建在別的地方：先用上面選到那個資料夾，再回來建。</div>
+        </div>
+      </div>
+      <div class="mf"><span class="btn">關閉</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="label">② 「從雲端硬碟選…」打開的 Google 視窗：從最上層開始、有路徑，不再攤平</div>
+    <div class="picker">
+      <div class="ph">選取資料夾</div>
+      <div class="ptabs"><span class="on">我的雲端硬碟</span><span>共用雲端硬碟</span></div>
+      <div class="crumb">我的雲端硬碟 › <b>NAS-Backup</b></div>
+      <div class="grid">
+        <div class="f on">📁 會議紀錄</div><div class="f">📁 2025</div><div class="f">📁 2026</div>
+        <div class="f">📁 照片</div><div class="f">📁 合約</div><div class="f">📁 其他</div>
+      </div>
+      <div class="pf"><span class="pb">選取</span><span class="pc">取消</span></div>
+    </div>
+  </div>
+</section>
+<div class="note">
+  <b>為什麼不做成我們自己的樹狀清單</b>：議跡跟 Google 要的權限是「只碰議跡建的、或你在 Google 視窗裡選過的檔案」（drive.file），看不到你其他的資料夾，這是刻意的：要看全部得申請 Google 的高風險權限（每年安全稽核），使用者授權時也會看到「可以看、改、刪你所有的雲端硬碟檔案」。所以瀏覽一定要在 Google 自己的視窗裡做。<br>
+  <b>建立新資料夾</b>：議跡自己建的資料夾本來就碰得到，建好直接設成送出的資料夾。同一個位置已經有議跡建過的同名資料夾就直接用，不重複建。<br>
+  <b>共用雲端硬碟</b>：公司用 Google Workspace 的共用雲端硬碟也能選（第二個頁籤）。<br>
+  <b>一起改的地方</b>：文件設定的「雲端硬碟」、錄音放哪裡（組織的），後台與 App 都一樣。
+</div>
+</body>
+</html>

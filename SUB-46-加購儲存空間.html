@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>SUB-46 加購儲存空間 設計稿</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3f4f6;margin:0;padding:24px;color:#1f2937;font-size:14px}
+  h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:32px 0 12px}
+  .lead,.muted{color:#6b7280} .muted{font-size:13px} .lead{margin:0 0 24px}
+  .admin{width:1160px;background:#f5f6f8;border:1px solid #e5e7eb;border-radius:8px;padding:24px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:24px}
+  .pad{padding:20px}
+  .head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px}
+  .head b{font-size:15px}
+  .btn{display:inline-block;border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:5px 12px;font-size:13px;white-space:nowrap}
+  .btn.p{background:#0078D4;color:#fff;border-color:#0078D4}
+  .chips{display:flex;gap:8px;margin-bottom:16px} .chip{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:5px 12px}
+  table{width:100%;border-collapse:collapse} th{background:#f9fafb;text-align:left;font-size:13px;padding:8px 20px;color:#6b7280;font-weight:600} td{padding:10px 20px;border-top:1px solid #eef0f2}
+  .tag{border-radius:4px;padding:2px 8px;font-size:12px;background:#f3f4f6;color:#4b5563;white-space:nowrap} .ok{background:#ecfdf5;color:#047857} .warn{background:#fffbeb;color:#92400e} .use{background:#e6f2fb;color:#0065b3}
+  .alert{border-radius:8px;padding:10px 14px;margin-bottom:16px;background:#fffbeb;color:#92400e;display:flex;justify-content:space-between;align-items:center;gap:12px} .alert.i{background:#eff6ff;color:#1e40af}
+  .sw{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px} .sw i{flex:none;width:36px;height:20px;border-radius:10px;background:#d1d5db;margin-top:2px} .sw i.on{background:#0078D4}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .phone{width:360px;background:#fff;border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden}
+  .bar{height:56px;display:flex;align-items:center;padding:0 16px;font-weight:600;border-bottom:1px solid #e5e7eb}
+  .c{padding:16px;display:flex;flex-direction:column;gap:12px;background:#fafafa}
+  .pc{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px} .pc h3{margin:0 0 6px;font-size:15px}
+  .pb{display:inline-block;border:1px solid #2563eb;color:#2563eb;border-radius:10px;padding:8px 14px;font-weight:600;margin:8px 8px 0 0;font-size:13px}
+  .pb.f{background:#2563eb;color:#fff} .t{color:#2563eb;font-weight:600;font-size:13px;margin:12px 12px 0 0;display:inline-block}
+  .dlg{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.15);width:360px} .dlg h3{margin:0 0 8px}
+  .opt{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin-top:8px} .opt.s{border-color:#2563eb;background:#eff6ff}
+  .cap{width:360px;font-size:13px;color:#4b5563;padding-left:18px} .cap li,.notes li{margin-bottom:4px}
+  .u{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px} .u .card{margin:0}
+  .v{font-size:20px;font-weight:600;margin:8px 0} .v small{font-size:13px;font-weight:400;color:#6b7280} .v span{font-weight:400;color:#6b7280}
+  .bar8{height:8px;border-radius:6px;background:#e5e7eb;overflow:hidden} .bar8 i{display:block;height:100%;background:#0078D4} .bar8 i.w{background:#f59e0b} .bar8 i.f{background:#dc2626}
+  .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:12px} .ways b{display:block;margin-bottom:4px}
+  .modal{width:500px;background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.15)} .modal .in{padding:16px 20px} .modal .ft{padding:12px 20px;border-top:1px solid #e5e7eb;text-align:right}
+  .f{display:inline-block;margin:0 16px 12px 0;vertical-align:top} .f label{display:block;font-size:13px;margin-bottom:6px} .f div{border:1px solid #d1d5db;border-radius:6px;height:34px;line-height:32px;padding:0 10px;min-width:110px}
+</style>
+</head>
+<body>
+<h1>SUB-46 加購儲存空間</h1>
+<p class="lead">上限＝方案內含＋加購份數 × 每份大小。放在客戶自己雲端硬碟的不算。停用或到期後超過上限只擋新上傳，已有的照常能聽。</p>
+
+<h2>一、組織後台：方案與用量（快滿時）</h2>
+<div class="admin">
+  <div class="u">
+    <div class="card pad"><div class="muted">2026-12 會議處理時數</div><div class="v">12.5 <span>/ 20.0</span> <small>小時</small></div><div class="bar8"><i style="width:62%"></i></div><div class="muted" style="margin-top:8px">剩 7.5 小時</div></div>
+    <div class="card pad"><div class="muted">帳號數（啟用中）</div><div class="v">5 <span>/ 10</span> <small>個</small></div><div class="bar8"><i style="width:50%"></i></div><div class="muted" style="margin-top:8px">還可以加 5 個</div></div>
+    <div class="card pad"><div class="muted">儲存空間</div><div class="v">52.1 <span>/ 60</span> <small>GB</small></div><div class="bar8"><i class="w" style="width:87%"></i></div><div style="margin-top:8px;color:#92400e;font-size:13px">剩 7.9 GB・方案 50 GB＋加購 10 GB</div></div>
+  </div>
+  <div class="card pad"><b style="font-size:15px">儲存空間快滿了</b><div class="muted">滿了之後不能再上傳新的錄音和檔案，已有的不受影響。可以選一個做法：</div>
+    <div class="ways">
+      <div><b>加購空間</b><div class="muted">每份 10 GB，每月 NT$ 50</div><br><span class="btn p">申請加購</span></div>
+      <div><b>連自己的雲端硬碟</b><div class="muted">錄音改放組織的 Google 雲端硬碟或 OneDrive，不佔這裡的空間</div><br><span class="btn">設定錄音放哪裡</span></div>
+      <div><b>縮短錄音保存天數</b><div class="muted">太舊的錄音自動刪掉，逐字稿和會議記錄會留著</div><br><span class="btn">設定保存天數</span></div>
+    </div></div>
+</div>
+<ul class="notes">
+  <li>不限空間：只寫用了多少、「不限」，沒有進度條也沒有加購。</li>
+  <li>沒快滿：三個做法的卡不出現，儲存空間那格底下有一顆小的「申請加購」連結。</li>
+  <li>滿了：進度條紅色，標題改「儲存空間已滿」，第一句改成「現在不能上傳新的錄音和檔案」。</li>
+  <li>已經有處理中的申請：「申請加購」不出現（同時只能一筆）。</li>
+</ul>
+
+<h2>二、申請加購的視窗，與平台方開通的視窗</h2>
+<div class="row">
+  <div class="modal"><div class="head"><b>申請加購儲存空間</b>✕</div><div class="in">
+    <div class="f"><label>加購幾份 *</label><div>1</div></div><p class="muted" style="margin:0 0 12px">加 10 GB，每月 NT$ 50；上限會從 60 GB 變成 70 GB</p>
+    <div class="f"><label>聯絡人</label><div>王小明</div></div><div class="f"><label>聯絡電話 *</label><div>0900-000-000</div></div></div>
+    <div class="ft"><span class="btn">取消</span> <span class="btn p">送出申請</span></div></div>
+  <div class="modal"><div class="head"><b>加購儲存空間：範例公司</b>✕</div><div class="in">
+    <p class="muted" style="margin:0 0 12px">現在 1 份（10 GB）。改完馬上生效，舊的那一筆會留在訂閱紀錄。</p>
+    <div class="f"><label>改成幾份 *</label><div>2</div></div><div class="f"><label>每份每月</label><div>$ 50</div></div><div class="f"><label>到哪一天（含）</label><div>不填＝沒有期限</div></div>
+    <p style="margin:0">加購共 20 GB，每月 $100</p></div>
+    <div class="ft"><span class="btn" style="float:left;color:#b91c1c">停用加購</span><span class="btn">取消</span> <span class="btn p">儲存</span></div></div>
+</div>
+<ul class="notes">
+  <li>平台方的入口：租戶 →「方案」頁籤的概況多一列「儲存空間」，右上多一顆「加購儲存空間」。方案不限空間、或平台方手動設過上限時，那一列寫明原因，按鈕不出現。</li>
+  <li>升級申請清單：「希望的方案」欄寫「加購儲存空間 1 份」，按「開通」直接打開右邊這個視窗並帶好份數。</li>
+  <li>價目表：方案多一格「內含儲存空間 GB」（留空＝不限）；「加購儲存空間」那一項填每份大小與單價。</li>
+</ul>
+
+<h2>三、App：組織管理 → 方案與用量</h2>
+<div class="row">
+  <div><div class="phone"><div class="bar">← 方案與用量</div><div class="c">
+    <div class="pc"><div style="display:flex;justify-content:space-between"><span class="muted">帳號數</span><span>5／10 個</span></div><div class="bar8" style="margin:6px 0 14px"><i style="width:50%"></i></div>
+      <div style="display:flex;justify-content:space-between"><span class="muted">儲存空間</span><span>52.1／60 GB</span></div><div class="bar8" style="margin:6px 0"><i class="w" style="width:87%"></i></div><div class="muted">方案 50 GB＋加購 10 GB</div></div>
+    <div class="pc"><h3>儲存空間快滿了</h3><div class="muted">可以加購空間（每份 10 GB，每月 NT$ 50）、把錄音改放組織自己的雲端硬碟，或縮短錄音保存天數。</div>
+      <span class="pb f">申請加購</span><span class="pb">錄音放哪裡</span></div>
+  </div></div><ul class="cap"><li>手機寬度只看不改：兩顆按鈕不出現，文字照顯示。</li><li>申請加購的視窗跟申請升級同一個樣子，只是把方案和帳號數換成「加購幾份」。</li></ul></div>
+</div>
+</body>
+</html>

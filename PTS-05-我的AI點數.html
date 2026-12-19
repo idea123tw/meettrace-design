@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>PTS-05 我的 AI 點數（App／網頁版）設計稿</title>
+<style>
+  body { font-family: system-ui, "Noto Sans TC", sans-serif; background: #f3f4f6; margin: 0; padding: 24px; color: #1f2937; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .lead { color: #6b7280; margin: 0 0 24px; font-size: 14px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .phone { width: 360px; background: #fff; border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,.08); overflow: hidden; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 600; border-bottom: 1px solid #e5e7eb; }
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #fafafa; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .big { font-size: 22px; font-weight: 700; }
+  .muted { color: #6b7280; font-size: 13px; }
+  .track { height: 8px; background: #e5e7eb; border-radius: 4px; margin: 8px 0; overflow: hidden; }
+  .fill { height: 100%; background: #2563eb; }
+  .fill.warn { background: #d97706; }
+  .fill.out { background: #dc2626; }
+  .section { font-size: 13px; font-weight: 600; color: #6b7280; margin: 8px 0 0; }
+  .entry { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f1f1; font-size: 14px; }
+  .entry:last-child { border-bottom: none; }
+  .entry .pts { font-weight: 600; white-space: nowrap; }
+  .tag { font-size: 11px; background: #ecfdf5; color: #047857; border-radius: 4px; padding: 1px 6px; margin-left: 4px; }
+  .note { background: #eff6ff; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #1e40af; }
+  .note.warn { background: #fffbeb; color: #92400e; }
+  .btn { background: #2563eb; color: #fff; border-radius: 10px; padding: 12px; text-align: center; font-weight: 600; }
+  .dialog { background: #fff; border-radius: 20px; padding: 20px; margin: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.15); }
+  .dialog h3 { margin: 0 0 8px; }
+  .actions { display: flex; justify-content: flex-end; gap: 16px; margin-top: 16px; color: #2563eb; font-weight: 600; }
+  .caption { width: 360px; font-size: 13px; color: #4b5563; margin-top: 8px; }
+  .caption li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<h1>PTS-05 我的 AI 點數</h1>
+<p class="lead">App 與網頁版同一份（網頁版就是 Flutter Web）。入口：「我的」頁的「AI 點數」卡片（行事曆連結底下）。</p>
+
+<div class="row">
+  <div>
+    <div class="phone">
+      <div class="bar">← AI 點數</div>
+      <div class="content">
+        <div class="muted">AI 整理記錄、擷取追蹤事項、語音辨識都會用點數。用完了工作會排隊，到重置時間自動處理。</div>
+        <div class="card">
+          <h3>每 5 小時</h3>
+          <div><span class="big">剩 700</span> <span class="muted">/ 1,000 點</span></div>
+          <div class="track"><div class="fill" style="width:30%"></div></div>
+          <div class="muted">2 小時 15 分後重置（14:30）</div>
+        </div>
+        <div class="card">
+          <h3>每週</h3>
+          <div><span class="big">剩 3,800</span> <span class="muted">/ 5,000 點</span></div>
+          <div class="track"><div class="fill" style="width:24%"></div></div>
+          <div class="muted">12/13（六）09:00 重置</div>
+        </div>
+        <div class="card">
+          <h3>組織本週</h3>
+          <div><span class="big">不限制</span></div>
+          <div class="muted">組織本週已用 5,300 點</div>
+        </div>
+        <div class="section">最近使用</div>
+        <div class="card" style="padding:4px 16px">
+          <div class="entry"><div>週會 12/10<div class="muted">整理會議記錄 · 14:05</div></div><div class="pts">180 點</div></div>
+          <div class="entry"><div>週會 12/10<div class="muted">語音辨識 · 13:40 <span class="tag">組織自備</span></div></div><div class="pts">0 點</div></div>
+          <div class="entry"><div>—<div class="muted">AI 問答 · 12/09 16:20</div></div><div class="pts">12 點</div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>三層各一張卡：剩幾點／上限、進度條（用掉 80% 變橘、用完變紅）、多久後重置。還沒扣過點的那一層寫「還沒開始計算」。</li>
+      <li>不限制的層只寫「不限制」與已用量，不畫進度條。</li>
+      <li>最近使用：最近 50 筆，同一場會議、同一種用途連續的合併成一列（分段整理記錄會有很多筆）。固定 50 筆不分頁。</li>
+      <li>組織用自己的服務商：0 點，標「組織自備」。</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="bar">← 週會 12/10</div>
+      <div class="content">
+        <div class="card">
+          <h3>會議記錄</h3>
+          <div class="muted">逐字稿改過了，可以重新產生。</div>
+          <div style="height:12px"></div>
+          <div class="btn">重新產生</div>
+          <div style="height:8px"></div>
+          <div class="note">大約 260 點，你還有 700 點</div>
+        </div>
+        <div class="card">
+          <div class="note warn">點數不夠，會排隊到 14:30 自動處理</div>
+        </div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>重新產生按鈕下方一行預估；點數不夠時改成黃底「會排隊到幾點」。不擋按鈕（排隊是後端的事，PTS-03）。</li>
+      <li>組織自備服務商（不扣點）或預估失敗：不顯示這一行。</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="phone" style="background:#9ca3af">
+      <div class="bar" style="background:#fff">● 錄音中 32:10</div>
+      <div class="dialog">
+        <h3>結束錄音？</h3>
+        <div class="muted">結束後會上傳並開始辨識、整理記錄。</div>
+        <div style="height:12px"></div>
+        <div class="note">大約 420 點，你還有 700 點</div>
+        <div class="actions"><span style="color:#6b7280">繼續錄</span><span>結束</span></div>
+      </div>
+      <div style="height:200px"></div>
+    </div>
+    <ul class="caption">
+      <li>結束錄音的確認框多一行預估（照錄了多久算：辨識＋整理記錄＋擷取）。</li>
+      <li>上傳檔案時還不知道長度，不預估（上傳後若排隊，會議頁已有 PTS-03 的「點數不夠，排隊到幾點」）。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

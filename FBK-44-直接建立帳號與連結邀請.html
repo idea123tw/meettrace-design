@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-44 沒有信箱的人怎麼加進來</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; width:560px; }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .modal { width:500px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); }
+  .alert { display:flex; gap:8px; padding:10px 12px; border-radius:8px; background:var(--warn-soft); color:#7c4a03; border:1px solid #f5d9a8; margin:8px 0 12px; line-height:1.6; }
+  .doc-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); } .doc-row .sub { color:var(--muted); font-size:12px; }
+  .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; } .seg span { padding:5px 12px; font-size:13px; } .seg span.on { background:var(--info-soft); color:var(--primary); }
+  .phone { width:340px; background:#fff; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:20px 18px; font-size:14px; }
+  .phone h4 { margin:4px 0 12px; } .big { font-size:18px; font-weight:600; margin:8px 0; } .muted { color:var(--muted); font-size:13px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; }
+</style><style>
+  .field { margin:0 0 10px; } .field label { display:block; font-weight:600; margin-bottom:4px; } .input { height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; display:flex; align-items:center; color:var(--ink); background:#fff; }
+  .input.ph { color:#9ca3af; } .frow { display:flex; gap:10px; } .frow .field { flex:1; } .hint { color:var(--muted); font-size:12px; margin-top:3px; }
+  .ok { background:var(--ok-soft); border:1px solid #b7e2c7; color:#14532d; border-radius:8px; padding:10px 12px; line-height:1.7; }
+  .mono { font-family:Consolas,monospace; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); }
+  .slip { width:420px; background:#fff; border:1px dashed #9ca3af; padding:18px 22px; font-size:14px; line-height:1.9; }
+  .table { width:100%; border-collapse:collapse; font-size:13px; } .table th,.table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  .hdr { display:flex; justify-content:space-between; align-items:center; background:#eef5fc; border-radius:12px; padding:16px 20px; width:1000px; }
+</style></head><body>
+<div style="margin:20px 32px 0;padding:12px 16px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:14px;line-height:1.7;color:#78350f;max-width:1118px">
+  <b>12/19 更新：</b>使用者問「我不能填信箱當帳號嗎？可以雙帳號登入嗎？例如信箱也可以登入」。登入本來就認帳號或 Email；建立帳號對話框加兩句說明：Email 欄下面「填了 Email 也可以用 Email 登入」，帳號沒自己改過時打 Email 自動帶入 @ 前面那段（帳號欄打了整個 Email 的，送出時搬到 Email 欄）。接受邀請頁同樣加了這句。
+</div>
+<header class="doc">
+  <h1>FBK-44 沒有信箱的人怎麼加進來</h1>
+  <p>回報 FB-20261218-0006：工地、門市、外包這類同仁沒有公司信箱，現在只能用 Email 邀請，加不進來。業界常見兩條路都做：</p>
+  <p>① <b>直接建立帳號</b>：管理員填姓名、帳號、角色、單位（Email 選填），系統產一組臨時密碼，印開通單或複製給對方；對方第一次登入要改成自己的密碼。<br>
+     ② <b>邀請不填 Email</b>：一樣建邀請，但不寄信，拿到一條連結自己用 LINE 傳；對方打開連結自己取帳號、設密碼。連結 7 天有效，跟寄信的一樣。</p>
+  <p>兩條路都只能給<b>同級或以下</b>的角色（角色下拉只列得到能給的）；帳號跨組織不能重複；沒填 Email 的帳號用收不到信的佔位信箱，清單上顯示「—」。</p>
+</header>
+
+<section class="board">
+  <h2>1. 後台：組織 → 成員，頁首多一顆「建立帳號」</h2>
+  <p class="why">每頁只能有一顆主要按鈕，「邀請」照舊是主要（多數人有信箱）；「建立帳號」放它左邊、次要樣式。沒有 user:create 權限兩顆都不出現。</p>
+  <div class="hdr"><div><b style="font-size:20px">成員</b><div class="muted">共 18 位</div></div><div style="display:flex;gap:8px"><span class="btn">？說明</span><span class="btn">⟳ 重新整理</span><span class="btn">⇪ 匯入</span><span class="btn">👤＋ 建立帳號</span><span class="btn primary">＋ 邀請</span></div></div>
+</section>
+
+<section class="board">
+  <h2>2. 建立帳號對話框 → 建好之後的開通資訊</h2>
+  <p class="why">臨時密碼跟「重設密碼」同一套規則（10 碼、去掉 0O1lI），可以換一組或自己打。建好後畫面留著帳號、密碼、登入網址，可以複製全部或印一張開通單；關掉就看不到密碼了。</p>
+  <div class="row">
+    <div class="modal" style="width:640px">
+      <div class="mh"><h3>建立帳號</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="frow"><div class="field"><label>姓名 *</label><div class="input">王冠宇</div></div><div class="field"><label>帳號 *</label><div class="input mono">daming.wang</div><div class="hint">登入用：英數字與 . _ -，3～50 字；帳號沒自己改過時，打 Email 自動帶入 @ 前面那段</div></div></div>
+        <div class="frow"><div class="field"><label>Email</label><div class="input ph">選填，沒有可以不填</div><div class="hint">填了 Email 也可以用 Email 登入</div></div><div class="field"><label>職稱</label><div class="input">工地主任</div></div></div>
+        <div class="frow"><div class="field"><label>主要單位</label><div class="input">工務部 ▾</div></div><div class="field"><label>角色 *</label><div class="input">一般成員 ▾</div><div class="hint">只列得到你能給的角色（同級或以下）</div></div></div>
+        <div class="field"><label>臨時密碼 *</label><div style="display:flex;gap:8px"><div class="input mono" style="flex:1">Kf7mQz4tRw</div><span class="btn">⟳ 換一組</span></div><div class="hint">對方第一次登入要改成自己的密碼</div></div>
+      </div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">建立</span></div>
+    </div>
+    <div class="modal">
+      <div class="mh"><h3>建立帳號</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="ok"><b>王冠宇的帳號建好了</b><br>登入網址：<span class="mono">https://app.idea123.com.tw/login</span><br>帳號：<span class="mono">daming.wang</span><br>臨時密碼：<span class="mono">Kf7mQz4tRw</span></div>
+        <div class="note">關掉之後就看不到這組密碼了。對方第一次登入要改成自己的密碼；忘了可以在成員列表按「重設密碼」。</div>
+      </div>
+      <div class="mf"><span class="btn">⧉ 複製</span><span class="btn">🖨 列印開通單</span><span class="btn primary">完成</span></div>
+    </div>
+  </div>
+  <h2 style="margin-top:22px">開通單（列印）</h2>
+  <div class="row"><div class="slip"><b style="font-size:16px">議跡 帳號開通單</b><br>組織：示範科技<br>姓名：王冠宇<br>登入網址：<span class="mono">https://app.idea123.com.tw/login</span><br>帳號：<span class="mono">daming.wang</span><br>臨時密碼：<span class="mono">Kf7mQz4tRw</span><br><span class="muted">第一次登入請改成自己的密碼。這張單請妥善保管，改完密碼後銷毀。</span></div></div>
+</section>
+
+<section class="board">
+  <h2>3. 邀請對話框：Email 改選填；沒填的送出後給連結</h2>
+  <p class="why">有填 Email 的照舊寄信。沒填的不寄信，送出後對話框留著，列出每位的邀請連結：複製、用 LINE 傳。「邀請」頁籤的清單上 Email 顯示「—」，「重寄」改成「重新產生連結」（舊連結失效）。</p>
+  <div class="row">
+    <div class="modal" style="width:640px">
+      <div class="mh"><h3>邀請成員</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="ok">已送出 2 位：1 位寄了邀請信；1 位沒有 Email，請把連結傳給對方（7 天內有效）。</div>
+        <table class="table" style="margin-top:10px"><tr><th>姓名</th><th>邀請連結</th><th></th></tr>
+          <tr><td>林小芬</td><td class="mono" style="font-size:12px">https://app.idea123.com.tw/invite/9f3c…</td><td style="white-space:nowrap"><span class="btn sm">⧉ 複製</span> <span class="btn sm">LINE</span></td></tr>
+        </table>
+      </div>
+      <div class="mf"><span class="btn primary">完成</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>4. 對方打開連結（App 網頁版 /invite）：自己取帳號</h2>
+  <p class="why">寄信的邀請不變（帳號＝Email）。沒有 Email 的邀請多兩格：帳號（必填）、Email（選填，填了可以收通知、忘記密碼）。帳號被用走了直接在欄位下面說。</p>
+  <div class="row">
+    <div class="phone">
+      <div class="muted">示範科技 · 陳經理邀請你</div>
+      <h4>林小芬，歡迎加入</h4>
+      <div class="field"><label>帳號 *</label><div class="input mono">xiaofen</div><div class="hint">登入用：英數字與 . _ -，3～50 字</div></div>
+      <div class="field"><label>Email</label><div class="input ph">選填：收通知、忘記密碼用</div></div>
+      <div class="field"><label>密碼 *</label><div class="input">••••••••••</div></div>
+      <div class="field"><label>再輸入一次 *</label><div class="input">••••••••••</div></div>
+      <span class="btn primary" style="width:100%;justify-content:center">加入</span>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>5. App 組織管理 → 成員</h2>
+  <p class="why">App 的成員頁同一套：右上「＋」選單多「建立帳號」；邀請表單 Email 選填，送出後沒 Email 的一樣給連結（複製、分享）。</p>
+  <ol class="rules">
+    <li>自審：一頁一顆主要按鈕 ✔；對話框 640 寬、6 個欄位 1366×768 不用捲 ✔；密碼只出現在建好的那一刻，不進日誌與稽核 ✔；角色只列同級以下 ✔</li>
+  </ol>
+</section>
+</body></html>

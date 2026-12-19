@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-13 文件可以刪除</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --danger:#c62828; --dsoft:#fdecec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:14px; } .card h3 { font-size:15px; margin:0; padding:16px 16px 10px; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; color:var(--muted); font-weight:500; font-size:13px; background:#f9fafb; } th, td { padding:9px 12px; border-top:1px solid var(--line); } td small { color:var(--muted); display:block; }
+  .ic { display:inline-block; width:30px; height:30px; line-height:30px; text-align:center; border-radius:6px; color:var(--muted); } .ic.d { color:var(--danger); background:var(--dsoft); }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .dlg { width:470px; background:#fff; border-radius:8px; border:1px solid var(--line); box-shadow:0 12px 32px rgba(0,0,0,.14); font-size:14px; } .dlg .h { padding:14px 18px; font-weight:600; font-size:16px; border-bottom:1px solid var(--line); } .dlg .b { padding:14px 18px; line-height:1.65; } .dlg .f { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .dlg .m { color:var(--muted); font-size:13px; } .dlg label { display:block; margin:12px 0 4px; font-weight:500; } .ta { border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; min-height:62px; } .chk { display:flex; gap:10px; background:#f9fafb; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin-top:12px; } .box { width:17px; height:17px; border:1.5px solid #64748b; border-radius:4px; flex:none; margin-top:3px; }
+  .btn { display:inline-block; padding:7px 18px; border-radius:6px; border:1px solid var(--line); margin-left:8px; } .btn.x { background:var(--danger); color:#fff; border-color:var(--danger); } .req { color:var(--danger); }
+  .err { background:var(--dsoft); color:var(--danger); border-radius:6px; padding:9px 12px; margin-top:12px; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:24px; font-size:14px; padding:16px; } .phone h4 { margin:0 0 10px; font-size:17px; }
+  .doc { border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; gap:10px; align-items:center; } .doc .t { flex:1; } .tile { width:40px; height:40px; border-radius:10px; background:var(--soft); color:var(--primary); text-align:center; line-height:40px; font-weight:700; } .menu { width:170px; margin:6px 0 0 auto; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.16); padding:6px 0; } .menu div { padding:10px 16px; } .pill { border-radius:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-13 文件頁可以刪除</h1>
+  <p>示範科技回報 0008。草稿：記錄人、主席、審核人就能刪。正式版：要有「刪除正式版文件」權限（組織管理員、單位主管預設有），而且管得到這場會議，必須寫原因。封存的會議不能刪。每次都寫進稽核紀錄。</p>
+</header>
+<section>
+  <h2 class="s">1｜後台「文件」：能刪的那一列，下載旁邊多一顆垃圾桶</h2>
+  <div class="card"><h3>正式版</h3><table><tr><th>文件</th><th>檔案</th><th>格式</th><th>版本</th><th>放在</th><th>產生時間</th><th></th></tr>
+  <tr><td>會議記錄</td><td>產品週會_會議記錄_v2.docx</td><td>DOCX</td><td>v2</td><td>議跡<small style="color:var(--primary)">Google 雲端硬碟：會議記錄 ↗</small></td><td>2026/12/17 10:20</td><td style="text-align:right"><span class="ic">⬇</span> <span class="ic d">🗑</span></td></tr></table></div>
+</section>
+<section>
+  <h2 class="s">2｜三種確認框</h2>
+  <p>左：草稿，簡單確認。中：正式版，寫原因；送過雲端硬碟才出現那一格，預設不勾。右：雲端那份刪不掉時，議跡這份也先不刪，說明原因，可以取消勾選再刪。</p>
+  <div class="row">
+    <div class="dlg" style="width:360px"><div class="h">刪除文件</div><div class="b">要刪除「產品週會_會議記錄_v1_草稿.docx」嗎？<div class="m">刪掉就不能下載，也不能復原。會議記錄的內容不受影響，需要時可以再產生一份。</div></div><div class="f"><span class="btn">取消</span><span class="btn x">刪除</span></div></div>
+    <div class="dlg"><div class="h">刪除正式版文件</div><div class="b">要刪除「產品週會_會議記錄_v2.docx」嗎？<div class="m">刪掉就不能下載，也不能復原。只刪這一份，較早的版本還在。已經寄出去的 Email 收不回來。</div><label>刪除原因 <span class="req">*</span></label><div class="ta">金額寫錯，重新發布</div><div class="chk"><span class="box"></span><span>雲端硬碟上的那一份也一起刪<div class="m">Google 雲端硬碟：會議記錄。會移到雲端硬碟的垃圾桶。</div></span></div></div><div class="f"><span class="btn">取消</span><span class="btn x">刪除</span></div></div>
+  </div>
+  <div class="row" style="margin-top:18px"><div class="dlg"><div class="h">刪除正式版文件</div><div class="b"><label style="margin-top:0">刪除原因 <span class="req">*</span></label><div class="ta">金額寫錯，重新發布</div><div class="chk"><span class="box" style="background:var(--primary);border-color:var(--primary)"></span><span>雲端硬碟上的那一份也一起刪</span></div><div class="err">雲端硬碟上的那一份刪不掉：Google 雲端硬碟的授權失效了。文件還沒刪，可以取消勾選、只刪議跡裡的這一份。</div></div><div class="f"><span class="btn">取消</span><span class="btn x">刪除</span></div></div>
+  <div class="phone"><h4>3｜App：文件的「⋯」多一項</h4><div class="doc"><span class="tile">W</span><span class="t"><b>產品週會_會議記錄_v2.docx</b><br><small style="color:var(--muted)">第 2 版 · 12/17 10:20</small></span><span>⋯</span></div><div class="menu"><div>↗ 分享</div><div style="color:var(--danger)">🗑 刪除</div></div><p style="margin:12px 0 0">按下後的面板跟後台一樣：草稿直接確認；正式版要寫原因，送過雲端的多一個開關。</p></div></div>
+</section>
+</body>
+</html>

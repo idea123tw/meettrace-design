@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜PTS-04 AI 點數設定與用量</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --danger: #dc2626; --danger-soft: #fee2e2; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ph h1 { font-size: 20px; margin: 0; } .ph .sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; } .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .ch h2, .ch h3 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; } .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); height: 40px; }
+  .grip { color: #9ca3af; cursor: grab; width: 28px; } .num { color: var(--muted); width: 28px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .warn { background: var(--warn-soft); color: var(--warn); } .bad { background: var(--danger-soft); color: var(--danger); } .neutral { background: #f3f4f6; color: #4b5563; } .info { background: var(--info-soft); color: var(--primary); }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .code { font-family: Consolas, monospace; font-size: 13px; color: #374151; }
+  .dragging { background: #f0f7ff; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; max-width: 1118px; }
+  .icon { color: #6b7280; padding: 0 6px; } .icon.del { color: var(--danger); }
+  .strip { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .chip { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; display: flex; gap: 8px; align-items: center; }
+  .chip b { font-size: 15px; } .chip .lbl { color: var(--muted); font-size: 12.5px; }
+  .seg { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; } .seg span { padding: 5px 12px; font-size: 13px; } .seg span.on { background: var(--info-soft); color: var(--primary); font-weight: 600; }
+  .bar { height: 6px; background: #eef1f5; border-radius: 3px; width: 120px; display: inline-block; vertical-align: middle; } .bar i { display: block; height: 6px; border-radius: 3px; background: var(--primary); } .bar.w i { background: var(--warn); } .bar.r i { background: var(--danger); }
+  .form { display: flex; gap: 16px; flex-wrap: wrap; } .fg { display: flex; flex-direction: column; gap: 6px; } .fg label { font-size: 13px; color: #374151; } .fg .in { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; width: 180px; background: #fff; } .fg small { color: var(--muted); font-size: 12px; }
+  .r { text-align: right; } .alert { background: var(--warn-soft); color: #78350f; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; font-size: 13px; }
+  .modal { width: 520px; background: #fff; border-radius: 10px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .modal .mh { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; } .modal .mb { padding: 16px 20px; } .modal .mf { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>PTS-04 AI 點數設定與用量</h1>
+  <p>平台方新的一頁「AI 點數」（平台預設 › AI 服務商下面），三個頁籤：<b>用量</b>（各組織、各帳號用了多少點與等值費用、Claude CLI 訂閱的用量與限流）、<b>點數設定</b>（1 點等於多少美元、三層上限、個別組織覆寫）、<b>價格表</b>（PTS-01 的 <span class="code">ai_price_table</span> 改成表格編輯，不用再改 JSON）。</p>
+  <p>組織管理員在「AI 用量」頁最下面多一張「成員的 AI 點數」卡片：誰用了多少、剩多少、這段期間用完過幾次。</p>
+  <ul>
+    <li><b>改了立刻生效</b>：上限不再「下一段才套用」。正在進行的那一段照新的上限算，存檔時把進行中各段的上限一起改掉（超用帶到下一段也照新的上限算）。</li>
+    <li><b>個別組織覆寫</b>：三層各自可以填或留空（留空＝照平台預設，0＝不限制）。存在新表 <span class="code">ai_point_limits</span>（一個組織一列）。</li>
+    <li><b>用完幾次</b>：一段時間（5 小時或一週）用到上限算一次，從帳本的各段紀錄算，不另外記。</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>① 平台方｜AI 點數 › 用量</h2>
+  <p class="why">上方一列小籤：期間點數、等值費用、Claude CLI 訂閱（近 5 小時、近 7 天等值費用與狀態）。兩張表：各組織（前端分頁、可排序，點「設定額度」開覆寫對話框）、各帳號前 50 名（跨組織）。期間 7 天／30 天切換。</p>
+  <div class="admin">
+    <div class="ph"><div><h1 style="display:inline">AI 點數</h1><span class="sub">1 點＝0.001 美元</span></div><div><span class="btn">⟳ 重新整理</span></div></div>
+    <div class="tabs"><span class="on">用量</span><span>點數設定</span><span>價格表</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="seg"><span class="on">近 7 天</span><span>近 30 天</span></div>
+    </div>
+    <div class="strip">
+      <div class="chip"><span class="lbl">點數</span><b>48,210</b></div>
+      <div class="chip"><span class="lbl">等值費用</span><b>US$48.21</b></div>
+      <div class="chip"><span class="lbl">Claude CLI 近 5 小時</span><b>US$3.20</b><span class="lbl">近 7 天</span><b>US$31.05</b><span class="tag warn">被限流，到 14:32</span></div>
+    </div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>各組織</h2></div>
+      <table class="dt">
+        <tr><th>組織</th><th class="r">點數 ↓</th><th class="r">等值費用</th><th class="r">自備服務商呼叫</th><th>本週總額</th><th>重置</th><th>額度</th><th>操作</th></tr>
+        <tr><td>台北總部 <span class="code">MT-0012</span></td><td class="r">21,400</td><td class="r">US$21.40</td><td class="r">0</td><td><span class="bar w"><i style="width:82%"></i></span> 16,400 / 20,000</td><td class="code">12/14 09:12</td><td><span class="tag neutral">平台預設</span></td><td><span class="icon" title="設定額度">✎</span></td></tr>
+        <tr><td>高雄分公司 <span class="code">MT-0031</span></td><td class="r">9,850</td><td class="r">US$9.85</td><td class="r">132</td><td><span class="bar"><i style="width:20%"></i></span> 9,850 / 50,000</td><td class="code">12/13 15:40</td><td><span class="tag info">自訂</span></td><td><span class="icon">✎</span></td></tr>
+        <tr><td>新創小組 <span class="code">MT-0040</span></td><td class="r">0</td><td class="r">US$0.00</td><td class="r">0</td><td>— / 20,000</td><td>—</td><td><span class="tag neutral">平台預設</span></td><td><span class="icon">✎</span></td></tr>
+      </table>
+      <p class="hint" style="padding:0 16px 8px">（分頁列）</p>
+    </div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>各帳號（前 50 名）</h2></div>
+      <table class="dt">
+        <tr><th>帳號</th><th>組織</th><th class="r">點數 ↓</th><th class="r">等值費用</th><th class="r">呼叫次數</th><th class="r">用完次數</th></tr>
+        <tr><td>王小明</td><td>台北總部</td><td class="r">8,200</td><td class="r">US$8.20</td><td class="r">96</td><td class="r"><span class="tag warn">3</span></td></tr>
+        <tr><td>陳美玲</td><td>高雄分公司</td><td class="r">5,010</td><td class="r">US$5.01</td><td class="r">40</td><td class="r">0</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>② 平台方｜AI 點數 › 點數設定</h2>
+  <p class="why">一張表單卡片（4 個欄位並排，存檔立刻生效），下面一張「個別組織的額度」表：列出有覆寫的組織，編輯（同一個對話框）、刪除（回到平台預設，先確認）。「新增」從組織挑一家（人員挑選元件的組織版）。</p>
+  <div class="admin">
+    <div class="tabs"><span>用量</span><span class="on">點數設定</span><span>價格表</span></div>
+    <div class="card pad">
+      <div class="ch"><h2>平台預設</h2><span class="btn primary sm">儲存</span></div>
+      <p class="hint">改了立刻生效：進行中的那一段也照新的上限算。上限填 0＝不限制這一層。</p>
+      <div class="form">
+        <div class="fg"><label>1 點等於（美元）</label><div class="in">0.001</div><small>點數＝費用 ÷ 這個數字</small></div>
+        <div class="fg"><label>每帳號每 5 小時</label><div class="in">1,000 點</div></div>
+        <div class="fg"><label>每帳號每週</label><div class="in">5,000 點</div></div>
+        <div class="fg"><label>每個組織每週</label><div class="in">20,000 點</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>個別組織的額度</h2><span class="btn sm">＋ 新增</span></div>
+      <table class="dt">
+        <tr><th>組織</th><th class="r">每帳號每 5 小時</th><th class="r">每帳號每週</th><th class="r">組織每週</th><th>備註</th><th>操作</th></tr>
+        <tr><td>高雄分公司</td><td class="r"><span class="tag neutral">平台預設</span></td><td class="r">10,000</td><td class="r">50,000</td><td>試用期加碼到 1/31</td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+      </table>
+    </div>
+    <div class="modal">
+      <div class="mh">高雄分公司的額度 <span>✕</span></div>
+      <div class="mb">
+        <p class="hint">留空＝照平台預設，0＝不限制。</p>
+        <div class="form">
+          <div class="fg"><label>每帳號每 5 小時</label><div class="in" style="color:#9ca3af">平台預設 1,000</div></div>
+          <div class="fg"><label>每帳號每週</label><div class="in">10000</div></div>
+          <div class="fg"><label>組織每週</label><div class="in">50000</div></div>
+          <div class="fg" style="width:100%"><label>備註</label><div class="in" style="width:100%">試用期加碼到 1/31</div></div>
+        </div>
+      </div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">儲存</span></div>
+    </div>
+  </div>
+
+  <h2>③ 平台方｜AI 點數 › 價格表</h2>
+  <p class="why">兩張可編輯的表：文字 AI（每 100 萬 token 美元：輸入、輸出、快取讀、快取寫，空白＝照輸入）、語音辨識（每分鐘美元）；模型填 <span class="code">*</span>＝這家其他模型。最上面黃色提示「最近 30 天用到但沒有價格的模型」，點「加入」帶進表格。下面一小塊「查不到價格時」的保守單價。存檔寫回平台參數 <span class="code">ai_price_table</span>；「還原預設」換回程式附的那份（先確認）。</p>
+  <div class="admin">
+    <div class="tabs"><span>用量</span><span>點數設定</span><span class="on">價格表</span></div>
+    <div class="alert">這些模型最近 30 天有用到但沒有價格，費用照保守單價算：<b>openai / gpt-5.1-mini</b>（12 次） <span class="btn sm">加入</span></div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>文字 AI <span class="sub" style="font-weight:400;color:var(--muted);font-size:13px">每 100 萬 token 美元・2026-12-09 抄錄</span></h2><div><span class="btn sm">還原預設</span> <span class="btn sm">＋ 新增</span> <span class="btn primary sm">儲存</span></div></div>
+      <table class="dt">
+        <tr><th>服務商</th><th>模型</th><th class="r">輸入</th><th class="r">輸出</th><th class="r">快取讀</th><th class="r">快取寫</th><th>操作</th></tr>
+        <tr><td>anthropic</td><td class="code">claude-sonnet-5-5</td><td class="r">2</td><td class="r">10</td><td class="r">0.2</td><td class="r">2.5</td><td><span class="icon del">🗑</span></td></tr>
+        <tr><td>openai</td><td class="code">gpt-5-mini</td><td class="r">0.25</td><td class="r">2</td><td class="r">0.025</td><td class="r" style="color:#9ca3af">同輸入</td><td><span class="icon del">🗑</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>語音辨識 <span class="sub" style="font-weight:400;color:var(--muted);font-size:13px">每分鐘美元</span></h2><span class="btn sm">＋ 新增</span></div>
+      <table class="dt">
+        <tr><th>服務商</th><th>模型</th><th class="r">每分鐘</th><th>操作</th></tr>
+        <tr><td>openai</td><td class="code">gpt-4o-transcribe</td><td class="r">0.006</td><td><span class="icon del">🗑</span></td></tr>
+        <tr><td>azure_speech</td><td class="code">*</td><td class="r">0.0167</td><td><span class="icon del">🗑</span></td></tr>
+      </table>
+    </div>
+    <div class="card pad">
+      <div class="ch"><h2>查不到價格時</h2></div>
+      <div class="form"><div class="fg"><label>文字輸入</label><div class="in">5</div></div><div class="fg"><label>文字輸出</label><div class="in">25</div></div><div class="fg"><label>語音辨識每分鐘</label><div class="in">0.02</div></div></div>
+    </div>
+  </div>
+  <p class="note">表格內直接編輯（<span class="code">.input-sm</span>），儲存時一次送整份；數字不能是負的，服務商與模型同一組不能重複（後端擋，畫面標紅那一列）。</p>
+
+  <h2>④ 組織管理員｜AI 用量 › 最下面「成員的 AI 點數」</h2>
+  <p class="why">跟上面的費用報表分開一張卡片（點數只算平台方服務商）。期間 7 天／30 天。表頭一條組織本週總額的進度。「用完次數」大於 0 的標黃，滑過說明「這段期間 5 小時或每週的點數用到上限幾次」。</p>
+  <div class="admin">
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>成員的 AI 點數</h2><div class="seg"><span class="on">近 7 天</span><span>近 30 天</span></div></div>
+      <p class="hint" style="padding:0 16px">組織本週 <span class="bar w"><i style="width:82%"></i></span> 16,400 / 20,000 點，12/14 09:12 重置</p>
+      <table class="dt">
+        <tr><th>成員</th><th class="r">點數 ↓</th><th class="r">等值費用</th><th class="r">呼叫次數</th><th class="r">自備服務商</th><th>5 小時剩</th><th>本週剩</th><th class="r">用完次數</th></tr>
+        <tr><td>王小明</td><td class="r">8,200</td><td class="r">US$8.20</td><td class="r">96</td><td class="r">0</td><td><span class="bar r"><i style="width:100%"></i></span> 0 · 15:20 重置</td><td><span class="bar"><i style="width:40%"></i></span> 1,800</td><td class="r"><span class="tag warn">3</span></td></tr>
+        <tr><td>（排程自己跑的）</td><td class="r">120</td><td class="r">US$0.12</td><td class="r">4</td><td class="r">0</td><td>—</td><td>—</td><td class="r">—</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+</body>
+</html>

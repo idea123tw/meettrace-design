@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-19 每頁一個「說明」按鈕、成員重設密碼</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#8a5a00; --warnsoft:#fff7e0; --danger:#c62828; --ok:#107c41; --oksoft:#e9f7ef; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:40px; font-size:14px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2 { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; line-height:1.6; max-width:1100px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .win { width:1180px; height:640px; background:#f5f7fa; border:1px solid var(--line); border-radius:8px; position:relative; overflow:hidden; padding:20px 24px; }
+  .ph { display:flex; align-items:center; gap:12px; margin-bottom:14px; } .ph b { font-size:20px; } .ph .sp { flex:1; }
+  .btn { display:inline-block; padding:7px 14px; border-radius:6px; border:1px solid #cbd5e1; background:#fff; } .btn.p { background:var(--primary); border-color:var(--primary); color:#fff; } .btn.hl { outline:3px solid #ffd54f; }
+  .tb { border-bottom:1px solid var(--line); margin-bottom:12px; } .tb span { display:inline-block; padding:8px 14px; } .tb .on { color:var(--primary); border-bottom:2px solid var(--primary); font-weight:600; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); } th { text-align:left; color:var(--muted); font-weight:500; background:#f9fafb; } th,td { padding:10px 12px; border-top:1px solid var(--line); }
+  .ic { display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; color:var(--muted); } .ic.hl { background:var(--soft); color:var(--primary); border-radius:6px; }
+  .dim { position:absolute; inset:0; background:rgba(0,0,0,.4); }
+  .drawer { position:absolute; right:0; top:0; bottom:0; width:460px; background:#fff; box-shadow:-8px 0 24px rgba(0,0,0,.15); } .drawer .h { display:flex; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line); font-weight:600; font-size:16px; } .drawer .b { padding:16px; line-height:1.65; }
+  .lab { font-weight:600; margin:18px 0 6px; } .q { border:1px solid var(--line); border-radius:8px; margin-bottom:8px; } .q summary { padding:10px 12px; font-weight:500; cursor:pointer; } .q div { padding:0 12px 12px; color:#4b5563; } .lk { display:block; color:var(--primary); padding:5px 0; }
+  .dlg { width:520px; background:#fff; border-radius:8px; border:1px solid var(--line); box-shadow:0 12px 32px rgba(0,0,0,.14); } .dlg .h { padding:14px 18px; font-weight:600; font-size:16px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; } .dlg .b { padding:14px 18px; line-height:1.65; } .dlg .f { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .pw { display:flex; gap:8px; margin:6px 0 4px; } .pw div { flex:1; border:1px solid #cbd5e1; border-radius:6px; padding:8px 10px; font-family:Consolas,monospace; font-size:15px; } .m { color:var(--muted); font-size:13px; }
+  .warn { background:var(--warnsoft); color:var(--warn); border-radius:8px; padding:10px 12px; margin-top:12px; } .made { background:var(--oksoft); border-radius:8px; padding:12px; }
+  .phone { width:360px; min-height:600px; background:#f6f8fb; border:1px solid var(--line); border-radius:26px; overflow:hidden; } .phone .bar { background:#fff; padding:14px 16px; font-weight:700; border-bottom:1px solid var(--line); } .phone .in { padding:20px 18px; text-align:center; } .phone img { width:150px; } .fld { text-align:left; border:1px solid #cbd5e1; border-radius:12px; background:#fff; padding:13px 14px; margin-top:12px; color:var(--muted); } .big { border-radius:24px; padding:12px; margin-top:16px; background:var(--primary); color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-19 每頁一個「說明」按鈕、成員重設密碼</h1>
+  <p>示範科技回報 0019、0011。頁面上方不再堆說明，只留標題旁一行；要看的人按「說明」，右邊滑出抽屜。先做七頁：文件設定、成員、角色權限、提醒規則、會議設定、詞庫、輸入建議。</p>
+</header>
+<section>
+  <h2>1｜說明按鈕固定在頁首右上角，第一顆；按下去從右邊滑出</h2>
+  <p>抽屜裡固定三段：這頁做什麼 → 常見問題（點開才展開）→ 相關頁面（沒權限的不列）。手機寬度改成從下面升起。</p>
+  <div class="win">
+    <div class="ph"><b>成員</b><span class="m">共 24 位</span><span class="sp"></span><span class="btn">？ 說明</span><span class="btn">重新整理</span><span class="btn">匯入</span><span class="btn p">＋ 邀請</span></div>
+    <div class="tb"><span class="on">成員</span><span>邀請</span></div>
+    <table><tr><th>姓名</th><th>帳號</th><th>單位</th><th>角色</th><th>狀態</th><th>操作</th></tr><tr><td>王小明</td><td>ming</td><td>業務部</td><td>一般成員</td><td>使用中</td><td>…</td></tr><tr><td>陳主任</td><td>chen</td><td>行政部</td><td>單位主管</td><td>使用中</td><td>…</td></tr></table>
+    <div class="dim"></div>
+    <div class="drawer"><div class="h"><span>說明：成員</span><span class="m">✕</span></div><div class="b">
+      管理組織裡的每一個人：基本資料、屬於哪個單位、有什麼權限、停用與重新啟用。
+      <div class="lab">常見問題</div>
+      <details class="q" open><summary>怎麼設定一個人的權限？</summary><div>權限跟著「角色」走。按那一列的編輯 → 「單位與角色」，勾選他的角色後儲存。每個角色看得到哪些頁面，在「角色權限」調整。</div></details>
+      <details class="q"><summary>有人忘記密碼，怎麼幫他改？</summary></details><details class="q"><summary>怎麼加新的人？</summary></details><details class="q"><summary>有人離職怎麼辦？</summary></details>
+      <div class="lab">相關頁面</div><span class="lk">角色權限 ↗</span><span class="lk">組織架構 ↗</span>
+    </div></div>
+  </div>
+</section>
+<section>
+  <h2>2｜成員列多一顆鑰匙：重設密碼</h2>
+  <p>先產好一組臨時密碼，可以重產或自己打。完成後留在畫面上給管理員複製，關掉就看不到了。自己的帳號、已停用的人沒有這顆。</p>
+  <div class="row">
+    <div style="width:560px"><table><tr><th>姓名</th><th>角色</th><th>狀態</th><th>操作</th></tr><tr><td>王小明</td><td>一般成員</td><td>使用中</td><td><span class="ic">✎</span><span class="ic hl">🔑</span><span class="ic" style="color:var(--danger)">⊘</span></td></tr></table></div>
+    <div class="dlg"><div class="h"><span>重設「王小明」的密碼</span><span class="m">✕</span></div><div class="b"><b>臨時密碼</b><div class="pw"><div>Kf7mQz4tRw</div><span class="btn">↻ 換一組</span></div><span class="m">至少 8 個字，要有大寫、小寫英文和數字。</span><div class="warn">按下去之後，他在所有裝置都會被登出；下次登入要先改成自己的密碼。系統不會通知他，請你把密碼交給他。</div></div><div class="f"><span class="btn">取消</span> <span class="btn p">重設密碼</span></div></div>
+    <div class="dlg"><div class="h"><span>重設「王小明」的密碼</span><span class="m">✕</span></div><div class="b"><div class="made"><b>密碼已重設，請交給王小明</b><div class="pw"><div style="background:#fff">Kf7mQz4tRw</div><span class="btn">⧉ 複製</span></div><span class="m">關掉這個視窗後就看不到了；弄丟了再重設一次就好。</span></div></div><div class="f"><span class="btn p">完成</span></div></div>
+  </div>
+</section>
+<section>
+  <h2>3｜App：同樣可以重設（平板、電腦寬度）；拿到臨時密碼的人登入後先改密碼</h2>
+  <p>以前 App 不會要求改，只用 App 的人會一直用臨時密碼。改完自動進首頁（或原本要去的那一頁）。</p>
+  <div class="row"><div class="phone"><div class="bar">請先變更密碼</div><div class="in"><img src="_assets/app/art/empty/no_documents.webp" alt="" hidden><h3 style="margin:6px 0">換成自己的密碼</h3><span class="m">你現在的密碼是管理員幫你設的，改成自己的之後就能開始使用。</span><div class="fld">目前的密碼（管理員給你的那一組）</div><div class="fld">新密碼</div><div class="fld">再輸入一次</div><div class="big">變更密碼</div><div style="margin-top:14px;color:var(--primary)">登出</div></div></div></div>
+</section>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜REC-31 沒網路也能先錄音</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --warn: #b26a00; --warn-sub: #fff1d6; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; display: flex; flex-direction: column; }
+  .phone.dim { background: #3b4150; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+  .card { background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); margin-bottom: 12px; }
+  .card.warn { background: var(--warn-sub); }
+  .card.info { background: var(--info-sub); }
+  .card .t { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .card .b { margin-top: 6px; line-height: 1.55; font-size: 13.5px; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .tm { font-size: 52px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .btn { height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; background: var(--primary); color: #fff; }
+  .btn.out { background: #fff; color: var(--ink); border: 1.5px solid #c9cdd6; }
+  .rbtn { align-self: flex-end; margin-top: 10px; height: 40px; padding: 0 16px; border-radius: 14px; background: var(--primary); color: #fff; font-weight: 800; display: inline-flex; align-items: center; }
+  .noti { margin: 10px; background: #fff; border-radius: 20px; padding: 12px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 13px; }
+  .noti .app { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; }
+  .noti b { display: block; margin-top: 4px; font-size: 14px; }
+  .noti .act { margin-top: 8px; color: var(--primary); font-weight: 800; }
+  .lock { color: #fff; text-align: center; padding-top: 40px; font-size: 56px; font-weight: 300; }
+  .dlg { position: absolute; left: 12px; right: 12px; top: 120px; background: #fff; border-radius: 28px; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+  .dlg h3 { margin: 0 0 10px; font-size: 17px; display: flex; justify-content: space-between; }
+  .dlg ol { padding-left: 20px; margin: 8px 0; line-height: 1.6; font-size: 13.5px; }
+  .dlg .btns { display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px; align-items: center; }
+  .dlg .btns .p { background: var(--primary); color: #fff; border-radius: 14px; padding: 10px 16px; font-weight: 800; }
+  .dlg .btns .s { color: var(--primary); font-weight: 800; padding: 10px 8px; }
+  .shade { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+  .sw { display: flex; gap: 12px; align-items: flex-start; }
+  .sw .k { width: 44px; height: 26px; border-radius: 13px; background: #c9cdd6; flex: none; position: relative; margin-top: 2px; }
+  .sw .k::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; }
+  .sec { font-weight: 800; margin: 16px 0 8px; font-size: 14px; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+<style>
+  .fld { background:#fff; border:1.5px solid #c9cdd6; border-radius:14px; padding:8px 12px; margin-bottom:10px; }
+  .fld .l { font-size:11.5px; color:var(--muted); }
+  .fld .v { font-weight:700; }
+  .chip { display:inline-block; border:1.5px solid #c9cdd6; border-radius:10px; padding:3px 10px; font-size:12.5px; margin:0 6px 6px 0; background:#fff; }
+  .li { background:#fff; border-radius:18px; padding:10px 14px; margin-bottom:8px; display:flex; gap:10px; align-items:center; }
+  .li .s { color:var(--muted); font-size:12.5px; }
+  .acts { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:10px; font-size:13px; }
+  .acts span { padding:8px 12px; border-radius:12px; font-weight:800; color:var(--primary); }
+  .acts span.t { background:var(--info-sub); }
+  .sheet { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:28px 28px 0 0; padding:18px 16px 20px; box-shadow:0 -8px 24px rgba(0,0,0,.2); }
+  .sheet h3 { margin:0 0 12px; font-size:16px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>REC-31 沒網路也能先錄音，有網路再自動建立會議</h1>
+  <p>會議室、工地、外出時常常沒網路，以前快速錄音一按就要先在伺服器建會議，建不起來就錄不了。這次改成：</p>
+  <ul>
+    <li>沒網路時照樣按「開始錄音」：名稱、類型、主辦單位用帶好的那三格，先在手機上存成「待建立的會議」，馬上開始錄。</li>
+    <li>手機上存一份「今天與接下來 7 天、我是記錄人」的會議，沒網路也能選既有的會議錄。</li>
+    <li>有網路後依序：建立會議（帶本機編號，網路時有時無也只建一場）→ 上傳錄音 → 伺服器自動處理；App 在背景也會做。</li>
+    <li>「尚未上傳的錄音」多一個狀態「等網路：會議還沒建立」；建立前可以改名稱、類型、主辦單位，或改掛到既有會議。建立失敗顯示原因與「修改後再送」，錄音不會丟。</li>
+    <li>建好後通知「已建立會議『會議120901』並開始處理」，點了打開那場會議。</li>
+  </ul>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>1. 快速錄音：沒網路</h2>
+    <p class="why">最上面一張藍色說明卡。三格照樣帶好（類型清單用上次存的）。下面列手機上存的「接下來 7 天的會議」，點了錄到那一場。方案額度那一步離線時略過，上線後由伺服器檢查。</p>
+    <div class="phone">
+      <div class="bar">← 快速錄音 <span style="margin-left:auto;color:var(--primary);font-size:14px">🎤 開始錄音</span></div>
+      <div class="body">
+        <div class="card info"><div class="t">☁️ 目前沒有網路</div><div class="b">錄音會先存在手機，有網路後會自動建立會議並上傳。</div></div>
+        <div class="fld"><div class="l">會議名稱</div><div class="v">會議120901</div></div>
+        <div><span class="chip">產品週會</span><span class="chip">工地會勘</span></div>
+        <div class="fld"><div class="l">會議類型</div><div class="v">一般會議 ▾</div></div>
+        <div class="fld"><div class="l">主辦單位</div><div class="v">工程部</div></div>
+        <div class="btn">🎤 開始錄音</div>
+        <div class="sec">接下來 7 天的會議</div>
+        <div class="li">🎙️<div><div>產品週會</div><div class="s">今天 14:00 · 產品部</div></div></div>
+        <div class="li">🎙️<div><div>工地協調會</div><div class="s">12/11 09:30 · 工程部</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>2. 錄音畫面：會議還沒建立</h2>
+    <p class="why">一樣的錄音畫面，上方多一張說明卡。還沒建立的會議沒有「要產出的文件」「辨識語言」可以改（建好後在會議裡改），所以那兩塊不出現。告知與會者、麥克風、手機空間的檢查照常。</p>
+    <div class="phone">
+      <div class="bar">← 錄音 <span style="margin-left:auto">?</span></div>
+      <div class="body">
+        <div class="card info"><div class="t">☁️ 會議還沒建立</div><div class="b">錄音先存在手機，有網路後自動建立會議並上傳。</div></div>
+        <div class="center">
+          <div style="font-weight:800">會議120901</div>
+          <div class="tm">12:34</div>
+          <div class="muted">錄音中</div>
+          <div class="muted">離開這個畫面也會繼續錄</div>
+        </div>
+        <div style="display:flex;gap:12px"><div class="btn out" style="flex:1">⏸ 暫停</div><div class="btn" style="flex:1;background:#c62828">⏹ 停止</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>3. 尚未上傳的錄音：等網路</h2>
+    <p class="why">新狀態「等網路：會議還沒建立」。多兩個按鈕：「修改」（名稱、類型、主辦單位）與「改掛到既有會議」（不建新的）。「立即上傳」有網路時會先建會議再傳。</p>
+    <div class="phone">
+      <div class="bar">← 尚未上傳的錄音</div>
+      <div class="body">
+        <div class="card">
+          <div class="t">會議120901</div>
+          <div class="b muted">12/09 09:30 · 42 分鐘<br>5 段，已上傳 0 段</div>
+          <div class="b">等網路：會議還沒建立</div>
+          <div class="acts"><span>刪除</span><span>修改</span><span>改掛到既有會議</span><span class="t">☁️ 立即上傳</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>4. 建立失敗</h2>
+    <p class="why">伺服器拒絕（類型停用、單位被刪、沒權限、方案停用）：黃色卡片寫原因，錄音不會丟。按「修改後再送」改了就重送；也可以改掛到既有會議。</p>
+    <div class="phone">
+      <div class="bar">← 尚未上傳的錄音</div>
+      <div class="body">
+        <div class="card warn">
+          <div class="t">會議120901</div>
+          <div class="b muted">12/09 09:30 · 42 分鐘<br>5 段，已上傳 0 段</div>
+          <div class="b">建立會議失敗：會議類型已停用或不存在。改了再送，錄音還在手機上。</div>
+          <div class="acts"><span>刪除</span><span>改掛到既有會議</span><span class="t">✏️ 修改後再送</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>5. 修改後再送</h2>
+    <p class="why">從下面拉出來的表單，三格跟快速錄音一樣。按「送出」就清掉錯誤、有網路就馬上建。改掛到既有會議則列手機上存的會議（有網路時是最新的）。</p>
+    <div class="phone">
+      <div class="bar">← 尚未上傳的錄音</div>
+      <div class="shade"></div>
+      <div class="sheet">
+        <h3>修改會議</h3>
+        <div class="fld"><div class="l">會議名稱</div><div class="v">會議120901</div></div>
+        <div class="fld" style="border-color:#c62828"><div class="l">會議類型</div><div class="v">專案會議 ▾</div></div>
+        <div class="fld"><div class="l">主辦單位</div><div class="v">工程部</div></div>
+        <div class="btns" style="display:flex;justify-content:flex-end;gap:12px;margin-top:8px"><span style="color:var(--primary);font-weight:800;padding:10px">取消</span><span style="background:var(--primary);color:#fff;border-radius:14px;padding:10px 16px;font-weight:800">送出</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>6. 建好了</h2>
+    <p class="why">前景、背景都一樣跳通知；點了打開那場會議的「來源」分頁看處理進度。</p>
+    <div class="phone dim">
+      <div class="noti"><div class="app">🔔 議跡 · 現在</div><b>已建立會議並開始處理</b>已建立會議「會議120901」並開始處理，點這裡打開。</div>
+      <div class="lock">10:24</div>
+    </div>
+  </div>
+</div>
+<div class="note">自審：(1) 說明卡用既有的資訊色卡片，跟錄音畫面其他提示同一種；(2) 待建立的卡片按鈕四顆，窄螢幕換行（Wrap），主要動作在最右；(3) 錯誤卡用黃色（可以處理），不用紅色；(4) 沒有新的顏色或元件。</div>
+</body>
+</html>

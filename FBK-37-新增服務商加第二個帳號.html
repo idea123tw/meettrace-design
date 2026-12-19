@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-37 新增 AI 服務商：已加過的也列出來</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; }
+  header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; }
+  .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:640px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; overflow:visible; }
+  .modal.sm { width:500px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; }
+  .mh h3 { margin:0; font-size:16px; } .x { color:var(--muted); }
+  .mb { padding:16px 20px; position:relative; }
+  .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); background:#fafbfc; border-radius:0 0 12px 12px; }
+  .btn { height:34px; display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; }
+  .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .alert { background:var(--info-soft); color:#0b4a85; border-radius:8px; padding:8px 12px; margin-bottom:12px; font-size:13px; }
+  label { font-size:13px; font-weight:600; display:block; margin-bottom:6px; }
+  .sel { height:34px; width:280px; border:1px solid var(--primary); border-radius:6px; padding:0 10px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 0 0 3px #cfe4f7; }
+  .dd { position:absolute; left:20px; top:112px; width:380px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; box-shadow:0 8px 24px rgba(15,23,42,.18); padding:4px 0; z-index:2; font-size:13.5px; }
+  .dd .g { color:var(--muted); font-weight:700; font-size:12px; padding:6px 10px 2px; }
+  .dd .o { padding:5px 10px 5px 22px; } .dd .o.on { background:var(--primary); color:#fff; }
+  .dd .o small { color:var(--muted); } .dd .o.on small { color:#dbeafe; }
+  .ghost { height:210px; border-top:1px dashed var(--line); margin-top:14px; color:#cbd5e1; font-size:13px; padding-top:8px; }
+  .note { border-left:3px solid var(--primary); background:#fff; padding:10px 14px; margin:12px 0 0; font-size:13px; color:#374151; width:640px; line-height:1.6; }
+  .arrow { align-self:center; font-size:28px; color:var(--muted); }
+  .acc { border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0; display:flex; gap:10px; align-items:center; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#dcfce7; color:#15803d; }
+</style></head><body>
+<header class="doc"><h1>FBK-37 新增 AI 服務商：已加過的也列出來，選了就帶去加帳號或修改</h1>
+<p>12/18 回報：按右上角「新增」，下拉只剩還沒加的（Azure、自架 Whisper、Google STT），找不到「加第二個 NotebookLM」。FBK-34 的「＋ 新增帳號」放在清單那一列，先按「新增」的人看不到。</p>
+<p>原則：<b>從哪裡開始都走得到</b>。對話框只多一行提示、下拉多一組，其他欄位不動。</p></header>
+
+<section class="board"><h2>1. 平台方：新增服務商（語音轉文字頁籤）</h2>
+<p class="why">下拉分兩組。「已經加過」那組的字直接說選了會發生什麼；可以放好幾個帳號的（NotebookLM、Gemini、Muse、Claude）寫「加第二個帳號」，一家只能一組金鑰的寫「在清單上修改」。</p>
+<div class="row">
+  <div>
+    <div class="modal"><div class="mh"><h3>新增 AI 服務商</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="alert">ⓘ 同一家要加第二個帳號，直接選它就好</div>
+        <label>服務商 *</label><div class="sel"><span>Azure 語音</span><span>⌄</span></div>
+        <div class="dd">
+          <div class="g">還沒加的服務商</div>
+          <div class="o">Azure 語音</div><div class="o">自架 Whisper</div><div class="o">Google 語音轉文字</div>
+          <div class="g">已經加過</div>
+          <div class="o on">NotebookLM <small>— 已加入・加第二個帳號</small></div>
+          <div class="o">OpenAI Whisper <small>— 已加入・在清單上修改</small></div>
+        </div>
+        <div class="ghost">（模型、金鑰、資料使用條款、開放…照舊）</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">儲存</span></div>
+    </div>
+    <div class="note">選「NotebookLM — 加第二個帳號」：這個對話框關掉、直接打開 NotebookLM 的帳號對話框，停在「新增帳號」那一步（跟清單上的「＋ 新增帳號」同一個）。選「OpenAI — 在清單上修改」：打開那一列的編輯對話框。不會建出第二筆 NotebookLM。</div>
+  </div>
+  <div class="arrow">→</div>
+  <div>
+    <div class="modal sm"><div class="mh"><h3>NotebookLM 帳號</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="acc"><b style="flex:1">notebook-1@…</b><span class="tag">可以用</span></div>
+        <div class="acc" style="border-color:var(--primary);background:#f5faff"><b>＋ 新增帳號</b><span style="color:var(--muted);font-size:13px">（下載登入小工具 → 登入 → 貼上）</span></div>
+      </div>
+      <div class="mf"><span class="btn">關閉</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="board"><h2>2. 所有服務商都加過了</h2>
+<p class="why">以前跳「都加過了」的提示、對話框不開。現在照樣打開，下拉只有「已經加過」一組，預設不選（「請選擇」），選了一樣帶去加帳號或修改。</p>
+<div class="modal"><div class="mh"><h3>新增 AI 服務商</h3><span class="x">✕</span></div>
+  <div class="mb"><div class="alert">ⓘ 同一家要加第二個帳號，直接選它就好</div><label>服務商 *</label><div class="sel" style="box-shadow:none;border-color:#d1d5db"><span style="color:var(--muted)">請選擇</span><span>⌄</span></div></div>
+  <div class="mf"><span class="btn">取消</span><span class="btn primary">儲存</span></div></div>
+</section>
+
+<section class="board"><h2>3. 組織端：新增備援</h2>
+<p class="why">組織的 AI 設定卡片本身就是先選服務商、選到 NotebookLM 下面就有「組織自己的帳號」和「新增帳號」，從那裡加得到。會卡住的是「新增備援」：主要那家和已經在順序裡的被藏起來。照同樣原則：分兩組，可以放好幾個帳號的選了開組織自己的帳號對話框（新增那一步）；用金鑰的，是主要那家就提示「在上面的卡片修改」，是已經在順序裡的就開那一列的編輯。</p>
+<div class="modal sm" style="width:500px"><div class="mh"><h3>新增備援</h3><span class="x">✕</span></div>
+  <div class="mb" style="height:250px"><div class="alert">ⓘ 同一家要加第二個帳號，直接選它就好</div><label>服務商 *</label><div class="sel"><span>Gemini</span><span>⌄</span></div>
+    <div class="dd" style="width:400px">
+      <div class="g">還沒加的服務商</div><div class="o">Gemini</div><div class="o">Azure OpenAI</div>
+      <div class="g">已經加過</div><div class="o on">NotebookLM <small>— 已加入・加第二個帳號</small></div><div class="o">OpenAI <small>— 主要服務商・在上面的卡片修改</small></div>
+    </div></div>
+  <div class="mf"><span class="btn">取消</span><span class="btn primary">儲存</span></div></div>
+</section>
+</body></html>

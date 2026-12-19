@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-34 AI 用量報表頁</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --grid: #eef0f3; --bg: #f5f7fa; --card: #fff;
+    --primary: #0078d4; --primary-soft: #e6f1fb;
+    --warn: #b45309; --warn-soft: #fef3c7; --ok: #15803d; --ok-soft: #dcfce7; --danger: #b91c1c; --danger-soft: #fee2e2;
+    /* 類別色：dataviz 參考色票前四格（固定順序，validate_palette 光模式全過；淺色三格對比 < 3:1 → 有圖例＋明細表） */
+    --s-text: #257de0; --s-stt: #f47230; --s-ocr: #00b894; --s-image: #f2a600;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { margin: 4px 0; color: var(--muted); max-width: 1080px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1080px; line-height: 1.6; font-size: 14px; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  .admin { width: 1100px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; overflow: hidden; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .ph h1 { font-size: 20px; margin: 0; display: inline; }
+  .ph .subtitle { color: var(--muted); font-size: 13px; margin-left: 10px; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .filter { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; background: #fff; }
+  .seg span { padding: 0 12px; height: 32px; line-height: 32px; font-size: 13px; color: var(--muted); border-right: 1px solid #e5e7eb; }
+  .seg span:last-child { border-right: 0; }
+  .seg span.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .seg.sm span { height: 26px; line-height: 26px; padding: 0 10px; font-size: 12.5px; }
+  .date { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; padding: 0 10px; display: inline-flex; align-items: center; color: var(--ink); font-size: 13.5px; width: 11em; }
+  .range-note { color: var(--muted); font-size: 13px; }
+
+  .strip { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; min-height: 40px; }
+  .stat .ic { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-size: 12px; color: #fff; }
+  .stat .k { color: var(--muted); font-size: 12.5px; }
+  .stat .v { font-weight: 600; font-size: 14px; }
+  .stat.limit { gap: 10px; }
+  .bar { width: 72px; height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--primary); border-radius: 3px; }
+  .bar.warn > i { background: #d97706; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.neutral { background: #eef2f7; color: #475569; }
+
+  .alert { background: var(--warn-soft); color: #7c4a03; border-radius: 8px; padding: 8px 12px; font-size: 13px; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; }
+  .alert a { color: var(--primary); }
+
+  .grid2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; margin-bottom: 24px; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  .card.pad { padding: 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+  .ch h2 { font-size: 15px; margin: 0; }
+  .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--ink); margin-bottom: 6px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  svg text { font-family: inherit; }
+  .axis { fill: #6b7280; font-size: 11px; }
+  .val { fill: #1f2937; font-size: 11.5px; font-weight: 600; }
+  .tip { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 8px 10px; font-size: 12.5px; min-width: 170px; }
+  .tip .t { font-weight: 600; margin-bottom: 4px; }
+  .tip .r { display: flex; justify-content: space-between; gap: 12px; }
+  .tip .r i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .tip .sum { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; font-weight: 600; }
+
+  .blist .row { display: grid; grid-template-columns: 150px 1fr 92px; gap: 10px; align-items: center; padding: 6px 0; }
+  .blist .nm { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .blist .nm small { display: block; color: var(--muted); font-size: 11.5px; }
+  .blist .track { height: 12px; }
+  .blist .track i { display: block; height: 12px; border-radius: 0 4px 4px 0; }
+  .blist .num { text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .blist .num small { color: var(--muted); margin-left: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fafbfc; white-space: nowrap; }
+  th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td { padding: 6px 12px; border-bottom: 1px solid #f1f3f5; height: 40px; }
+  th .s { color: var(--primary); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+  .muted { color: var(--muted); }
+  .link { color: var(--primary); }
+  .pager { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; font-size: 13px; color: var(--muted); }
+  .pager .pg { display: flex; gap: 4px; }
+  .pager .pg span { min-width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+  .pager .pg span.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 10px; gap: 12px; }
+  .card-head h2 { font-size: 15px; margin: 0; }
+  .empty { text-align: center; padding: 48px 0; color: var(--muted); }
+  .empty .ic { font-size: 28px; margin-bottom: 8px; color: #9ca3af; }
+  .notes { font-size: 13.5px; line-height: 1.7; max-width: 1080px; }
+  .notes li { margin-bottom: 4px; }
+  .tabhint { margin: -6px 0 16px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TAD-34　AI 用量報表頁</h1>
+  <p>AI 用量從「AI 服務設定」的一個頁籤搬成獨立一頁（系統設定 → AI 用量）。上面一列看本期花多少、這個月離上限多遠；中間兩張圖看「什麼時候花的」「花在哪一家」；下面明細表回答「哪個功能、哪場會議最花錢」，可以排序、分頁、匯出 Excel。</p>
+  <p>畫面寬度以 1366×768 筆電扣掉側邊欄（約 1100px）來畫。顏色：類別（文字、語音辨識、OCR、圖像）用固定四色，跟著類別走、不跟著排名走；數字與文字一律用文字色。</p>
+</header>
+
+<section class="board">
+  <h2>1. 有用量：本月</h2>
+  <p class="why">預設開在「本月」。趨勢圖預設「近 12 個月」（看長期），切「每天」看本期每一天；兩種都是堆疊直條，滑過一根顯示各類別金額與合計。分布圖預設「服務商與模型」，可以切「用途」。</p>
+  <div class="label">1366×768（內容區約 1100px）</div>
+  <div class="admin" id="main">
+    <div class="ph">
+      <div><h1>AI 用量</h1><span class="subtitle">各用途、服務商的 AI 呼叫次數與費用（美元）</span></div>
+      <div style="display:flex;gap:8px"><span class="btn">⚙ AI 服務設定</span><span class="btn">⬇ 匯出 Excel</span></div>
+    </div>
+    <div class="filter">
+      <div class="seg"><span class="on">本月</span><span>上月</span><span>近 3 個月</span><span>自訂</span></div>
+      <span class="range-note">2026-12-01 ～ 2026-12-09</span>
+    </div>
+    <div class="strip">
+      <div class="stat"><div class="ic" style="background:#0078d4">$</div><span class="k">本期費用</span><span class="v">US$ 18.42</span></div>
+      <div class="stat limit"><div class="ic" style="background:#0f766e">▤</div><span class="k">本月上限</span><span class="v">US$ 50</span><div class="bar" title="剩 US$ 31.58"><i style="width:36.8%"></i></div><span class="k">36.8%</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">↻</div><span class="k">呼叫次數</span><span class="v">1,284</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">T</div><span class="k">Token</span><span class="v">2.31M</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">◷</div><span class="k">會議處理時數</span><span class="v">26.4 小時</span></div>
+    </div>
+    <div class="alert">⚠ 有 37 筆 OCR、圖像的呼叫沒有單價，費用沒算進去（次數照算）。<a>到系統參數填單價</a></div>
+
+    <div class="grid2">
+      <div class="card pad" style="position:relative">
+        <div class="ch"><h2>費用趨勢</h2><div class="seg sm"><span class="on">近 12 個月</span><span>每天（本期）</span></div></div>
+        <div class="legend" id="legend1"></div>
+        <svg id="trend" width="100%" viewBox="0 0 600 230" role="img" aria-label="近 12 個月每月費用，依類別堆疊"></svg>
+        <div class="tip" style="left:200px;top:120px">
+          <div class="t">2026-10</div>
+          <div class="r"><span><i style="background:var(--s-text)"></i>文字</span><b>US$ 21.90</b></div>
+          <div class="r"><span><i style="background:var(--s-stt)"></i>語音辨識</span><b>US$ 14.20</b></div>
+          <div class="r"><span><i style="background:var(--s-ocr)"></i>OCR</span><b>US$ 0.80</b></div>
+          <div class="r sum"><span>合計</span><b>US$ 36.90</b></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="ch"><h2>費用分布</h2><div class="seg sm"><span class="on">服務商與模型</span><span>用途</span></div></div>
+        <div class="blist" id="dist"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>明細</h2>
+        <div class="seg sm"><span class="on">依功能</span><span>依會議</span></div>
+      </div>
+      <table>
+        <thead><tr>
+          <th>功能</th><th>類別</th><th class="num">呼叫次數</th><th class="num">輸入 Token</th><th class="num">輸出 Token</th><th class="num">音訊時數</th><th class="num">費用 <span class="s">▼</span></th><th class="num">占比</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="pager"><span>顯示第 1 - 8 筆，共 8 筆</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span><span style="width:auto;padding:0 8px">10 筆／頁 ▾</span></div></div>
+    </div>
+  </div>
+
+  <h2>2. 明細切「依會議」</h2>
+  <p class="why">每一場會議一列：會議名稱（新分頁開會議）、日期、語音辨識時數、文字 AI 次數與 Token、費用。沒有掛會議的呼叫（AI 問答、週報、測試連線）不放進表格（會被排序、分頁打散），在表格下方一行寫合計。伺服器端分頁、排序。</p>
+  <div class="admin" style="padding-top:16px">
+    <div class="card">
+      <div class="card-head"><h2>明細</h2><div class="seg sm"><span>依功能</span><span class="on">依會議</span></div></div>
+      <table>
+        <thead><tr><th>會議</th><th>日期</th><th class="num">語音辨識</th><th class="num">文字 AI 次數</th><th class="num">Token</th><th class="num">OCR 頁數</th><th class="num">費用 <span class="s">▼</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="link">第三季產品規劃會議 ↗</span></td><td class="muted">2026-12-04</td><td class="num">2.1 小時</td><td class="num">46</td><td class="num">182,400</td><td class="num">0</td><td class="num">US$ 2.86</td></tr>
+          <tr><td><span class="link">業務部週會（第 11 次）↗</span></td><td class="muted">2026-12-08</td><td class="num">1.4 小時</td><td class="num">31</td><td class="num">121,050</td><td class="num">0</td><td class="num">US$ 1.92</td></tr>
+          <tr><td><span class="link">董事會（12 月）↗</span></td><td class="muted">2026-12-02</td><td class="num">1.2 小時</td><td class="num">28</td><td class="num">98,300</td><td class="num">12</td><td class="num">US$ 1.71</td></tr>
+          <tr><td><span class="link">行政管理部週會 ↗</span></td><td class="muted">2026-12-01</td><td class="num">0.8 小時</td><td class="num">19</td><td class="num">60,120</td><td class="num">0</td><td class="num">US$ 1.02</td></tr>
+        </tbody>
+      </table>
+      <div class="pager" style="padding-bottom:0"><span>另有 US$ 3.40（212 次）不屬於會議：AI 問答、週報、測試連線。</span></div>
+      <div class="pager"><span>顯示第 1 - 10 筆，共 23 筆</span><div class="pg"><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>›</span><span style="width:auto;padding:0 8px">10 筆／頁 ▾</span></div></div>
+    </div>
+  </div>
+
+  <h2>3. 沒有用量</h2>
+  <p class="why">這段期間一筆都沒有：數字列照樣顯示 0（上限照樣看得到），圖與明細改成一張空白卡，說明「AI 用量會在整理會議記錄、語音辨識之後出現」，並給「AI 服務設定」連結。不放「新增」按鈕（這頁沒有能新增的東西）。</p>
+  <div class="admin" style="padding-top:16px">
+    <div class="filter"><div class="seg"><span>本月</span><span class="on">上月</span><span>近 3 個月</span><span>自訂</span></div><span class="range-note">2026-11-01 ～ 2026-11-30</span></div>
+    <div class="strip">
+      <div class="stat"><div class="ic" style="background:#0078d4">$</div><span class="k">本期費用</span><span class="v">US$ 0.00</span></div>
+      <div class="stat limit"><div class="ic" style="background:#0f766e">▤</div><span class="k">本月上限</span><span class="tag neutral">不限制</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">↻</div><span class="k">呼叫次數</span><span class="v">0</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">T</div><span class="k">Token</span><span class="v">0</span></div>
+      <div class="stat"><div class="ic" style="background:#64748b">◷</div><span class="k">會議處理時數</span><span class="v">0 小時</span></div>
+    </div>
+    <div class="card"><div class="empty"><div class="ic">▥</div>這段期間沒有 AI 用量。整理會議記錄、語音辨識、擷取事項之後就會出現。<br><span class="link">AI 服務設定 ↗</span></div></div>
+  </div>
+
+  <h2>4. AI 服務設定的「用量」頁籤</h2>
+  <p class="why">原本的用量頁籤拿掉，換成頁首一顆「AI 用量」按鈕（新分頁開報表頁）；網址帶 <code>?tab=usage</code> 的舊連結直接導到報表頁。沒有 <code>ai_usage:read</code> 的人看不到這顆按鈕。</p>
+  <div class="admin" style="padding-top:16px">
+    <div class="ph" style="margin-bottom:0">
+      <div><h1>AI 設定</h1><span class="subtitle">各用途用哪家 AI 服務</span></div>
+      <div><span class="btn">▥ AI 用量 ↗</span></div>
+    </div>
+  </div>
+
+  <h2>決定</h2>
+  <ul class="notes">
+    <li><b>選單</b>：系統設定 → 「AI 用量」，排在 AI 服務設定後面（費用是設定頁的延伸，給管理者看；主管的「報表」群組是會議與追蹤事項的統計）。組織管理員、高階主管看得到（高階主管本來就看得到「方案與用量」）。新權限 <code>ai_usage:read</code>，不借 <code>ai_settings:read</code>。</li>
+    <li><b>期間</b>：本月、上月、近 3 個月、自訂（自訂最長 12 個月）。趨勢的「近 12 個月」不受期間影響；「每天」跟著期間走。</li>
+    <li><b>類別</b>：文字（整理會議記錄、擷取事項、說話者建議、產生文件、問答、週報）、語音辨識、OCR、圖像。帳本裡 OCR、圖像只記次數／頁數沒有費用 → 費用欄顯示「—」、上面提醒有幾筆沒算。</li>
+    <li><b>圖</b>：不另外裝圖表套件，跟 TAD-22 一樣用 SVG 畫。堆疊直條最寬 24px、段與段之間 2px 白縫、頂端 4px 圓角；圖例在上、只有一個類別時不放圖例；最後一根標合計。滑過顯示各類別金額與合計（數字用文字色）。</li>
+    <li><b>明細</b>：依功能（前端分頁，筆數固定少）、依會議（後端分頁）；兩種都能排序、匯出 Excel（匯出照目前的檢視與期間）。</li>
+    <li><b>數字</b>：費用到小數兩位；不到 0.01 顯示「&lt; 0.01」。Token 超過一萬用 K／M。</li>
+  </ul>
+</section>
+
+<script>
+  const C = { text: 'var(--s-text)', stt: 'var(--s-stt)', ocr: 'var(--s-ocr)', image: 'var(--s-image)' };
+  const NAME = { text: '文字', stt: '語音辨識', ocr: 'OCR', image: '圖像' };
+  const months = ['2026-01','02','03','04','05','06','07','08','09','10','11','12'];
+  const data = [
+    [0,0,0],[0,0,0],[0,0,0],[2.1,0,0],[5.4,3.2,0],[8.8,6.1,0.2],[12.4,8.0,0.3],[15.6,9.9,0.4],[18.2,12.6,0.6],[21.9,14.2,0.8],[19.4,13.1,0.7],[10.6,7.5,0.3]
+  ];
+  // 圖例：本期出現的類別
+  document.getElementById('legend1').innerHTML = ['text','stt','ocr'].map(k => `<span><i style="background:${C[k]}"></i>${NAME[k]}</span>`).join('');
+  const svg = document.getElementById('trend');
+  const W = 600, H = 230, L = 44, R = 46, T = 12, B = 26;
+  const max = 40; const ph = H - T - B; const pw = W - L - R; const step = pw / 12; const bw = Math.min(24, step * 0.55);
+  let s = '';
+  for (const g of [0, 10, 20, 30, 40]) {
+    const y = T + ph - g / max * ph;
+    s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#eef0f3" stroke-width="1"/>`;
+    s += `<text class="axis" x="${L - 6}" y="${y + 4}" text-anchor="end">${g === 0 ? '0' : '$' + g}</text>`;
+  }
+  data.forEach((d, i) => {
+    const x = L + step * i + (step - bw) / 2;
+    let y = T + ph;
+    const parts = d.map((v, j) => [v, ['text','stt','ocr'][j]]).filter(p => p[0] > 0);
+    parts.forEach(([v, k], j) => {
+      const h = v / max * ph;
+      const top = j === parts.length - 1;
+      const hh = Math.max(0, h - (j > 0 ? 2 : 0));
+      y -= h;
+      if (top) {
+        const r = Math.min(4, hh);
+        s += `<path d="M${x},${y + hh} L${x},${y + r} Q${x},${y} ${x + r},${y} L${x + bw - r},${y} Q${x + bw},${y} ${x + bw},${y + r} L${x + bw},${y + hh} Z" fill="${C[k]}" ${i === 9 ? '' : ''}/>`;
+      } else {
+        s += `<rect x="${x}" y="${y}" width="${bw}" height="${hh}" fill="${C[k]}"/>`;
+      }
+    });
+    if (i === 9) s += `<rect x="${L + step * i}" y="${T}" width="${step}" height="${ph}" fill="#0078d4" opacity=".06"/>`;
+    s += `<text class="axis" x="${L + step * i + step / 2}" y="${H - 8}" text-anchor="middle">${i === 0 ? '1 月' : (i + 1) + ' 月'}</text>`;
+    if (i === 11) {
+      const total = d.reduce((a, b) => a + b, 0);
+      s += `<text class="val" x="${x + bw / 2}" y="${y - 6}" text-anchor="middle">$${total.toFixed(2)}</text>`;
+    }
+  });
+  svg.innerHTML = s;
+
+  const dist = [
+    ['OpenAI', 'gpt-5-mini · 文字', 9.84, 'text'],
+    ['OpenAI', 'whisper-1 · 語音辨識', 6.72, 'stt'],
+    ['Google', 'gemini-2.5-flash · 文字', 1.21, 'text'],
+    ['Azure', 'speech · 語音辨識', 0.65, 'stt'],
+    ['Google', 'vision · OCR', 0, 'ocr'],
+  ];
+  const dmax = 9.84;
+  document.getElementById('dist').innerHTML = dist.map(([p, m, v, k]) => `
+    <div class="row"><div class="nm">${p}<small>${m}</small></div>
+    <div class="track"><i style="width:${v / dmax * 100}%;min-width:${v > 0 ? 2 : 0}px;background:${C[k]}"></i></div>
+    <div class="num">${v > 0 ? '$' + v.toFixed(2) : '—'}<small>${v > 0 ? Math.round(v / 18.42 * 100) + '%' : ''}</small></div></div>`).join('')
+    + `<div class="legend" style="margin-top:10px">${['text','stt','ocr'].map(k => `<span><i style="background:${C[k]}"></i>${NAME[k]}</span>`).join('')}</div>`;
+
+  const rows = [
+    ['整理會議記錄（分段重點）', 'text', 412, '1,104,220', '182,330', '—', 6.21],
+    ['語音辨識', 'stt', 318, '—', '—', '26.4 小時', 7.37],
+    ['擷取決議與待辦', 'text', 96, '402,180', '61,420', '—', 2.08],
+    ['整理會議記錄（合併）', 'text', 88, '288,400', '70,210', '—', 1.52],
+    ['產生文件內容（摘要）', 'text', 41, '96,300', '22,150', '—', 0.61],
+    ['建議說話者', 'text', 64, '71,880', '8,430', '—', 0.38],
+    ['AI 問答（回答）', 'text', 228, '58,210', '19,640', '—', 0.25],
+    ['OCR', 'ocr', 37, '—', '—', '—', null],
+  ];
+  document.getElementById('rows').innerHTML = rows.map(([n, k, c, ti, to, a, v]) => `
+    <tr><td>${n}</td><td><span class="dot" style="background:${C[k]}"></span>${NAME[k]}</td><td class="num">${c}</td><td class="num">${ti}</td><td class="num">${to}</td><td class="num">${a}</td>
+    <td class="num">${v === null ? '<span class="muted">—（沒有單價）</span>' : 'US$ ' + v.toFixed(2)}</td><td class="num muted">${v === null ? '—' : (v / 18.42 * 100).toFixed(1) + '%'}</td></tr>`).join('');
+</script>
+</body>
+</html>

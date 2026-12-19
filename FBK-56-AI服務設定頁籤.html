@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-56 AI 服務設定：三個用途改成頁籤</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .frame { width: 1118px; height: 640px; overflow: hidden; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px; font-size: 14px; position: relative; }
+  .frame::after { content: "1366×768 筆電一個畫面的高度"; position: absolute; right: 10px; bottom: 6px; font-size: 11px; color: #9ca3af; }
+  .ph { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #e6f1fb, #f3f8fd); border-radius: 14px; padding: 18px 24px; margin-bottom: 16px; }
+  .ph h1 { font-size: 22px; margin: 0; } .ph .sub { color: var(--muted); font-size: 13px; display: block; margin-top: 2px; }
+  .tabbar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; display: inline-flex; gap: 6px; align-items: center; color: #374151; }
+  .tab.on { background: var(--info-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .tab .dot { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; }
+  .tab .sub { font-size: 12px; color: var(--muted); font-weight: 400; }
+  .card { background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 16px 20px; margin-bottom: 16px; }
+  .ch { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; } .ch h2 { font-size: 15px; margin: 0; }
+  .ch .end { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .hint { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+  .row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 12px; }
+  .fg { display: flex; flex-direction: column; gap: 6px; } .fg label { font-size: 13px; font-weight: 600; color: #374151; }
+  .inp { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; background: #fff; }
+  .chips { display: flex; gap: 6px; margin-top: 2px; } .chip { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; } .chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; } .ok { background: var(--ok-soft); color: var(--ok); } .warn { background: var(--warn-soft); color: var(--warn); } .info { background: var(--info-soft); color: var(--primary); }
+  .notes { display: flex; flex-direction: column; gap: 4px; font-size: 13px; margin-bottom: 12px; }
+  .notes span { display: flex; gap: 6px; align-items: baseline; } .notes .i { color: var(--primary); } .notes .w { color: var(--warn); }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; } .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .status { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
+  .status .end { margin-left: auto; display: flex; gap: 8px; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .dt th { text-align: left; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; max-width: 1118px; line-height: 1.6; }
+  .old .stack { opacity: .9; }
+  .old .alert { border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-56 AI 服務設定：三個用途改成頁籤</h1>
+  <p>使用者 12/19：「這頁可以設定三個頁籤的方式，目前要拉很下面，而且畫面排版也不好看」。現在三張卡（文字、語音辨識、圖片辨識）上下疊，每張又有提示框、模型、金鑰、帳號、備援順序，一頁要捲好幾個畫面。</p>
+</header>
+
+<section class="board old">
+  <h2>現況（第一個畫面只看得到「文字」的一半）</h2>
+  <p class="why">每張卡由上往下：說明 → 藍色提示框 → 服務商 → 黃色警告框 → 模型（整列寬）→ 小籤 → 說明兩行 → 狀態 → 按鈕 → 備援順序表。兩個整列寬的提示框和整列寬的模型欄把高度吃掉；三張疊起來，語音辨識在第二個畫面以後、圖片辨識要捲到底。</p>
+  <div class="frame">
+    <div class="ph"><div><h1>AI 設定</h1><span class="sub">各用途用哪家 AI 服務</span></div><span class="btn">AI 用量</span></div>
+    <div class="card stack">
+      <div class="ch"><h2>文字（整理記錄、擷取事項…）</h2><span class="end"><span class="tag ok">可以使用</span></span></div>
+      <p class="hint">整理會議記錄、擷取決議與追蹤事項、說話者建議、產生文件內容都用這一家。</p>
+      <div class="alert" style="background:#e6f1fb;color:#0369a1">ⓘ 平台方已設定可選的服務商與模型；沒填自己的金鑰就用平台的金鑰。</div>
+      <div class="fg" style="margin-bottom:12px"><label>服務商</label><div class="inp" style="width:390px">Claude CLI（平台主機上的 Claude Code） ▾</div></div>
+      <div class="alert" style="background:#fef3c7;color:#b45309">⚠ 這是外部服務：開了「不得送外部 AI」的會議不會送到這裡，這個用途要改人工整理（平台目前沒有開放自架模型）。</div>
+      <div class="fg"><label>模型</label><div class="inp" style="width:100%">claude-sonnet-5-5</div></div>
+      <div class="chips" style="margin:8px 0 12px"><span class="chip on">claude-sonnet-5-5</span><span class="chip">claude-opus-5-5</span><span class="chip">claude-haiku-4-5</span></div>
+      <p class="hint">這家由平台方設定登入（跑在平台的主機上），組織不用填金鑰；用量一律扣 AI 點數。</p>
+      <p class="hint">目前使用 claude-sonnet-5-5 · 用平台的金鑰</p>
+      <p class="hint">（測試連線、儲存、備援順序……再往下）</p>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>改版：頁籤＋一張卡放得下一個用途</h2>
+  <p class="why">頁籤列：文字／語音辨識／圖片辨識，各用途的 3D 圖示；還不能用的頁籤加紅點（不用點進去就知道哪一個要處理），網址記 <code>?tab=stt</code>（從通知、說明連過來直接開那一頁）。卡片裡：服務商、模型、逾時並排一列；兩個提示框收成卡片內兩行小字（藍 ⓘ、橙 ⚠），不再是整列色塊；狀態、測試連線、儲存收在卡片底部一列。備援順序是另一張卡，放在下面。</p>
+  <div class="frame">
+    <div class="ph"><div><h1>AI 設定</h1><span class="sub">各用途用哪家 AI 服務</span></div><span class="btn">AI 用量</span></div>
+    <div class="tabbar">
+      <span class="tab on">💬 文字</span>
+      <span class="tab">🎙 語音辨識</span>
+      <span class="tab">🖼 圖片辨識 <span class="dot"></span></span>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>文字（整理記錄、擷取事項…）</h2><span class="end"><span class="tag ok">可以使用</span></span></div>
+      <p class="hint">整理會議記錄、擷取決議與追蹤事項、說話者建議、產生文件內容都用這一家。</p>
+      <div class="row">
+        <div class="fg"><label>服務商</label><div class="inp" style="width:340px">Claude CLI（平台主機上的 Claude Code） ▾</div></div>
+        <div class="fg" style="flex:1"><label>模型</label><div class="inp">claude-sonnet-5-5</div>
+          <div class="chips"><span class="chip on">claude-sonnet-5-5 ×1</span><span class="chip">claude-opus-5-5 ×2</span><span class="chip">claude-haiku-4-5 ×0.5</span></div></div>
+      </div>
+      <div class="notes">
+        <span><b class="i">ⓘ</b> 平台方已設定可選的服務商與模型；沒填自己的金鑰就用平台的金鑰。</span>
+        <span><b class="w">⚠</b> 這是外部服務：開了「不得送外部 AI」的會議不會送到這裡，這個用途要改人工整理（平台目前沒有開放自架模型）。</span>
+        <span style="color:var(--muted)">這家由平台方設定登入（跑在平台的主機上），組織不用填金鑰；用量一律扣 AI 點數。</span>
+      </div>
+      <div class="status">目前使用 claude-sonnet-5-5 · 用平台的金鑰<span class="end"><span class="btn">進階設定</span><span class="btn">⚡ 測試連線</span><span class="btn primary">儲存</span></span></div>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>備援順序</h2><span class="end"><span class="btn sm">＋ 新增</span></span></div>
+      <table class="dt"><tr><th>#</th><th>服務商</th><th>模型</th><th>狀態</th></tr>
+        <tr><td>1</td><td>Claude CLI</td><td>claude-sonnet-5-5</td><td><span class="tag ok">正常</span></td></tr>
+        <tr><td>2</td><td>Anthropic API</td><td>claude-sonnet-5-5</td><td><span class="tag ok">正常</span></td></tr></table>
+    </div>
+  </div>
+  <div class="note">
+    自審：① 1366×768 打開，第一個用途的設定、狀態、按鈕都在第一個畫面（原本要捲兩次）。② 提示文字一個字沒刪，只是從色塊變成小字（警告保留橙色圖示，還是看得出來）。
+    ③ 三個頁籤的卡片一進來就各自讀（用 [hidden] 切換），紅點才能馬上算出來；切頁籤不重讀、改到一半切走也不會丟。
+    ④ 12/19 加：模型小籤後面標扣點倍數（同樣的會議以 Claude Sonnet 為 1 倍，用自己的金鑰或帳號不扣點就不標）；地區、逾時、服務網址這些不常用的收進「進階設定」對話框（使用者：常用的放外面、不常用的彈出來）。⑤ 有帳號池的服務商（NotebookLM、Gemini）帳號清單照舊在卡片裡、狀態列上面。⑥ 手機寬度：服務商、模型自動換行成兩列。
+  </div>
+</section>
+</body>
+</html>

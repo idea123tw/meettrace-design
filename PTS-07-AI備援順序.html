@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜PTS-07 AI 服務商備援順序：拖拉排先後、顯示每家目前狀態</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --danger: #dc2626; --danger-soft: #fee2e2; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ph h1 { font-size: 20px; margin: 0; } .ph .sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; } .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .ch h2, .ch h3 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; } .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); height: 40px; }
+  .grip { color: #9ca3af; cursor: grab; width: 28px; } .num { color: var(--muted); width: 28px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .warn { background: var(--warn-soft); color: var(--warn); } .bad { background: var(--danger-soft); color: var(--danger); } .neutral { background: #f3f4f6; color: #4b5563; } .info { background: var(--info-soft); color: var(--primary); }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .code { font-family: Consolas, monospace; font-size: 13px; color: #374151; }
+  .dragging { background: #f0f7ff; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; max-width: 1118px; }
+  .icon { color: #6b7280; padding: 0 6px; } .icon.del { color: var(--danger); }
+</style>
+</head>
+<body>
+<div style="margin:20px 32px 0;padding:12px 16px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:14px;line-height:1.7;color:#78350f;max-width:1118px"><b>12/19 更新：</b>② 組織的「AI 設定」已由 FBK-56 改成文字／語音辨識／圖片辨識三個頁籤，備援順序是每個頁籤裡另一張卡（不再疊在一長頁的最下面）；模型後面標扣點倍數，地區、逾時、服務網址收進「進階設定」。版面以 <code>FBK-56-AI服務設定頁籤.html</code> 為準，備援順序的規則不變。</div>
+<header class="doc">
+  <h1>PTS-07 AI 服務商備援順序</h1>
+  <p>每個用途可以排好幾家服務商；呼叫時照順序試，被限流、逾時、金鑰失效、服務掛了就換下一家。被限流的那家記下恢復時間，這段時間直接跳過。</p>
+  <ul>
+    <li><b>組織自己的服務商</b>：主要那家＋組織加的備援，只用組織的，全部不行就排隊等（PTS-03），<b>不會</b>改用平台的。</li>
+    <li><b>組織用平台的金鑰</b>：組織選的那家 → 平台開放清單裡其他有平台金鑰的，照平台排的順序（Claude CLI 第一）。組織那邊只能看。</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>① 平台方｜AI 服務商（文字頁籤）</h2>
+  <p class="why">原本的表格加最左邊的拖拉把手與順位、加「目前狀態」欄。拖完立刻存（`PUT /platform/ai-providers/order`），不用另外按儲存；存失敗就回到原本順序並提示。原本對話框裡的「排序」數字欄拿掉（改用拖拉）。</p>
+  <div class="admin">
+    <div class="ph"><div><h1 style="display:inline">AI 服務商</h1><span class="sub">平台開放給組織選的 AI 服務</span></div><div><span class="btn">⟳ 重新整理</span> <span class="btn primary">＋ 新增</span></div></div>
+    <div class="tabs"><span class="on">文字</span><span>語音轉文字</span><span>圖片文字辨識</span></div>
+    <p class="hint">組織用平台的金鑰時，選的那家不行就照這個順序換下一家（只換開放、有平台金鑰的）。拖拉左邊的把手調整順序。</p>
+    <div class="card">
+      <table class="dt">
+        <tr><th></th><th>#</th><th>服務商</th><th>模型</th><th>平台金鑰</th><th>開放</th><th>目前狀態</th><th>資料使用條款</th><th>操作</th></tr>
+        <tr><td class="grip">⋮⋮</td><td class="num">1</td><td>Claude CLI</td><td>不限制</td><td class="code">（訂閱）</td><td><span class="tag ok">開放</span> <span class="tag info">預設</span></td><td><span class="tag ok">正常</span></td><td><a>條款</a> <span class="code">2026-12-01</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+        <tr class="dragging"><td class="grip">⋮⋮</td><td class="num">2</td><td>Anthropic</td><td>claude-sonnet-5-5（預設）</td><td class="code">••••a1F3</td><td><span class="tag ok">開放</span></td><td><span class="tag warn" title="429 Too Many Requests">被限流，到 14:32</span></td><td><a>條款</a> <span class="code">2026-11-20</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+        <tr><td class="grip">⋮⋮</td><td class="num">3</td><td>OpenAI</td><td>gpt-5-mini</td><td class="code">••••9xQ0</td><td><span class="tag ok">開放</span></td><td><span class="tag bad" title="401 invalid api key">金鑰失效</span></td><td><a>條款</a> <span class="code">2026-11-20</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+        <tr><td class="grip">⋮⋮</td><td class="num">4</td><td>Gemini</td><td>不限制</td><td class="code">沒有</td><td><span class="tag neutral">未開放</span></td><td><span class="tag ok">正常</span></td><td><span class="tag warn">缺條款</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">狀態：<span class="tag ok">正常</span>／<span class="tag warn">被限流，到 HH:mm</span>（429、額度用完，跳過 10 分鐘）／<span class="tag warn">暫時連不上，到 HH:mm</span>（逾時、服務掛了，2 分鐘）／<span class="tag bad">金鑰失效</span>（1 小時，或換了金鑰就重試）。滑過顯示最後一次的錯誤訊息。</p>
+
+  <h2>② 組織管理員｜AI 設定 › 文字卡片最下面「備援順序」（用自己的金鑰）</h2>
+  <p class="why">卡片原本的欄位不動，下面加一塊「備援順序」。第一列是上面選的主要那家（不能拖、不能刪）；備援可以新增、編輯（模型、金鑰）、刪除、拖拉排序。新增用小對話框：服務商（排除已經在順序裡的）、模型、API Key、網址。</p>
+  <div class="admin">
+    <div class="card pad">
+      <div class="ch"><h2>💬 文字 AI</h2><span class="tag ok">可以用</span></div>
+      <p class="hint">（原本的服務商、模型、金鑰欄位…）</p>
+      <div class="ch" style="margin-top:16px"><h3>備援順序</h3><span class="btn sm">＋ 新增</span></div>
+      <p class="hint">主要的不行（被限流、逾時、金鑰失效）就照順序換下一家；全部不行會排隊等，不會改用平台的。最多 5 家。</p>
+      <table class="dt">
+        <tr><th></th><th>#</th><th>服務商</th><th>模型</th><th>金鑰</th><th>目前狀態</th><th>操作</th></tr>
+        <tr><td></td><td class="num">1</td><td>Anthropic <span class="tag neutral">主要</span></td><td>claude-sonnet-5-5</td><td class="code">••••7Kp2</td><td><span class="tag warn">被限流，到 14:32</span></td><td></td></tr>
+        <tr><td class="grip">⋮⋮</td><td class="num">2</td><td>OpenAI</td><td>gpt-5-mini</td><td class="code">••••4c9D</td><td><span class="tag ok">正常</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+        <tr><td class="grip">⋮⋮</td><td class="num">3</td><td>Gemini</td><td>（預設）</td><td class="code">••••Za81</td><td><span class="tag ok">正常</span></td><td><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>③ 組織管理員｜用平台的金鑰時（只能看）</h2>
+  <p class="why">沒有拖拉把手、沒有新增；說明順序由平台決定，要自己排就填自己的金鑰。</p>
+  <div class="admin">
+    <div class="card pad">
+      <div class="ch"><h3>備援順序</h3></div>
+      <p class="hint">用平台的金鑰時，順序由平台方決定。要自己排順序，請在上面填組織自己的金鑰。</p>
+      <table class="dt">
+        <tr><th>#</th><th>服務商</th><th>模型</th><th>目前狀態</th></tr>
+        <tr><td class="num">1</td><td>Anthropic <span class="tag neutral">主要</span></td><td>claude-sonnet-5-5</td><td><span class="tag ok">正常</span></td></tr>
+        <tr><td class="num">2</td><td>Claude CLI</td><td>sonnet</td><td><span class="tag ok">正常</span></td></tr>
+        <tr><td class="num">3</td><td>OpenAI</td><td>gpt-5-mini</td><td><span class="tag bad">金鑰失效</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">自審：表格照全站 data-table；狀態色照語意（正常＝success、被限流／暫時連不上＝warning、金鑰失效＝danger）；順序只靠拖拉（後台以滑鼠操作為主），拖完立刻存、失敗就退回原本的順序。</p>
+</section>
+</body>
+</html>

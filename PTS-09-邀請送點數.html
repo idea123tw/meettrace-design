@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>PTS-09 邀請送點數 設計稿</title>
+<style>
+  body { font-family: system-ui, "Noto Sans TC", sans-serif; background: #f3f4f6; margin: 0; padding: 24px; color: #1f2937; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 12px; }
+  .lead { color: #6b7280; margin: 0 0 8px; font-size: 14px; max-width: 1100px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .phone { width: 360px; background: #fff; border-radius: 24px; box-shadow: 0 4px 24px rgba(0,0,0,.08); overflow: hidden; }
+  .wide { width: 1100px; background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); overflow: hidden; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 600; border-bottom: 1px solid #e5e7eb; }
+  .content { padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #fafafa; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; border: none; }
+  .hero .muted { color: #dbeafe; }
+  .big { font-size: 22px; font-weight: 700; }
+  .muted { color: #6b7280; font-size: 13px; }
+  .small { font-size: 12px; }
+  .section { font-size: 13px; font-weight: 600; color: #6b7280; margin: 8px 0 0; }
+  .linkbox { display: flex; align-items: center; gap: 8px; background: #f3f4f6; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, monospace; font-size: 13px; color: #111827; }
+  .linkbox span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero .linkbox { background: rgba(255,255,255,.15); color: #fff; }
+  .btn { background: #2563eb; color: #fff; border-radius: 10px; padding: 12px; text-align: center; font-weight: 600; }
+  .btn.white { background: #fff; color: #1e3a8a; }
+  .btn.line { background: #06c755; }
+  .btn.ghost { background: transparent; color: #2563eb; border: 1px solid #c7d2fe; }
+  .btn.sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; display: inline-block; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; text-align: center; }
+  .tile b { display: block; font-size: 18px; }
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step { display: flex; gap: 10px; font-size: 14px; }
+  .step i { flex: none; width: 24px; height: 24px; border-radius: 12px; background: #dbeafe; color: #1e40af; font-style: normal; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .entry { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f1f1; font-size: 14px; gap: 8px; }
+  .entry:last-child { border-bottom: none; }
+  .chip { font-size: 12px; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .chip.ok { background: #ecfdf5; color: #047857; }
+  .chip.wait { background: #eff6ff; color: #1d4ed8; }
+  .chip.hold { background: #fffbeb; color: #92400e; }
+  .chip.no { background: #f3f4f6; color: #6b7280; }
+  .chip.bad { background: #fef2f2; color: #b91c1c; }
+  .note { background: #eff6ff; border-radius: 8px; padding: 8px 12px; font-size: 13px; color: #1e40af; }
+  .note.warn { background: #fffbeb; color: #92400e; }
+  .listrow { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #f1f1f1; font-size: 15px; }
+  .listrow .ic { width: 32px; height: 32px; border-radius: 8px; background: #eef2ff; display: flex; align-items: center; justify-content: center; }
+  .listrow .grow { flex: 1; }
+  .gift { background: #fef3c7; }
+  .caption { width: 360px; font-size: 13px; color: #4b5563; margin-top: 8px; }
+  .caption.w { width: 1100px; }
+  .caption li { margin-bottom: 4px; }
+  /* 官網 */
+  .site-nav { height: 64px; display: flex; align-items: center; padding: 0 32px; gap: 24px; border-bottom: 1px solid #e5e7eb; font-weight: 600; }
+  .site-body { display: grid; grid-template-columns: 1fr 460px; gap: 48px; padding: 40px 64px; background: #f8fafc; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 13px; color: #374151; }
+  .input { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; background: #fff; font-size: 14px; color: #111827; }
+  .input.locked { background: #f9fafb; display: flex; justify-content: space-between; }
+  .invite-banner { display: flex; gap: 12px; align-items: flex-start; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; color: #78350f; }
+  .invite-banner b { color: #78350f; }
+  /* 後台 */
+  .admin { display: grid; grid-template-columns: 220px 1fr; min-height: 640px; }
+  .side { background: #0f172a; color: #cbd5e1; padding: 16px; font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .side .on { color: #fff; font-weight: 600; }
+  .main { padding: 24px; background: #f8fafc; display: flex; flex-direction: column; gap: 16px; }
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+  .tabs span { padding: 8px 0; }
+  .tabs .on { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 600; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .switch { display: inline-block; width: 36px; height: 20px; border-radius: 10px; background: #2563eb; position: relative; vertical-align: middle; }
+  .switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f1f1f1; }
+  th { color: #6b7280; font-weight: 600; background: #f9fafb; }
+  .stat { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; }
+  .stat b { display: block; font-size: 20px; }
+  .seg { display: inline-flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; font-size: 13px; }
+  .seg span { padding: 6px 12px; }
+  .seg .on { background: #eff6ff; color: #1d4ed8; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>PTS-09 邀請送點數</h1>
+<p class="lead">邀請「別的組織」來用議跡：對方註冊並處理完第一場會議，雙方各拿 3,000 點獎勵點數（議跡永久免費，TRY-15；不再加試用天數與時數）。
+數字都是平台參數（預設值如圖）。App 與網頁版同一份（Flutter）；官網註冊頁、平台後台各一張。</p>
+<p class="lead">用詞：畫面上一律叫「獎勵點數」（跟每 5 小時／每週會重置的額度分開）；不寫「下載就送」「給好評送」（商店規定禁止），只說「註冊並開始使用」。</p>
+
+<h2>App 與網頁版</h2>
+<div class="row">
+  <div>
+    <div class="phone">
+      <div class="bar">我的</div>
+      <div class="content" style="padding:0;background:#fff">
+        <div class="listrow"><div class="ic">👤</div><div class="grow">我的帳號</div>›</div>
+        <div class="listrow"><div class="ic">📅</div><div class="grow">行事曆連結</div>›</div>
+        <div class="listrow"><div class="ic">⚡</div><div class="grow">AI 點數<div class="muted">每週剩 3,800 點 · 獎勵點數 6,000</div></div>›</div>
+        <div class="listrow"><div class="ic gift">🎁</div><div class="grow">邀請送點數<div class="muted">邀別的組織來用，雙方各得 3,000 點</div></div>›</div>
+        <div class="listrow"><div class="ic">❓</div><div class="grow">說明與問題回報</div>›</div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>「我的」在 AI 點數底下加一列「邀請送點數」，黃底禮物圖示跟其他列分開，副標寫一句好處。</li>
+      <li>AI 點數那列副標多寫「獎勵點數 N」（有獎勵點數才寫）。</li>
+      <li>平台把邀請獎勵關掉時，這一列不出現。</li>
+      <li>臨時試用（免註冊）的帳號不出現：還沒有正式帳號，邀請不到。</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="bar">← 邀請送點數</div>
+      <div class="content">
+        <div class="card hero">
+          <div class="muted" style="color:#dbeafe;font-size:13px">邀別的組織來用議跡</div><div class="big">雙方各得 3,000 點</div>
+          <div class="muted" style="margin:6px 0 12px">對方註冊自己的組織（個人或公司）、處理完第一場會議就發。</div>
+          <div class="linkbox"><span>meettrace.idea123.com.tw/r/K7QM2P</span>複製</div>
+          <div style="height:8px"></div>
+          <div class="muted small">邀請碼 K7QM2P</div>
+          <div style="height:12px"></div>
+          <div class="btns"><div class="btn line">用 LINE 傳</div><div class="btn white">分享…</div></div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><b>4</b><span class="muted">已邀請</span></div>
+          <div class="tile"><b>2</b><span class="muted">已完成</span></div>
+          <div class="tile"><b>6,000</b><span class="muted">拿到的點</span></div>
+        </div>
+        <div class="muted small" style="text-align:center">這個月還能算 8 位（每月最多 10 位）</div>
+        <div class="section">怎麼算</div>
+        <div class="card steps">
+          <div class="step"><i>1</i><div>把連結或邀請碼傳給別的公司、團隊的朋友</div></div>
+          <div class="step"><i>2</i><div>對方用連結註冊自己的組織，驗證 Email</div></div>
+          <div class="step"><i>3</i><div>對方處理完第一場會議，你們各拿 3,000 點</div></div>
+        </div>
+        <div class="section">我邀請的</div>
+        <div class="card" style="padding:4px 16px">
+          <div class="entry"><div>林○○<div class="muted">12/10 註冊</div></div><span class="chip wait">等對方第一場會議</span></div>
+          <div class="entry"><div>大○○<div class="muted">12/08 註冊 · 12/09 完成</div></div><span class="chip ok">+3,000 點</span></div>
+          <div class="entry"><div>小○○<div class="muted">12/07 註冊 · 12/07 完成</div></div><span class="chip ok">+3,000 點</span></div>
+          <div class="entry"><div>永○○<div class="muted">12/06 註冊</div></div><span class="chip hold">確認中</span></div>
+        </div>
+        <div class="muted small">邀同一個組織的同事不算（他們本來就用你們組織的帳號）。獎勵點數 180 天內有效，額度用完才扣。<span style="color:#2563eb">完整規則</span></div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>頁首藍色卡：小字「邀別的組織來用議跡」＋大字「雙方各得 3,000 點」（數字照平台參數；兩邊不同時寫「你拿 N 點、對方拿 M 點」）、什麼時候發、對方多拿什麼；連結可點「複製」，下面小字是邀請碼（口頭講的時候用）。</li>
+      <li>兩個按鈕：LINE（台灣最常用）、系統的「分享…」（其他 App）。網頁版沒有系統分享時，「分享…」換成「複製連結」。</li>
+      <li>三格數字：已邀請（用連結註冊的組織數）、已完成（發了點的）、拿到的點。下面一行本月還能算幾位；滿了改成「這個月已經算滿 10 位，下個月 1 日重新計算，現在邀請的照樣會記下來」。</li>
+      <li>名單只顯示對方組織名稱的第一個字＋○○、註冊與完成日期；看不到對方的任何資料。</li>
+      <li>狀態：等對方第一場會議（藍）、+3,000 點（綠）、確認中（黃，同一個 IP 一天註冊太多組織，平台方審核）、不算（灰，寫原因：同一個公司網域、超過本月上限、已收回）。</li>
+      <li>沒有邀請過：名單換成一行「還沒有邀請，把連結傳給朋友吧」。</li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="phone">
+      <div class="bar">← AI 點數</div>
+      <div class="content">
+        <div class="muted">AI 整理記錄、擷取追蹤事項、語音辨識都會用點數。用完了工作會排隊，到重置時間自動處理。</div>
+        <div class="card">
+          <h3>每 5 小時</h3>
+          <div><span class="big">剩 0</span> <span class="muted">/ 1,000 點</span></div>
+          <div style="height:8px;background:#dc2626;border-radius:4px;margin:8px 0"></div>
+          <div class="muted">2 小時 15 分後重置（14:30）</div>
+        </div>
+        <div class="card">
+          <h3>每週</h3>
+          <div><span class="big">剩 3,800</span> <span class="muted">/ 5,000 點</span></div>
+          <div class="muted">12/13（六）09:00 重置</div>
+        </div>
+        <div class="card" style="border-color:#fcd34d">
+          <h3>🎁 獎勵點數</h3>
+          <div><span class="big">6,000</span> <span class="muted">點</span></div>
+          <div class="muted">額度用完才扣，不會重置。3,000 點 2027/06/07 到期、3,000 點 2027/06/08 到期</div>
+          <div style="height:8px"></div>
+          <div class="note">現在每 5 小時的額度用完了，AI 工作改扣獎勵點數，不用排隊</div>
+          <div style="height:8px"></div>
+          <div class="btn ghost sm">邀請送點數 ›</div>
+        </div>
+        <div class="section">最近使用</div>
+        <div class="card" style="padding:4px 16px">
+          <div class="entry"><div>週會 12/10<div class="muted">整理會議記錄 · 14:05 <span class="chip ok" style="font-size:11px">獎勵點數</span></div></div><div><b>180 點</b></div></div>
+          <div class="entry"><div>邀請獎勵<div class="muted">大○○ 完成第一場會議 · 12/09</div></div><div style="color:#047857"><b>+3,000</b></div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>PTS-05 的頁面多一張「獎勵點數」卡（有獎勵點數、或平台開著邀請獎勵時才出現；0 點時寫「邀請別的組織就能拿到」）。</li>
+      <li>到期：同一天到期的合併；只顯示最早的兩筆，其他寫「還有 N 筆」。30 天內到期的字變橘色。</li>
+      <li>額度用完、正在扣獎勵點數時，卡片多一行藍色說明。</li>
+      <li>最近使用：扣到獎勵點數的那筆標「獎勵點數」；拿到獎勵也列一筆（綠色 +3,000）。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>官網註冊頁（用邀請連結進來）</h2>
+<div class="wide">
+  <div class="site-nav">議跡 MeetTrace <span class="muted" style="font-weight:400">功能　價格　下載 App　常見問題</span></div>
+  <div class="site-body">
+    <div>
+      <div class="big" style="font-size:30px">免費開始用議跡</div>
+      <p class="muted" style="font-size:15px">14 天、5 小時會議處理時數。不用信用卡。</p>
+      <ul style="font-size:15px;color:#374151;line-height:2">
+        <li>錄音或上傳，AI 整理會議記錄草稿</li>
+        <li>決議自動變成追蹤事項，到期提醒</li>
+        <li>手機 App、網頁版都能用</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:24px">
+      <div class="invite-banner">🎁<div><b>王○○ 邀請你使用議跡</b><br>處理完第一場會議，你們組織就多 3,000 點 AI 獎勵點數（額度用完時自動用）。</div></div>
+      <div class="field">組織名稱<div class="input">大成工程顧問</div></div>
+      <div class="field">統一編號（選填）<div class="input">&nbsp;</div></div>
+      <div class="field">你的姓名<div class="input">陳小姐</div></div>
+      <div class="field">Email<div class="input">chen@example.com</div></div>
+      <div class="field">邀請碼<div class="input locked"><span>K7QM2P</span><span style="color:#2563eb">移除</span></div></div>
+      <div class="btn">註冊並開始使用</div>
+    </div>
+  </div>
+</div>
+<ul class="caption w">
+  <li>連結 <code>/r/K7QM2P</code> 轉到 <code>/register?ref=K7QM2P</code>（官網），表單上方黃色橫幅：誰邀請的（只顯示第一個字＋○○）、對方多拿什麼。邀請碼欄自動帶入、鎖住，可以按「移除」。</li>
+  <li>沒有用連結進來的：表單最下面多一個收合的「有邀請碼？」，點開才有欄位（不要讓沒邀請碼的人覺得少了什麼）。</li>
+  <li>邀請碼錯、已停用、或平台把邀請獎勵關了：橫幅不出現、欄位下面寫「這個邀請碼不能用，可以直接註冊」，不擋註冊。</li>
+  <li>App 裡「免費試用」也是開這一頁，帶不帶邀請碼一樣。</li>
+</ul>
+
+<h2>平台後台：AI 點數 → 邀請獎勵</h2>
+<div class="wide">
+  <div class="admin">
+    <div class="side"><div>租戶管理</div><div>方案與價目</div><div class="on">AI 點數</div><div>AI 服務商</div><div>系統參數</div></div>
+    <div class="main">
+      <div class="big">AI 點數</div>
+      <div class="tabs"><span>用量</span><span>點數設定</span><span>價格表</span><span class="on">邀請獎勵</span></div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">邀請獎勵</h3><span>開啟 <span class="switch"></span></span></div>
+        <div style="height:12px"></div>
+        <div class="grid4">
+          <div class="field">邀請人每位拿（點）<div class="input">3000</div></div>
+          <div class="field">被邀請的拿（點）<div class="input">3000</div></div>
+          <div class="field">每人每月最多算幾位<div class="input">10</div></div>
+          <div class="field">獎勵點數幾天到期<div class="input">180</div></div>
+          <div class="field">同一 IP 一天註冊幾個以上要審核<div class="input">3</div></div>
+          <div class="field">&nbsp;<div class="btn sm" style="width:fit-content">儲存</div></div>
+        </div>
+        <div class="note warn">關掉後：新的邀請不再發點；已經發的不收回，等對方完成的也不再發。</div>
+      </div>
+      <div class="grid4">
+        <div class="stat"><span class="muted">本週新註冊（邀請）</span><b>12</b></div>
+        <div class="stat"><span class="muted">本週完成</span><b>7</b></div>
+        <div class="stat"><span class="muted">本週發出點數</span><b>42,000</b></div>
+        <div class="stat"><span class="muted">待審核</span><b style="color:#b45309">2</b></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="seg"><span class="on">全部</span><span>待審核</span><span>等完成</span><span>已發點</span><span>不算／已收回</span></span>
+        <span class="input" style="width:260px">搜尋邀請人、組織</span>
+      </div>
+      <table>
+        <tr><th>邀請人</th><th>被邀請的組織</th><th>註冊</th><th>第一場會議</th><th>狀態</th><th>發出</th><th></th></tr>
+        <tr><td>王小明（宏達科技）</td><td>永盛貿易</td><td>12/06 · 203.69.x.x</td><td>—</td><td><span class="chip hold">待審核：同 IP 一天 5 個</span></td><td>—</td><td><span class="btn sm">核准</span> <span class="btn sm ghost">不算</span></td></tr>
+        <tr><td>王小明（宏達科技）</td><td>大成工程顧問</td><td>12/08</td><td>12/09</td><td><span class="chip ok">已發點</span></td><td>3,000＋3,000</td><td><span class="btn sm ghost">收回</span></td></tr>
+        <tr><td>李美玲（個人）</td><td>林家設計</td><td>12/10</td><td>—</td><td><span class="chip wait">等完成</span></td><td>—</td><td></td></tr>
+        <tr><td>張志豪（宏達科技）</td><td>宏達科技（台中）</td><td>12/05</td><td>12/05</td><td><span class="chip no">不算：同公司網域</span></td><td>—</td><td></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+<ul class="caption w">
+  <li>放在平台後台現有的「AI 點數」頁（PTS-04，原本有用量、點數設定、價格表三個分頁），多一個「邀請獎勵」分頁：上面設定、中間本週四個數字、下面邀請紀錄。只有平台方看得到（組織管理員看不到別的組織）。</li>
+  <li>本週發出點數：讓平台方一眼看到推廣花了多少 AI 額度（平台的 Claude 訂閱是共用的），發太多就把開關關掉。</li>
+  <li>動作：待審核的「核准」（照常等第一場會議再發）或「不算」（填原因）；已發點的「收回」（填原因，兩邊沒用完的獎勵點數歸零，已經用掉的不追）。都寫審計紀錄。</li>
+  <li>紀錄這裡看得到雙方的全名與組織（平台方本來就看得到租戶），IP 只顯示前兩段。</li>
+</ul>
+
+<h2>通知</h2>
+<div class="row">
+  <div>
+    <div class="phone">
+      <div class="bar">通知</div>
+      <div class="content" style="padding:0;background:#fff">
+        <div class="listrow"><div class="ic gift">🎁</div><div class="grow">邀請獎勵 +3,000 點<div class="muted">大○○ 處理完第一場會議，你們各拿到 3,000 點獎勵點數 · 12/09</div></div></div>
+        <div class="listrow"><div class="ic gift">🎁</div><div class="grow">歡迎使用議跡<div class="muted">你是王○○ 邀請來的：處理完第一場會議，你們組織就拿到 3,000 點獎勵點數 · 12/08</div></div></div>
+      </div>
+    </div>
+    <ul class="caption">
+      <li>兩則通知：被邀請的註冊完（歡迎＋多拿了什麼）、雙方發點時。點進去開「邀請送點數」或「AI 點數」頁。</li>
+      <li>走現有的通知中心與推播；不寄 Email（避免像廣告信）。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

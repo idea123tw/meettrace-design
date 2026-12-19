@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜P3-34 行事曆自動同步的設定畫面</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f3f5f9; --card: #fff;
+    --primary: #0078d4; --primary-soft: #e6f1fb;
+    --info: #0369a1; --info-soft: #e0f2fe; --warn: #b45309; --warn-soft: #fef3c7;
+    --ok: #15803d; --ok-soft: #dcfce7; --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { margin: 4px 0; color: var(--muted); max-width: 980px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 980px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  /* 手機框 */
+  .phone { width: 375px; background: var(--bg); border-radius: 28px; border: 10px solid #111827; overflow: hidden; }
+  .appbar { background: #fff; padding: 14px 16px; font-weight: 600; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .screen { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .lead { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tile { display: flex; gap: 12px; align-items: flex-start; }
+  .tile .ico { width: 28px; height: 28px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .tile .t { font-weight: 600; }
+  .tile .s { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+  .switch .txt { font-size: 14px; }
+  .switch .hint { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .tog { width: 40px; height: 24px; border-radius: 12px; background: #cbd5e1; position: relative; flex: none; }
+  .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .tog.on { background: var(--primary); }
+  .tog.on::after { left: 19px; }
+  .tog.off-dis { background: #e5e7eb; }
+  .divider { height: 1px; background: var(--line); margin: 6px 0 8px; }
+  .sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; letter-spacing: .02em; }
+  .kw { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px; }
+  .kw .v { color: var(--muted); font-size: 13px; }
+  .status { font-size: 12.5px; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .status.err { color: var(--danger); background: #fef2f2; }
+  .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .btn-tonal { background: var(--primary-soft); color: var(--primary); border-radius: 20px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+  .btn-text-danger { color: var(--danger); font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
+
+  .chip { display: inline-flex; gap: 4px; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+  .chip.info { background: var(--info-soft); color: var(--info); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.neutral { background: #eef2f7; color: #475569; }
+  .mcard .top { display: flex; justify-content: space-between; gap: 8px; }
+  .mcard .name { font-weight: 600; font-size: 15.5px; }
+  .mcard .when { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+
+  /* 關鍵字對話框 */
+  .sheet { background: #fff; border-radius: 16px; padding: 16px; margin: 0 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .sheet h3 { margin: 0 0 6px; font-size: 16px; }
+  .field { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0 4px; }
+  .help { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .sheet .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+  .btn { border-radius: 20px; padding: 7px 16px; font-size: 14px; font-weight: 600; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.ghost { color: var(--primary); }
+
+  /* 後台 */
+  .admin { width: 1080px; background: #f5f7fa; border-radius: 10px; border: 1px solid #d1d5db; overflow: hidden; }
+  .admin .top { background: #fff; padding: 18px 24px 0; }
+  .admin h1 { font-size: 20px; margin: 0; }
+  .admin .subtitle { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 24px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .tabs span { padding: 10px 2px; font-size: 14px; color: var(--muted); }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .admin .body { padding: 20px 24px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .acard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .acard h3 { margin: 0 0 4px; font-size: 15px; }
+  .acard .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .frow { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; align-items: start; }
+  .frow:first-of-type { border-top: 0; }
+  .frow label { font-size: 14px; font-weight: 600; padding-top: 6px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 14px; background: #fff; }
+  .input.small { width: 90px; }
+  .afoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .abtn { border-radius: 6px; padding: 7px 14px; font-size: 14px; border: 1px solid #cbd5e1; background: #fff; }
+  .abtn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stat { font-size: 28px; font-weight: 700; color: var(--primary); }
+  .rule li { margin: 4px 0; font-size: 13px; color: #374151; line-height: 1.5; }
+  table.grid { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+  table.grid th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+  table.grid td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .decisions { background: #fff; border-radius: 10px; padding: 16px 20px; max-width: 1080px; }
+  .decisions li { margin: 6px 0; line-height: 1.6; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>P3-34 行事曆自動同步的設定畫面</h1>
+  <p>後端在 P3-33：<code>GET/PUT /meeting-calendar-import</code>（個人）、新增 <code>/org</code>（組織管理員）、會議列表每筆多帶 <code>calendar_source</code>／<code>calendar_attention</code>。
+  App 與 Flutter Web 同一套程式；組織整家開關放在 Angular 後台「會議設定」。</p>
+</header>
+
+<section class="board">
+  <h2>1. App／Web：我的 → 行事曆連結（已連 Google）</h2>
+  <p class="why">在原本的卡片裡多一段「自動建立會議」，跟上面「同步我記錄的會議」（議跡 → 行事曆）方向相反，用小標分開，避免看成同一件事。
+  關鍵字與只拉線上會議放在開關打開之後才出現；最近一次結果與「立即同步」放在同一行，讓人改完條件馬上試。</p>
+  <div class="row">
+    <div>
+      <div class="label">A. 打開自動建立（正常）</div>
+      <div class="phone">
+        <div class="appbar">行事曆連結</div>
+        <div class="screen">
+          <div class="lead">連結 Google 或 Outlook 行事曆：你記錄的會議會出現在行事曆上，行事曆上你主辦的會議也可以自動建成議跡會議。</div>
+          <div class="card">
+            <div class="tile"><div class="ico">📅</div><div><div class="t">Google</div><div class="s">me@example.com<br>上次同步：12/9 14:05</div></div></div>
+            <div class="sub" style="margin-top:10px">議跡 → 行事曆</div>
+            <div class="switch"><div class="txt">同步我記錄的會議</div><div class="tog on"></div></div>
+            <div class="switch"><div><div class="txt">寄邀請給參與人</div><div class="hint">由行事曆寄出邀請與異動通知</div></div><div class="tog"></div></div>
+            <div class="divider"></div>
+            <div class="sub">行事曆 → 議跡</div>
+            <div class="switch"><div><div class="txt">自動建立會議</div><div class="hint">你主辦、2 人以上，有 Meet／Teams 連結或標題含關鍵字的會議，自動建成草稿會議</div></div><div class="tog on"></div></div>
+            <div class="kw"><span>關鍵字</span><span class="v">週會、Review ›</span></div>
+            <div class="help" style="margin:-4px 0 6px">組織也設了：檢討會、專案會議</div>
+            <div class="switch"><div class="txt">只建有線上會議連結的</div><div class="tog"></div></div>
+            <div class="status">上次自動建立：12/9 14:10｜新增 2 場、更新 1 場</div>
+            <div class="actions"><span class="btn-tonal">立即同步</span><span class="btn-text-danger">解除連結</span></div>
+          </div>
+          <div class="card">
+            <div class="tile"><div class="ico">🗓</div><div><div class="t">Outlook</div><div class="s">還沒連結</div></div><span class="btn-tonal" style="margin-left:auto">連結</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label">B. 組織關掉了／讀不到行事曆</div>
+      <div class="phone">
+        <div class="appbar">行事曆連結</div>
+        <div class="screen">
+          <div class="card">
+            <div class="tile"><div class="ico">📅</div><div><div class="t">Google</div><div class="s">me@example.com</div></div></div>
+            <div class="divider"></div>
+            <div class="sub">行事曆 → 議跡</div>
+            <div class="switch"><div><div class="txt" style="color:var(--muted)">自動建立會議</div><div class="hint">你主辦、2 人以上，有 Meet／Teams 連結或標題含關鍵字的會議，自動建成草稿會議</div></div><div class="tog off-dis"></div></div>
+            <div class="note">組織管理員關閉了自動建立會議</div>
+          </div>
+          <div class="card">
+            <div class="tile"><div class="ico">🗓</div><div><div class="t">Outlook</div><div class="s">me@example.com</div></div></div>
+            <div class="divider"></div>
+            <div class="sub">行事曆 → 議跡</div>
+            <div class="switch"><div class="txt">自動建立會議</div><div class="tog on"></div></div>
+            <div class="kw"><span>關鍵字</span><span class="v">未設定 ›</span></div>
+            <div class="switch"><div class="txt">只建有線上會議連結的</div><div class="tog on"></div></div>
+            <div class="status err">12/9 14:10 讀不到行事曆，請重新連結或稍後再試</div>
+            <div class="actions"><span class="btn-tonal">立即同步</span><span class="btn-text-danger">解除連結</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="label">C. 點「關鍵字」：對話框</div>
+      <div class="phone">
+        <div class="appbar">行事曆連結</div>
+        <div class="screen" style="height:420px; background:#9ca3af55"></div>
+        <div class="sheet">
+          <h3>關鍵字</h3>
+          <div class="help">標題含這些字的會議也會自動建立（沒有線上會議連結也算）。用逗號或頓號分隔，最多 20 個。</div>
+          <div class="field">週會、Review</div>
+          <div class="help">組織也設了：檢討會、專案會議</div>
+          <div class="foot"><span class="btn ghost">取消</span><span class="btn primary">儲存</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. App／Web：會議列表的小標</h2>
+  <p class="why">自動建立的會議在卡片的資訊列加一個資訊色小標「來自行事曆」（帶行事曆圖示，不只靠顏色）。行事曆取消了、但會議有錄音所以沒刪的，改成警示色「行事曆已取消」；已發布後行事曆又改了的，「行事曆有變動」。寬螢幕表格放在名稱欄的名稱下面。</p>
+  <div class="row">
+    <div class="phone" style="border-width:6px">
+      <div class="appbar">會議</div>
+      <div class="screen">
+        <div class="card mcard">
+          <div class="top"><div class="name">第三季專案會議</div><span class="chip neutral">已排定</span></div>
+          <div class="when">2026/12/11（四） 10:00 – 11:00</div>
+          <div class="meta"><span># MT-202612-0012</span><span>▣ 專案會議</span><span>👥 4 人</span><span class="chip info">📅 來自行事曆</span></div>
+        </div>
+        <div class="card mcard">
+          <div class="top"><div class="name">客戶需求訪談</div><span class="chip warn">待編修</span></div>
+          <div class="when">2026/12/10（三） 14:00 – 15:00</div>
+          <div class="meta"><span># MT-202612-0010</span><span>▣ 客戶會議</span><span>👥 3 人</span><span class="chip warn">📅 行事曆已取消</span></div>
+        </div>
+        <div class="card mcard">
+          <div class="top"><div class="name">部門週會</div><span class="chip ok">已發布</span></div>
+          <div class="when">2026/12/8（一） 09:30 – 10:30</div>
+          <div class="meta"><span># MT-202612-0007</span><span>▣ 部門會議</span><span>👥 8 人</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1; min-width:560px">
+      <div class="label">寬螢幕（Flutter Web 表格、後台會議資料管理）</div>
+      <table class="grid">
+        <tr><th>編號</th><th>名稱</th><th>日期</th><th>類型</th><th>狀態</th><th>參與人</th></tr>
+        <tr><td>MT-202612-0012</td><td>第三季專案會議<br><span class="chip info" style="margin-top:4px">📅 來自行事曆</span></td><td>12/11 10:00 – 11:00</td><td>專案會議</td><td><span class="chip neutral">已排定</span></td><td>4</td></tr>
+        <tr><td>MT-202612-0010</td><td>客戶需求訪談<br><span class="chip warn" style="margin-top:4px">📅 行事曆已取消</span></td><td>12/10 14:00 – 15:00</td><td>客戶會議</td><td><span class="chip warn">待編修</span></td><td>3</td></tr>
+        <tr><td>MT-202612-0007</td><td>部門週會</td><td>12/8 09:30 – 10:30</td><td>部門會議</td><td><span class="chip ok">已發布</span></td><td>8</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2>3. 管理後台：會議設定 → 新頁籤「行事曆同步」</h2>
+  <p class="why">放在會議設定（要 meeting:configure），跟會議類型、範本同一頁，因為自動建立會用到會議類型。左邊表單、右邊說明規則與目前幾位成員打開，讓管理員知道關掉會影響多少人。存檔跟其他設定一樣按「儲存」，不是一動就存。</p>
+  <div class="admin">
+    <div class="top">
+      <h1>會議設定</h1>
+      <div class="subtitle">會議類型決定建會議時的預設範本；範本決定 AI 草稿有哪些段落</div>
+      <div class="tabs"><span>會議類型</span><span>會議記錄範本</span><span class="on">行事曆同步</span></div>
+    </div>
+    <div class="body">
+      <div class="acard">
+        <h3>行事曆自動建立會議</h3>
+        <div class="hint">成員連了 Google 或 Outlook 行事曆、自己打開以後，他主辦的會議會自動建成草稿會議。這裡決定整個組織能不能用、用什麼條件。</div>
+        <div style="margin-top:10px">
+          <div class="frow"><label>允許成員使用</label><div><div class="tog on"></div><div class="hint" style="margin-top:6px">關掉後整個組織都不再拉；已經建好的會議留著。</div></div></div>
+          <div class="frow"><label>組織關鍵字</label><div><input class="input" style="width:100%" value="檢討會、專案會議"><div class="hint" style="margin-top:6px">標題含這些字的會議也會建（沒有線上會議連結也算）。成員可以再加自己的。</div></div></div>
+          <div class="frow"><label>最少參加人數</label><div><input class="input small" value="2"> 人<div class="hint" style="margin-top:6px">含主辦人，不含會議室與婉拒的人。</div></div></div>
+        </div>
+        <div class="afoot"><span class="abtn">還原</span><span class="abtn primary">儲存</span></div>
+      </div>
+      <div class="acard">
+        <h3>目前打開的成員</h3>
+        <div class="stat">5 <span style="font-size:14px;color:var(--muted);font-weight:400">位</span></div>
+        <div class="hint">Google 3 位、Outlook 2 位</div>
+        <div class="divider" style="margin:12px 0"></div>
+        <h3>哪些會議會被建立</h3>
+        <ul class="rule" style="padding-left:18px;margin:6px 0 0">
+          <li>成員自己是主辦人</li>
+          <li>有 Google Meet／Teams 連結，或標題含關鍵字</li>
+          <li>全天、私人、已拒絕的不會建</li>
+          <li>往後 14 天內，每 15 分鐘看一次（平台設定）</li>
+          <li>建成草稿，會議類型照標題猜，猜不到用「其他」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2>自審結論</h2>
+  <ul class="decisions">
+    <li>兩個方向（議跡 → 行事曆、行事曆 → 議跡）在同一張卡用小標分開，不另開頁：使用者是在同一個連結上決定兩件事，分頁反而要多點一次。</li>
+    <li>關鍵字用對話框編輯（App 共用的 promptForm，跟其他欄位編輯一致），不在卡片裡放輸入框：卡片已經有 4 個開關，放輸入框太擠；表單裡順便顯示組織關鍵字，避免重複設定。</li>
+    <li>「立即同步」跟最近一次結果放一起；讀不到時結果改紅字並說明下一步。組織關掉時開關停用並用警示底色說明原因，而不是整段藏起來（不然使用者不知道為什麼沒有）。</li>
+    <li>列表小標都帶圖示，色盲也分得出「來自行事曆」與「已取消」；寬螢幕放名稱下面，不另開一欄（大部分會議沒有這個標，開一欄浪費寬度）。</li>
+    <li>後台放「會議設定」的第三個頁籤：權限同一個（meeting:configure），右欄說明規則與目前人數，關之前看得到影響範圍。</li>
+  </ul>
+</section>
+</body>
+</html>

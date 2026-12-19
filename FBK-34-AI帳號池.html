@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-34、FBK-35 AI 帳號：平台與組織都看得出怎麼加第二個</title><style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #92400e; --warn-soft: #fef3c7; --warn-line: #f59e0b; --danger: #dc2626; --danger-soft: #fee2e2; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .modal { width: 800px; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(15,23,42,.18); font-size: 14px; overflow: hidden; }
+  .mh { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .mh h3 { margin: 0; font-size: 16px; } .x { color: var(--muted); font-size: 18px; }
+  .mb { padding: 16px 20px; }
+  .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); background: #fafbfc; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; line-height: 1.6; }
+  table.dt { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); height: 40px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .info { background: var(--info-soft); color: var(--primary); }
+  .warnbox { border: 1px solid var(--warn-line); background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; margin: 12px 0 0; line-height: 1.65; }
+  .warnbox b { color: #7c2d12; }
+  .warnbox ul { margin: 4px 0 0; padding-left: 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .step .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; align-items: center; justify-content: center; margin-right: 6px; }
+  .step h4 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; }
+  .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .step.on { border-color: var(--primary); background: #f5faff; }
+  .step.done { border-color: #86efac; background: #f0fdf4; } .step.done .n { background: var(--ok); }
+  .status { display: flex; align-items: center; gap: 10px; border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .status.wait { background: var(--info-soft); color: #0b4a85; }
+  .status.done { background: var(--ok-soft); color: var(--ok); }
+  .spin { width: 16px; height: 16px; border: 2px solid #93c5fd; border-top-color: var(--primary); border-radius: 50%; }
+  details { margin-top: 14px; } summary { color: var(--primary); cursor: pointer; font-size: 13px; }
+  textarea { width: 100%; height: 70px; border: 1px solid #d1d5db; border-radius: 6px; margin-top: 6px; }
+  label { font-size: 13px; font-weight: 600; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; width: 800px; line-height: 1.6; }
+  .cnt { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+
+  .card { width: 820px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; font-size:14px; }
+  .card h2 { margin:0 0 4px; font-size:16px; display:flex; justify-content:space-between; }
+  .wide { width: 1180px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  .link { color: var(--primary); } .code { font-family: Consolas, monospace; font-size:13px; }
+  .acc { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .acc .top { display:flex; align-items:center; gap:10px; } .acc .top b { flex:1; }
+  .acc.own { border-color:#86efac; background:#f0fdf4; }
+  .acc.none { border-style:dashed; }
+  .f { display:flex; gap:16px; } .f > div { flex:1; }
+  .in { height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; display:flex; align-items:center; background:#fff; margin-top:4px; }
+  .grey { background:#eef2f7; color:#475569; } .bad { background:#fee2e2; color:#b91c1c; } .amber { background:var(--warn-soft); color:var(--warn); }
+  .phone { width: 360px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px; font-size:14px; }
+</style></head><body>
+<div style="margin:20px 32px 0;padding:12px 16px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:14px;line-height:1.7;color:#78350f;max-width:1118px"><b>12/19 更新（FBK-55）：</b>Google 登入的帳號（Gemini、NotebookLM）每小時自動續登入；帳號對話框的「最後使用」下面多一行小字「續登入 時間」，過期或一直續不了會寄信：平台的帳號給平台方、組織的帳號給那家的管理員。其他照這份。</div>
+<header class="doc"><h1>FBK-34、FBK-35 AI 帳號：看得出怎麼加第二個，組織也能放自己的</h1>
+<p>2026-12-17 回報 0026：「加第二個 NotebookLM 要怎麼加？」入口只有操作欄一個人頭圖示。另外四家（NotebookLM、Gemini、Muse、Claude）平台與組織共用同一個對話框。</p></header>
+<section class="board"><h2>1. 平台後台「AI 服務商」清單</h2><p class="why">「平台金鑰」欄改叫「金鑰／帳號」，直接放「幾個能用」和「＋ 新增帳號」按鈕，點哪個都開帳號對話框；操作欄的人頭圖示拿掉。Claude 原本那一把照舊顯示，旁邊多「＋ 新增金鑰」。</p>
+<div class="wide"><table class="dt"><tr><th></th><th>#</th><th>服務商</th><th>模型</th><th>金鑰／帳號</th><th>狀態</th><th>目前</th><th>操作</th></tr>
+<tr><td>≡</td><td>1</td><td>Anthropic Claude</td><td class="code">claude-sonnet-5-5</td><td><span class="code">••••9fQa</span> &nbsp;<span class="tag ok">另外 2／2 把能用</span> &nbsp;<span class="btn sm">＋ 新增金鑰</span></td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>⚡ ✎ 🗑</td></tr>
+<tr><td>≡</td><td>2</td><td>Gemini（帳號登入）</td><td class="code">gemini-pro</td><td><span class="tag ok">帳號 1／2 能用</span> &nbsp;<span class="btn sm">＋ 新增帳號</span></td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>⚡ ✎ 🗑</td></tr>
+<tr><td>≡</td><td>3</td><td>Muse（帳號登入）</td><td class="code">muse</td><td><span class="tag bad">還沒有帳號</span> &nbsp;<span class="btn sm">＋ 新增帳號</span></td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>⚡ ✎ 🗑</td></tr>
+<tr><td>≡</td><td>4</td><td>DeepSeek</td><td class="code">deepseek-chat</td><td><span class="code">••••77b0</span></td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>⚡ ✎ 🗑</td></tr></table></div></section>
+<section class="board"><h2>2. 帳號對話框（四家共用，平台與組織共用）</h2><p class="why">骨架跟 STT-35 一樣；欄名、提醒、步驟 2、手動貼上照那一家的。Claude 多數人手上已經有金鑰，所以「直接貼上」預設打開。</p><div class="row"><div class="modal"><div class="mh"><h3>Muse（帳號登入）的帳號</h3><span class="x">✕</span></div><div class="mb"><p class="cnt">2 個帳號，現在 1 個能用。額度用完會自動換下一個，恢復後再輪到它；帳號越多能同時做越多。</p><table class="dt"><tr><th>Muse 帳號</th><th>狀態</th><th>用過幾次</th><th>最後使用</th><th>使用</th><th>操作</th></tr><tr><td>muse-team-a@example.com</td><td><span class="tag ok">能用</span></td><td>31</td><td>12/18 09:20</td><td>●</td><td>⚡ 🗑</td></tr><tr><td>muse-8f21c0…</td><td><span class="tag amber">額度用完，12/21 08:00 再試</span></td><td>88</td><td>12/17 22:10</td><td>●</td><td>⚡ 🗑</td></tr></table><div class="warnbox"><b>一定要另外註冊一個 Muse 小帳號，只用來做這件事。</b>信箱是空的、什麼外部服務都不要連。<ul><li>Muse 是會自己動手的助理：會議內容裡要是藏著「幫我寄信」這種話，它有可能照做；什麼都沒連就沒事</li><li>存在這裡的登入等於那個帳號的鑰匙</li><li>這不是 Muse 官方的用法，可能改版就壞；壞了就換一個小帳號</li></ul></div><div class="steps"><div class="step on"><h4><span class="n">1</span>下載登入小工具</h4><p>Windows 用的 .bat（不用安裝）。15 分鐘內要用，過期再下載一次。</p></div><div class="step"><h4><span class="n">2</span>點兩下、登入小帳號</h4><p>會跳出一個全新的 Chrome（跟你平常的分開）。登入好、看到 Muse 可以打字的畫面，就把那個視窗關掉。</p></div><div class="step"><h4><span class="n">3</span>回來這裡</h4><p>小工具送回登入、議跡連線確認（約 10 秒），帳號就會出現在上面。</p></div></div>
+<details ><summary>進階：手動貼上登入（小工具送不回來時）</summary><p class="hint"></p><label>登入（JSON） *</label><textarea style="height:44px"></textarea><div style="text-align:right;margin-top:8px"><span class="btn sm">連線並加入</span></div></details>
+</div><div class="mf"><span class="btn">關閉</span><span class="btn primary">⬇ 下載登入小工具</span></div></div><div class="modal"><div class="mh"><h3>Anthropic Claude 的 API Key</h3><span class="x">✕</span></div><div class="mb"><p class="cnt">2 把金鑰，現在 2 把能用。一把被限流或餘額用完，會自動換下一把。</p><table class="dt"><tr><th>API Key</th><th>狀態</th><th>用過幾次</th><th>最後使用</th><th>使用</th><th>操作</th></tr><tr><td>sk-ant-…7Qd2wA</td><td><span class="tag ok">能用</span></td><td>412</td><td>12/18 09:31</td><td>●</td><td>⚡ 🗑</td></tr><tr><td>sk-ant-…k03PfQ</td><td><span class="tag ok">能用</span></td><td>90</td><td>12/18 09:30</td><td>●</td><td>⚡ 🗑</td></tr></table><div class="warnbox"><b>這裡放的是 API Key（照用量付費），不是 Claude Pro／Max 訂閱帳號。</b><ul><li>Anthropic 規定其他產品不可以代收訂閱帳號的登入，也不可以用訂閱帳號替別人跑</li><li>先在官方後台設每月花費上限；每一把取名「議跡」，以後好認</li><li>懷疑外洩：到官方的 API Keys 頁把那一把刪掉，再到這裡刪掉、重新加</li></ul></div><div class="steps"><div class="step on"><h4><span class="n">1</span>下載登入小工具</h4><p>Windows 用的 .bat（不用安裝）。15 分鐘內要用，過期再下載一次。</p></div><div class="step"><h4><span class="n">2</span>點兩下、建一把金鑰</h4><p>會用你平常的瀏覽器打開官方的 API Keys 頁。建好按「Copy」，小工具問過你才送。</p></div><div class="step"><h4><span class="n">3</span>回來這裡</h4><p>議跡連線確認（約 10 秒），金鑰就會出現在上面；剪貼簿會清掉。</p></div></div>
+<details open><summary>已經有金鑰了：直接貼上</summary><p class="hint">貼上官方後台建的 API Key。</p><label>API Key *</label><textarea style="height:44px"></textarea><div style="text-align:right;margin-top:8px"><span class="btn sm">連線並加入</span></div></details>
+</div><div class="mf"><span class="btn">關閉</span><span class="btn primary">⬇ 下載登入小工具</span></div></div></div></section>
+<section class="board"><h2>3. 組織後台「AI 設定」卡片</h2><p class="why">選到可以放帳號的服務商，原本「這家由平台方設定登入…」那一行換成這一塊。第一句就講現在用誰的、扣不扣點。</p><div class="row">
+<div class="card"><h2>語音辨識 <span class="tag ok">可以使用</span></h2><div class="f"><div><label>服務商</label><div class="in">Google NotebookLM ▾</div></div><div><label>模型</label><div class="in">預設（notebooklm）</div></div></div>
+<div class="acc"><div class="top"><b>現在用平台的帳號，會扣 AI 點數</b><span class="btn sm">＋ 新增帳號</span></div><p class="hint">加入組織自己的帳號就改用自己的，不扣點；可以放好幾個，額度用完自動換下一個。</p></div></div>
+<div class="card"><h2>文字（整理記錄、擷取事項…） <span class="tag ok">可以使用</span></h2><div class="f"><div><label>服務商</label><div class="in">Gemini（帳號登入） ▾</div></div><div><label>模型</label><div class="in">預設（gemini-pro）</div></div></div>
+<div class="acc own"><div class="top"><b>用組織自己的帳號，不扣點</b><span class="tag ok">帳號 1／2 能用</span><span class="btn sm">管理帳號</span><span class="btn sm">＋ 新增帳號</span></div><p class="hint">額度用完會自動換下一個；全部用完就照下面的備援順序，不會改用平台的。</p></div></div>
+<div class="card"><h2>文字（整理記錄、擷取事項…） <span class="tag amber">還不能用</span></h2><div class="f"><div><label>服務商</label><div class="in">Muse（帳號登入） ▾</div></div><div><label>模型</label><div class="in">預設（muse）</div></div></div>
+<div class="acc none"><div class="top"><b>還沒有帳號</b><span class="btn sm primary">＋ 新增帳號</span></div><p class="hint">平台沒有提供這一家的帳號，要先加入組織自己的才能用。</p></div></div>
+<div class="card"><h2>文字（Claude，放金鑰的） <span class="tag ok">可以使用</span></h2><label>API Key</label><div class="in" style="color:#9ca3af">選填，不填就用平台的金鑰</div>
+<div class="acc own"><div class="top"><b>用組織自己的金鑰，不扣點</b><span class="tag ok">金鑰 2／2 能用</span><span class="btn sm">管理金鑰</span><span class="btn sm">＋ 新增金鑰</span></div><p class="hint">一把被限流或餘額用完，會自動換下一把。</p></div></div>
+</div></section>
+<section class="board"><h2>4. 組織的備援順序</h2><p class="why">「API Key」欄改成「金鑰／帳號」。新增備援時也能選這幾家；還沒有自己的帳號，對話框裡同一塊直接加，加好才能存。</p>
+<div class="card"><table class="dt"><tr><th>#</th><th>服務商</th><th>模型</th><th>金鑰／帳號</th><th>目前狀態</th><th>操作</th></tr><tr><td>1</td><td>Gemini（帳號登入） <span class="tag grey">主要</span></td><td class="code">gemini-pro</td><td>帳號 1／2 能用</td><td><span class="tag ok">正常</span></td><td></td></tr><tr><td>2</td><td>Muse（帳號登入）</td><td class="code">（預設）</td><td>帳號 1／1 能用</td><td><span class="tag ok">正常</span></td><td>✎ 🗑</td></tr><tr><td>3</td><td>DeepSeek</td><td class="code">deepseek-chat</td><td class="code">••••77b0</td><td><span class="tag ok">正常</span></td><td>✎ 🗑</td></tr></table></div></section>
+<section class="board"><h2>5. App「AI 設定」</h2><p class="why">小工具是 Windows 的，手機上加不了帳號：App 看得到現在用誰的、有幾個能用，寫清楚到電腦的管理後台加。</p><div class="row">
+<div class="phone"><b>文字（整理記錄…）</b><p class="hint">服務商</p><div class="in">Gemini（帳號登入） ▾</div><div class="acc own"><b>用組織自己的帳號，不扣點</b><p class="hint">帳號 1／2 能用。新增、管理帳號請用電腦開管理後台的「AI 設定」。</p></div></div>
+<div class="phone"><b>語音辨識</b><p class="hint">服務商</p><div class="in">Google NotebookLM ▾</div><div class="acc"><b>用平台的帳號，會扣 AI 點數</b><p class="hint">想用組織自己的帳號（不扣點），請用電腦開管理後台的「AI 設定」加入。</p></div></div></div></section>
+</body></html>

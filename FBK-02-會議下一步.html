@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-02 後台會議頁的「下一步」與空狀態</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #92400e; --warn-soft: #fef3c7; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 8px 40px 24px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 12px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .page { width: 1100px; background: #f5f7fa; border-radius: 12px; padding: 20px 24px; font-size: 14px; box-shadow: 0 8px 24px rgba(15,23,42,.10); }
+  .ph { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .ph h1 { margin: 0; font-size: 20px; } .sub { color: var(--muted); font-size: 13px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .t-info { background: var(--info-soft); color: var(--primary); } .t-warn { background: var(--warn-soft); color: var(--warn); } .t-ok { background: var(--ok-soft); color: var(--ok); }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); white-space: nowrap; }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+  .next { display: flex; gap: 20px; align-items: center; }
+  .flow { display: flex; align-items: center; gap: 0; flex: 0 0 auto; }
+  .st { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .st .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #d1d5db; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; background: #fff; }
+  .st.done { color: var(--ok); } .st.done .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .st.on { color: var(--primary); font-weight: 600; } .st.on .dot { border-color: var(--primary); color: var(--primary); }
+  .bar { width: 28px; height: 2px; background: #d1d5db; margin: 0 6px; } .bar.done { background: var(--ok); }
+  .msg { flex: 1; border-left: 1px solid var(--line); padding-left: 20px; }
+  .msg b { display: block; margin-bottom: 2px; } .msg span { color: var(--muted); font-size: 13px; }
+  .strip { display: flex; gap: 8px; margin-bottom: 16px; }
+  .sc { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 12.5px; color: var(--muted); }
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); margin-bottom: 12px; font-size: 14px; }
+  .tabs span { padding: 8px 0; color: var(--muted); } .tabs .a { color: var(--primary); border-bottom: 2px solid var(--primary); }
+  .empty { text-align: center; padding: 28px 0; color: var(--muted); }
+  .empty i { display: block; font-size: 28px; margin-bottom: 8px; font-style: normal; }
+  .empty b { display: block; color: var(--ink); margin-bottom: 4px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; width: 1100px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-02 後台會議頁：「下一步」提示，翻譯版、追蹤事項的空狀態說清楚</h1>
+  <p>示範科技的回報 0007、0009 問「翻譯版要怎麼才有」「追蹤事項會自動寫進來嗎」。答案是要先確認 AI 建議、發布會議記錄，但後台的會議頁看不出這場卡在哪一步。</p>
+  <ul>
+    <li>頁首下面一張「下一步」卡：左邊四步（逐字稿 → 確認建議 → 審核 → 發布），右邊一句話說這場在等什麼、還剩幾項，加一顆按鈕</li>
+    <li>按鈕先開網頁版的那一頁（確認事項、會議記錄）。FBK-24、25 做好後台的會議記錄、確認頁籤以後，改成切到後台的頁籤</li>
+    <li>已發布、已封存的會議不顯示這張卡（不佔版面）</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>1｜編輯中，還有 33 項建議待確認（示範科技那兩場的狀況）</h2>
+  <p class="why">建議沒確認就不會產生追蹤事項，也不能翻譯。最常卡的就是這一步，所以數字放在第一句。</p>
+  <div class="page">
+    <div class="ph"><div><h1>12 月份主管會議</h1><div class="sub">MT-202612-0003 · 2026-12-12 · 部門會議 · 管理部 · 中英混合</div></div>
+      <div style="display:flex;gap:8px;align-items:center"><span class="tag t-info">編輯中</span><span class="btn">⟳ 重新整理</span></div></div>
+    <div class="card next">
+      <div class="flow">
+        <div class="st done"><span class="dot">✓</span>逐字稿</div><div class="bar done"></div>
+        <div class="st on"><span class="dot">2</span>確認建議</div><div class="bar"></div>
+        <div class="st"><span class="dot">3</span>審核</div><div class="bar"></div>
+        <div class="st"><span class="dot">4</span>發布</div>
+      </div>
+      <div class="msg"><b>還有 33 項 AI 建議等記錄人確認</b><span>確認完、發布會議記錄後，才會建立追蹤事項，也才能翻譯。</span></div>
+      <span class="btn primary">去確認建議 ↗</span>
+    </div>
+    <div class="strip"><span class="sc">來源 2 · 1:12:05</span><span class="sc">檔案大小 98 MB</span><span class="sc">正式文件 0</span><span class="sc">追蹤事項 0</span></div>
+    <div class="tabs"><span>來源</span><span>逐字稿</span><span class="a">翻譯版</span><span>文件</span><span>授權</span><span>存取紀錄</span></div>
+    <div class="card"><div class="empty"><i>🌐</i><b>會議記錄發布後才能翻譯</b>這場還有 33 項 AI 建議待確認：確認、發布之後再回來這裡。</div></div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>2｜其他狀態的一句話</h2>
+  <p class="why">同一張卡，只換左邊亮到哪一步和右邊的字。</p>
+  <div class="page">
+    <div class="card next">
+      <div class="flow"><div class="st on"><span class="dot">1</span>逐字稿</div><div class="bar"></div><div class="st"><span class="dot">2</span>確認建議</div><div class="bar"></div><div class="st"><span class="dot">3</span>審核</div><div class="bar"></div><div class="st"><span class="dot">4</span>發布</div></div>
+      <div class="msg"><b>還沒有錄音或檔案</b><span>到「來源」頁籤上傳錄音、逐字稿或文件，AI 會產生會議記錄草稿和建議事項。</span></div>
+      <span class="btn">去上傳</span>
+    </div>
+    <div class="card next">
+      <div class="flow"><div class="st on"><span class="dot">1</span>逐字稿</div><div class="bar"></div><div class="st"><span class="dot">2</span>確認建議</div><div class="bar"></div><div class="st"><span class="dot">3</span>審核</div><div class="bar"></div><div class="st"><span class="dot">4</span>發布</div></div>
+      <div class="msg"><b>AI 處理中</b><span>辨識逐字稿、產生會議記錄草稿和建議事項，完成後會通知記錄人。</span></div>
+    </div>
+    <div class="card next">
+      <div class="flow"><div class="st done"><span class="dot">✓</span>逐字稿</div><div class="bar done"></div><div class="st done"><span class="dot">✓</span>確認建議</div><div class="bar"></div><div class="st on"><span class="dot">3</span>審核</div><div class="bar"></div><div class="st"><span class="dot">4</span>發布</div></div>
+      <div class="msg"><b>建議都確認了，等記錄人送審或發布</b><span>沒有主席也沒指定審核人的會議，記錄人可以直接發布。</span></div>
+      <span class="btn">看會議記錄 ↗</span>
+    </div>
+    <div class="card next">
+      <div class="flow"><div class="st done"><span class="dot">✓</span>逐字稿</div><div class="bar done"></div><div class="st done"><span class="dot">✓</span>確認建議</div><div class="bar done"></div><div class="st on"><span class="dot">3</span>審核</div><div class="bar"></div><div class="st"><span class="dot">4</span>發布</div></div>
+      <div class="msg"><b>等審核人審核</b><span>審核通過就發布；退回會回到記錄人編修。</span></div>
+      <span class="btn">看會議記錄 ↗</span>
+    </div>
+  </div>
+  <p class="note">追蹤事項那一格（概況列）是 0 而且還沒發布時，滑過顯示「發布後才會建立」。翻譯版頁籤的空狀態照第一張：還有建議待確認就寫幾項，沒有就寫「發布後才能翻譯」。</p>
+</section>
+</body>
+</html>

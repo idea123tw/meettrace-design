@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-50 寄信設定</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; width:560px; }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .modal { width:500px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); }
+  .alert { display:flex; gap:8px; padding:10px 12px; border-radius:8px; background:var(--warn-soft); color:#7c4a03; border:1px solid #f5d9a8; margin:8px 0 12px; line-height:1.6; }
+  .doc-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--line); } .doc-row .sub { color:var(--muted); font-size:12px; }
+  .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; } .seg span { padding:5px 12px; font-size:13px; } .seg span.on { background:var(--info-soft); color:var(--primary); }
+  .phone { width:340px; background:#fff; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:20px 18px; font-size:14px; }
+  .phone h4 { margin:4px 0 12px; } .big { font-size:18px; font-weight:600; margin:8px 0; } .muted { color:var(--muted); font-size:13px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; }
+</style><style>
+  .field { margin:0 0 10px; } .field label { display:block; font-weight:600; margin-bottom:4px; } .input { height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; display:flex; align-items:center; color:var(--ink); background:#fff; }
+  .input.ph { color:#9ca3af; } .frow { display:flex; gap:10px; } .frow .field { flex:1; } .hint { color:var(--muted); font-size:12px; margin-top:3px; }
+  .ok { background:var(--ok-soft); border:1px solid #b7e2c7; color:#14532d; border-radius:8px; padding:10px 12px; line-height:1.7; }
+  .mono { font-family:Consolas,monospace; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); }
+  .slip { width:420px; background:#fff; border:1px dashed #9ca3af; padding:18px 22px; font-size:14px; line-height:1.9; }
+  .table { width:100%; border-collapse:collapse; font-size:13px; } .table th,.table td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+  .hdr { display:flex; justify-content:space-between; align-items:center; background:#eef5fc; border-radius:12px; padding:16px 20px; width:1000px; }
+</style></head><body>
+<header class="doc">
+  <h1>FBK-50 寄信設定：組織用平台的、或用自己的 SMTP</h1>
+  <p>後端 FBK-49 已經做好（`/api/v1/mail-settings`）。這張是組織管理後台的頁面：系統設定 → 寄信設定，只有組織管理員看得到（`mail_settings:read／update`）。App 沒有系統設定頁，不做。</p>
+  <p>業界常見做法：上面一個分段切換選方式；切到「用自己的」才出現主機帳密。按鈕是「試寄並儲存」：先用畫面上的值寄一封給自己，成功才存，失敗把服務商的錯誤翻成白話（原文收在下面可以展開），什麼都不存。</p>
+</header>
+
+<section class="board">
+  <h2>0. 頁首</h2>
+  <p class="why">頁首照全站：標題＋一行副標題，右邊「說明」與「寄測試信」（用存好的設定寄給自己，不存任何東西）。測試期的提示放在頁首下面（第 4 段）。</p>
+  <div class="hdr"><div><div style="font-size:22px;font-weight:600">寄信設定</div><div class="muted">組織寄出去的信（邀請、會議通知、提醒、摘要、文件）用哪個寄件設定</div></div><div style="display:flex;gap:8px"><span class="btn">說明</span><span class="btn">寄測試信</span></div></div>
+</section>
+
+<section class="board">
+  <h2>1. 用平台的（預設）</h2>
+  <p class="why">寄件地址顯示平台的、唯讀，下面一行說明為什麼不能改。能改的只有顯示名稱（空的＝用平台的「議跡」）與回覆地址（收件人按「回覆」寄到哪）。不用試寄，直接「儲存」。</p>
+  <div class="row">
+    <div class="card">
+      <h3>寄信方式</h3>
+      <div class="seg"><span class="on">用平台的寄信設定</span><span>用自己的 SMTP</span></div>
+      <div class="field" style="margin-top:14px"><label>寄件地址</label><div class="input" style="background:#f3f4f6">noreply@example.com</div><div class="hint">平台的寄件網域已經做過驗證（SPF、DKIM）；換成別的網域，信會被對方當成冒名退回。要用自己的網域寄，請改用自己的 SMTP。</div></div>
+      <div class="frow"><div class="field"><label>顯示名稱</label><div class="input">示範科技</div><div class="hint">收件人看到「示範科技 &lt;noreply@example.com&gt;」；空的就是「議跡」</div></div>
+      <div class="field"><label>回覆地址</label><div class="input">hr@example.com</div><div class="hint">收件人按「回覆」會寄到這裡</div></div></div>
+      <div style="text-align:right"><span class="btn primary">儲存</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>2. 用自己的 SMTP</h2>
+  <p class="why">主機、埠、加密方式一列；選加密方式時埠自動帶慣用的（STARTTLS 587、SSL 465、不加密 25），自己改過就不動。密碼存過的話顯示「已設定，要換才填」。按「試寄並儲存」會先寄給目前登入的人（顯示寄到哪），成功才寫入。</p>
+  <div class="row">
+    <div class="card" style="width:640px">
+      <h3>寄信方式</h3>
+      <div class="seg"><span>用平台的寄信設定</span><span class="on">用自己的 SMTP</span></div>
+      <div class="frow" style="margin-top:14px"><div class="field" style="flex:2"><label>SMTP 主機 *</label><div class="input">smtp.gmail.com</div></div>
+      <div class="field"><label>加密方式</label><div class="input">STARTTLS ▾</div></div><div class="field" style="flex:.6"><label>埠</label><div class="input">587</div></div></div>
+      <div class="frow"><div class="field"><label>帳號</label><div class="input">notice@example.com</div></div>
+      <div class="field"><label>密碼</label><div class="input ph">已設定，要換才填</div><div class="hint">Gmail、Microsoft 365 請用「應用程式密碼」</div></div></div>
+      <div class="frow"><div class="field"><label>寄件地址 *</label><div class="input">notice@example.com</div><div class="hint">多數服務商要跟帳號一樣</div></div>
+      <div class="field"><label>顯示名稱</label><div class="input">示範科技</div></div></div>
+      <div class="field"><label>回覆地址</label><div class="input">hr@example.com</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">會先寄一封測試信到 demo@example.com，收得到才存</span><span class="btn primary">試寄並儲存</span></div>
+      <div class="note">上次試寄成功：2026-12-18 21:40</div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>3. 試寄失敗</h2>
+  <p class="why">卡片最上面一條紅色提示：第一行「試寄失敗，設定沒有存」，第二行照失敗類別說白話；服務商回的原文收在「看服務商的原文」裡（工程師或 IT 需要）。欄位保留剛才填的，改完再按一次。</p>
+  <div class="row">
+    <div class="card" style="width:640px">
+      <div class="alert" style="background:#fdecec;border-color:#f5c2c2;color:#7f1d1d">✕ <div><b>試寄失敗，設定沒有存</b><br>帳號或密碼不對。Gmail、Microsoft 365 要用「應用程式密碼」，不是平常登入的密碼。<br><span class="muted">▸ 看服務商的原文</span></div></div>
+      <table class="table"><tr><th>類別</th><th>白話說明</th></tr>
+      <tr><td>auth</td><td>帳號或密碼不對。Gmail、Microsoft 365 要用「應用程式密碼」</td></tr>
+      <tr><td>host</td><td>找不到這台主機，檢查主機名稱有沒有打錯</td></tr>
+      <tr><td>connect</td><td>連不上主機。檢查埠號，或公司防火牆有沒有擋住對外寄信</td></tr>
+      <tr><td>tls</td><td>加密方式對不上：587 通常是 STARTTLS，465 是 SSL</td></tr>
+      <tr><td>sender</td><td>寄件地址被拒絕：通常要跟帳號一樣，或要先在服務商驗證這個網域</td></tr>
+      <tr><td>recipient</td><td>測試信的收件地址被拒絕：檢查你自己的 Email</td></tr>
+      <tr><td>other</td><td>服務商回了錯誤，請看原文或把原文給 IT</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>4. 測試期提示</h2>
+  <p class="why">平台還在測試期（`mail_delivery_mode=test` 且這家不在 `mail_live_tenants`）時，頁首下面一條黃色提示；試寄成功的 toast 也說改寄到哪。</p>
+  <div class="row">
+    <div class="card" style="width:1000px"><div class="alert">⚠ 目前是測試期，這個組織的信（含測試信）會改寄到平台指定的信箱，不會寄給真正的收件人。正式上線後會照常寄出。</div></div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>5. 平台方的寄信卡片</h2>
+  <p class="why">平台方（HOST）系統參數的「寄信設定」群組說明改一句：讓平台方知道組織可以改用自己的，平台的信（註冊、重設密碼、帳單）一律用這組。</p>
+  <div class="card" style="width:560px"><h3>寄信設定 <span class="tag">mail</span></h3><div class="muted">這是平台預設：組織沒改就用這組寄；組織可以在自己的「寄信設定」改用自己的 SMTP。註冊驗證、重設密碼、試用與帳單這些平台的信一律用這組。</div></div>
+</section>
+
+<section class="board">
+  <h2>自審</h2>
+  <ol class="rules">
+    <li>只有表單：頁面加 <code>page-container--form</code>，一張 <code>data-card data-card--padded</code>；欄位並排用全域 <code>.form-row</code>，加密方式、埠標 <code>--fit</code>／<code>--code</code>。</li>
+    <li>切換用全域 <code>.seg</code>；切到「用平台的」時自己的 SMTP 欄位藏起來但值留著（後端也留著），切回來不用重填。</li>
+    <li>密碼欄是登入類密碼（不是金鑰），用 <code>type="password" autocomplete="new-password"</code>，避免瀏覽器把後台登入帳密填進來。</li>
+    <li>按鈕都有 saving 旗標；「試寄並儲存」可能要等 20 秒（SMTP 逾時），按鈕轉圈。</li>
+    <li>有沒存的修改登記 <code>registerUnsaved</code>（表單快照）。</li>
+    <li>多語系：8 種語言全部補鍵；錯誤碼 MAIL_* 已在 FBK-49 補。</li>
+  </ol>
+</section>
+</body></html>

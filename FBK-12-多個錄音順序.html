@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-12 多個錄音：標出來源、調順序</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --bg:#f3f5f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:14px; }
+  .card h3 { font-size:15px; margin:0; padding:16px 16px 2px; } .hint { font-size:13px; color:var(--muted); padding:0 16px 12px; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; color:var(--muted); font-weight:500; font-size:13px; background:#f9fafb; } th, td { padding:8px 12px; border-top:1px solid var(--line); }
+  .grip { color:var(--muted); letter-spacing:-2px; width:36px; text-align:center; } .moving td { background:var(--soft); border-top:2px solid var(--primary); }
+  .tag { background:#dcfce7; color:#166534; border-radius:4px; padding:2px 8px; font-size:12px; }
+  .line { display:grid; grid-template-columns:70px 120px 1fr; gap:12px; padding:8px 16px; line-height:1.7; } .line .t { color:var(--primary); font-size:13px; } .line .w { color:var(--muted); font-size:13px; }
+  .div { display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:13px; }
+  .div b { font-weight:600; } .div .m { margin-left:auto; color:var(--muted); } .div .n { color:var(--primary); font-weight:600; }
+  .row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:24px; overflow:hidden; font-size:14px; padding:16px 0; } .phone .h { padding:0 16px 10px; font-weight:600; font-size:16px; }
+  .pdiv { margin:8px 16px; padding:10px 12px; border-radius:12px; background:var(--soft); font-size:13px; } .pdiv b { display:block; font-size:14px; } .seg { padding:6px 16px; line-height:1.7; } .seg small { color:var(--muted); display:block; }
+  .item { display:flex; align-items:center; gap:10px; margin:0 16px 8px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; } .item .x { flex:1; } .item small { color:var(--muted); display:block; } .item .g { color:var(--muted); }
+  .btn { display:inline-block; padding:8px 18px; border-radius:20px; background:var(--primary); color:#fff; margin:6px 16px 0; } .btn.o { background:#fff; color:var(--primary); border:1px solid var(--line); margin:0 16px 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-12 同一場有好幾個錄音：看得出換了錄音、可以調順序</h1>
+  <p>示範科技回報 0006。每個錄音的時間各自從 0:00 算，逐字稿上看不出從哪裡開始是下一個檔。順序存在來源上，逐字稿、說話者、輸出的逐字稿文件、AI 整理都照同一個順序。</p>
+</header>
+<section>
+  <h2 class="s">1｜後台「來源」：左邊抓著拖，放開就存</h2>
+  <p>有兩個以上的來源、能編輯這場會議、還沒發布才出現把手。鍵盤：停在把手上按上下鍵。新上傳的照錄製時間排；手動調過以後，新上傳的接在最後。</p>
+  <div class="card"><h3>來源</h3><div class="hint">逐字稿與會議記錄照這個順序。拖左邊的把手可以調。</div>
+    <table><tr><th></th><th>類別</th><th>檔案</th><th>長度</th><th>狀態</th><th>上傳時間</th></tr>
+      <tr><td class="grip">⋮⋮</td><td>🎙 錄音</td><td>上午場.m4a</td><td>1:12:40</td><td><span class="tag">完成</span></td><td>2026/12/16 18:02</td></tr>
+      <tr class="moving"><td class="grip">⋮⋮</td><td>🎙 錄音</td><td>下午場.m4a</td><td>1:32:10</td><td><span class="tag">完成</span></td><td>2026/12/16 18:01</td></tr>
+      <tr><td class="grip">⋮⋮</td><td>📄 文件</td><td>簡報.pdf</td><td>24 頁</td><td><span class="tag">完成</span></td><td>2026/12/16 18:05</td></tr></table></div>
+</section>
+<section>
+  <h2 class="s">2｜後台「逐字稿」：換錄音的地方有一條分隔</h2>
+  <p>兩個以上的錄音有逐字稿才出現；只有一個時跟現在一樣。</p>
+  <div class="card">
+    <div class="div"><span class="n">錄音 1／2</span><b>上午場.m4a</b><span class="m">長度 1:12:40</span></div>
+    <div class="line"><span class="t">0:03</span><span class="w">王小明</span><span>我們開始吧，先看上週的進度。</span></div>
+    <div class="line"><span class="t">1:12:31</span><span class="w">李經理</span><span>先休息，下午一點半繼續。</span></div>
+    <div class="div"><span class="n">錄音 2／2</span><b>下午場.m4a</b><span class="m">長度 1:32:10</span></div>
+    <div class="line"><span class="t">0:05</span><span class="w">王小明</span><span>接著講預算。</span></div>
+  </div>
+</section>
+<section>
+  <h2 class="s">3｜App：逐字稿同樣有分隔；「來源」分頁的「調整順序」打開面板</h2>
+  <div class="row">
+    <div class="phone"><div class="h">逐字稿</div><div class="seg"><small>李經理 · 1:12:31</small>先休息，下午一點半繼續。</div><div class="pdiv"><span style="color:var(--primary)">錄音 2／2 · 1:32:10</span><b>下午場.m4a</b></div><div class="seg"><small>王小明 · 0:05</small>接著講預算。</div></div>
+    <div class="phone"><div class="h">來源</div><span class="btn o">⇅ 調整順序</span><div class="item"><span>🎙</span><span class="x">上午場.m4a<small>錄音 · 1:12:40 · 52 MB</small></span></div><div class="item"><span>🎙</span><span class="x">下午場.m4a<small>錄音 · 1:32:10 · 66 MB</small></span></div></div>
+    <div class="phone"><div class="h">調整順序</div><div style="padding:0 16px 12px;color:var(--muted);font-size:13px">逐字稿與會議記錄照這個順序。按住右邊拖上拖下。</div><div class="item"><span>🎙</span><span class="x">上午場.m4a<small>1:12:40</small></span><span class="g">☰</span></div><div class="item" style="border-color:var(--primary);background:var(--soft)"><span>🎙</span><span class="x">下午場.m4a<small>1:32:10</small></span><span class="g">☰</span></div><span class="btn">儲存</span></div>
+  </div>
+  <p style="margin-top:12px">已經有會議記錄草稿時，調完提醒「會議記錄是照原本的順序整理的，需要的話重新產生」，不自動重跑（會用點數）。</p>
+</section>
+</body>
+</html>

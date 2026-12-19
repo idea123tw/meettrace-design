@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜REC-24 錄音中，網頁與管理後台看得到「正在錄音」與逐字稿</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --primary-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --rec: #dc2626; --rec-soft: #fee2e2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .admin { width: 1000px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .phone { width: 390px; background: #fff; border-radius: 28px; border: 8px solid #111827; padding: 16px 14px 20px; font-size: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 12px; padding: 12px 16px; }
+  .live { border-color: #fecaca; background: #fff7f7; }
+  .live.stalled { border-color: #fcd34d; background: #fffbeb; }
+  .lt { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rec); box-shadow: 0 0 0 4px var(--rec-soft); flex: none; }
+  .stalled .dot { background: #f59e0b; box-shadow: 0 0 0 4px var(--warn-soft); }
+  .lt b { font-size: 15px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.6; }
+  .tag { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .tag.rec { background: var(--rec-soft); color: #991b1b; }
+  .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .src { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid #f0f1f3; }
+  .banner { display: flex; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 6px; background: var(--primary-soft); color: #0b4f8a; font-size: 13px; margin-bottom: 10px; }
+  .seg { display: grid; grid-template-columns: 70px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #eef0f3; font-size: 13.5px; }
+  .seg .who { color: var(--primary); font-weight: 600; font-size: 12.5px; }
+  .seg .t { color: var(--muted); font-size: 12px; }
+  .tail { color: var(--muted); font-size: 12.5px; padding: 8px 0; }
+  .note { margin-top: 12px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1100px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>REC-24 錄音中，網頁與管理後台看得到「正在錄音」與逐字稿</h1>
+  <p>手機在錄音時，伺服器每 5 分鐘收到一段，而且 REC-23 起收到就先辨識。這張把「正在錄」跟「已經辨識好的逐字稿」給別人看：</p>
+  <ul>
+    <li>來源頁最上面多一張「App 錄音中」：誰在錄、幾點開始、已收到幾段（約幾分鐘）、最後一段幾點收到；超過 10 分鐘沒收到新段改成黃色「可能中斷」</li>
+    <li>逐字稿頁：還沒有正式逐字稿、但有錄音中辨識好的段時，顯示這些段落，上面標「錄音中，逐字稿持續更新」</li>
+    <li>每 5 秒自動更新；錄完（按停止、合併成來源）卡片消失，換成一般的來源與處理進度</li>
+    <li>錄音中的逐字稿只能看，不能改、不能對應說話者（正式逐字稿出來後才可以）</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>管理後台：會議詳細 → 來源</h2>
+  <p class="why">放在來源列表上面，一眼看得到這場會議有人正在錄。可能中斷時提示去問錄音的人（手機可能被關掉、沒網路；REC-26、REC-29 處理 App 那邊）。</p>
+  <div class="row">
+    <div class="admin">
+      <div class="tabs"><span>基本資料</span><span class="on">來源</span><span>逐字稿</span><span>會議記錄</span></div>
+      <div class="card live">
+        <div class="lt"><span class="dot"></span><b>App 錄音中</b><span class="tag rec">錄音中</span></div>
+        <div class="meta">王小明 · 09:30 開始 · 已收到 7 段（約 35 分鐘），已辨識 6 段 · 最後一段 10:05 收到</div>
+      </div>
+      <div class="card live stalled">
+        <div class="lt"><span class="dot"></span><b>App 錄音中</b><span class="tag warn">可能中斷</span></div>
+        <div class="meta">李大華 · 13:00 開始 · 已收到 3 段（約 15 分鐘）· 最後一段 13:15 收到，已經 12 分鐘沒有收到新的段。手機可能沒網路或 App 被關掉，可以問問錄音的人</div>
+      </div>
+      <div class="card">
+        <b>來源</b>
+        <div class="src"><span>簡報.pdf</span><span class="tag ok">完成</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>逐字稿頁（管理後台與 App／網頁版）</h2>
+  <p class="why">已辨識好的段照順序接起來（接縫照 STT-17 去重複、說話者照 STT-18 對齊），標「說話者 1、2…」；最後一段還沒辨識好的顯示「還有 1 段在辨識」。</p>
+  <div class="row">
+    <div class="admin" style="width:640px">
+      <div class="tabs"><span>來源</span><span class="on">逐字稿</span></div>
+      <div class="banner">● 錄音中，逐字稿持續更新（已辨識 6 段，約 30 分鐘）。錄完後會整理成正式逐字稿</div>
+      <div class="seg"><div><div class="who">說話者 1</div><div class="t">00:00</div></div><div>我們開始今天的會議，先確認上次的追蹤事項。</div></div>
+      <div class="seg"><div><div class="who">說話者 2</div><div class="t">00:08</div></div><div>上週提到的報價單已經寄給客戶了。</div></div>
+      <div class="seg"><div><div class="who">說話者 1</div><div class="t">29:52</div></div><div>那這件事請業務部負責，週二先給我看。</div></div>
+      <div class="tail">還有 1 段在辨識…</div>
+    </div>
+    <div class="phone">
+      <div class="tabs"><span>來源</span><span class="on">逐字稿</span></div>
+      <div class="banner">● 錄音中，逐字稿持續更新</div>
+      <div class="seg"><div><div class="who">說話者 1</div><div class="t">00:00</div></div><div>我們開始今天的會議，先確認上次的追蹤事項。</div></div>
+      <div class="seg"><div><div class="who">說話者 2</div><div class="t">00:08</div></div><div>上週提到的報價單已經寄給客戶了。</div></div>
+      <div class="tail">還有 1 段在辨識…</div>
+    </div>
+  </div>
+  <div class="note">
+    API：<code>GET /meetings/{id}/live-recordings</code>（這場進行中的 App 錄音，看得到會議就看得到）、
+    <code>GET /meetings/{id}/live-transcript</code>（錄音中辨識好的段落，要有看逐字稿的權限）。
+    沒有錄音中的回空的，畫面什麼都不多顯示。App 端「來源」分頁也顯示同一張卡（錄音的那支手機自己看錄音畫面，不用這張）。
+  </div>
+</section>
+</body>
+</html>

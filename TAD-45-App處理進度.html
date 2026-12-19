@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-45 App 與網頁版：整場處理進度</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --ok-sub: #e2f5e9; --danger: #c62828; --danger-sub: #fde7e7; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .tabs { display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--muted); font-size: 14px; overflow: hidden; white-space: nowrap; }
+  .tabs span { padding: 12px 0; }
+  .tabs span.on { color: var(--primary); border-bottom: 3px solid var(--primary); }
+  .head { padding: 12px 16px 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .chip.info { background: var(--info-sub); color: #0b4f8a; }
+  .chip.ok { background: var(--ok-sub); color: var(--ok); }
+  .chip.danger { background: var(--danger-sub); color: var(--danger); }
+  .card { margin: 0 16px 12px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .now { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .now.bad { color: var(--danger); }
+  .spin { width: 16px; height: 16px; border: 2.5px solid #bcd7f1; border-top-color: var(--primary); border-radius: 50%; display: inline-block; flex: none; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  .pbar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .track { flex: 1; height: 8px; border-radius: 4px; background: #eceff3; overflow: hidden; }
+  .track > span { display: block; height: 100%; background: var(--primary); }
+  .track.red > span { background: var(--danger); }
+  .pct { font-weight: 800; width: 40px; text-align: right; font-family: "Baloo 2", sans-serif; }
+  .more { margin-top: 8px; color: var(--primary); font-weight: 800; font-size: 13px; height: 32px; display: flex; align-items: center; gap: 4px; }
+  .steps { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .st { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+  .st .n { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+  .st .d { color: var(--muted); }
+  .st.done .n { color: var(--ok); }
+  .st.run .n { color: var(--primary); }
+  .st.wait .n { color: #a0a4b0; font-weight: 600; }
+  .st.fail .n { color: var(--danger); }
+  .err { margin-top: 10px; background: var(--danger-sub); color: #7f1d1d; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .src { margin: 0 16px 10px; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .src .t { display: flex; gap: 8px; align-items: flex-start; }
+  .src .t b { flex: 1; font-size: 14px; }
+  .src .m { color: var(--muted); font-size: 12.5px; margin-left: 26px; }
+  .btn { height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; margin: 0 16px; }
+  .btn.out { border: 1.5px solid #c9cdd6; background: #fff; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 24px; background: #2a2f3a; color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; display: flex; gap: 12px; align-items: center; }
+  .toast span.a { color: #9fcbf5; font-weight: 800; white-space: nowrap; }
+  .big { text-align: center; padding-top: 40px; }
+  .big .tm { font-size: 48px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TAD-45 App 與網頁版：整場處理進度</h1>
+  <p>跟管理後台（TAD-44）同一支 API、同一套說法。手機上垂直空間少，所以進度卡放在頁首（狀態列）下面、分頁上面，<b>步驟清單預設收起來</b>，點「看步驟」才展開；每個分頁都看得到這張卡。處理完就收起來，不佔位置。</p>
+  <ul>
+    <li>處理中每 3 秒查一次；App 切到背景就停，回到前景立刻查；處理完或失敗就停。</li>
+    <li>剛處理完：重抓會議（狀態）、來源、逐字稿、會議記錄；跳提示「處理完成，逐字稿與會議記錄草稿已產生」。</li>
+  </ul>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>1. 處理中（收起步驟）</h2>
+    <p class="why">一行目前在做什麼、一行預計幾點完成＋已經跑了多久、進度條＋百分比。預估用平台預設速度時，「預計」後面帶「（估計值）」不另放問號（手機上問號太小不好按）。</p>
+    <div class="phone">
+      <div class="bar">← 產品週會</div>
+      <div class="tabs"><span>基本資料</span><span class="on">來源</span><span>逐字稿</span><span>會議記錄</span></div>
+      <div class="head"><span class="chip info">資料處理中</span><span>MT-202612-0021</span><span>12/9（三）10:00</span></div>
+      <div class="card">
+        <div class="now"><span class="spin"></span>語音辨識中：完成 3／10 段</div>
+        <div class="meta">預計 10:20 完成（約 9 分鐘）· 已經跑了 5 分鐘</div>
+        <div class="pbar"><div class="track"><span style="width:38%"></span></div><span class="pct">38%</span></div>
+        <div class="more">看步驟 ▾</div>
+      </div>
+      <div class="src">
+        <div class="t">🎙 <b>產品週會-1209.m4a</b><span class="chip info">處理中</span></div>
+        <div class="m">錄音 · 1:35:12 · 37.0 MB</div>
+        <div class="m" style="margin-top:6px">語音辨識 3／10 段</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>2. 展開步驟</h2>
+    <p class="why">一步一行：完成的打勾、右邊寫花了多久；進行中的轉圈、右邊寫段數；還沒到的灰色寫「等待中」。卡片在分頁外面：展開時下面的分頁區變矮（分頁內容照樣自己捲），看完收起來。</p>
+    <div class="phone">
+      <div class="bar">← 產品週會</div>
+      <div class="tabs"><span>基本資料</span><span class="on">來源</span><span>逐字稿</span><span>會議記錄</span></div>
+      <div class="head"><span class="chip info">資料處理中</span><span>MT-202612-0021</span></div>
+      <div class="card">
+        <div class="now"><span class="spin"></span>語音辨識中：完成 3／10 段</div>
+        <div class="meta">預計 10:20 完成（約 9 分鐘）· 已經跑了 5 分鐘</div>
+        <div class="pbar"><div class="track"><span style="width:38%"></span></div><span class="pct">38%</span></div>
+        <div class="more">收起步驟 ▴</div>
+        <div class="steps">
+          <div class="st done"><span class="n">✓ 轉格式</span><span class="d">15 秒</span></div>
+          <div class="st done"><span class="n">✓ 切段</span><span class="d">25 秒</span></div>
+          <div class="st run"><span class="n"><span class="spin"></span> 語音辨識</span><span class="d">3／10 段</span></div>
+          <div class="st wait"><span class="n">○ 組逐字稿</span><span class="d">等待中</span></div>
+          <div class="st wait"><span class="n">○ AI 會議記錄</span><span class="d">等待中</span></div>
+          <div class="st wait"><span class="n">○ 擷取追蹤事項</span><span class="d">等待中</span></div>
+          <div class="st wait"><span class="n">○ 產生文件</span><span class="d">等待中</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>3. 失敗</h2>
+    <p class="why">標題變紅寫哪一步失敗；下面紅底寫原因（錯誤碼對照的說法，沒有就後端的說明）。能編輯會議的人，按「到來源重新處理」切到來源分頁（那裡已有「重新執行」）。</p>
+    <div class="phone">
+      <div class="bar">← 專案啟動會</div>
+      <div class="tabs"><span class="on">基本資料</span><span>來源</span><span>逐字稿</span></div>
+      <div class="head"><span class="chip info">資料處理中</span></div>
+      <div class="card">
+        <div class="now bad">✕ 處理失敗：語音辨識</div>
+        <div class="meta">跑了 6 分鐘後停止</div>
+        <div class="pbar"><div class="track red"><span style="width:41%"></span></div><span class="pct">41%</span></div>
+        <div class="err">語音辨識服務暫時沒有回應，請稍後重新處理。</div>
+        <div class="more">到來源重新處理 →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>4. 錄音傳完</h2>
+    <p class="why">錄音停止、上傳中的畫面下方多一行「傳完會帶你回到會議看處理進度；也可以先離開，處理完會通知你」。全部傳完自動回到會議的來源分頁，提示同一句話。上傳檔案頁也一樣：全部傳完回到會議。</p>
+    <div class="phone">
+      <div class="bar">← 產品週會</div>
+      <div class="tabs"><span>基本資料</span><span class="on">來源</span><span>逐字稿</span></div>
+      <div class="head"><span class="chip info">資料處理中</span></div>
+      <div class="card">
+        <div class="now"><span class="spin"></span>正在轉換錄音格式</div>
+        <div class="meta">預計 10:45 完成（約 12 分鐘，估計值）· 已經跑了不到 1 分鐘</div>
+        <div class="pbar"><div class="track"><span style="width:2%"></span></div><span class="pct">2%</span></div>
+        <div class="more">看步驟 ▾</div>
+      </div>
+      <div class="toast">上傳完成，系統開始處理。可以先離開，處理完會通知你。</div>
+    </div>
+  </div>
+</div>
+<p class="note">網頁版（Flutter Web，寬螢幕）同一張卡，寬度跟著內容區（最寬 1200）；步驟清單展開時改成一列七格（跟管理後台一樣），不用一步一行。</p>
+</body>
+</html>

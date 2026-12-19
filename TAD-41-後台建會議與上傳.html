@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-41 管理後台也能建會議、上傳錄音與影片</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --primary-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --warn-soft: #fef3c7; --danger: #dc2626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ph h1 { font-size: 20px; margin: 0; }
+  .ph .sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .ch h2 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  a { color: var(--primary); text-decoration: none; }
+  .hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid #f0f1f3; height: 40px; vertical-align: middle; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .tag.info { background: var(--primary-soft); color: #0b4f8a; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .tag.neutral { background: #eef2f7; color: #475569; }
+  .tag.warn { background: var(--warn-soft); color: #92400e; }
+  .tag.danger { background: #fee2e2; color: #991b1b; }
+  .dlg { background: #fff; border-radius: 10px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; }
+  .dlg .h { padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; }
+  .dlg .b { padding: 16px 20px; font-size: 14px; }
+  .dlg .f { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: #fafbfc; border-radius: 0 0 10px 10px; }
+  .row { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .fg label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .fg label .req { color: var(--danger); }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: inline-flex; align-items: center; background: #fff; min-width: 110px; color: #374151; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--primary-soft); color: #0b4f8a; font-size: 12.5px; }
+  .chk { display: flex; align-items: center; gap: 8px; font-size: 13.5px; }
+  .box { width: 18px; height: 18px; border: 1px solid #9ca3af; border-radius: 4px; display: inline-grid; place-items: center; font-size: 12px; }
+  .box.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .drop { border: 1.5px dashed #c7cdd6; border-radius: 8px; padding: 18px; display: flex; gap: 16px; align-items: center; background: #fcfdfe; }
+  .drop .ic { font-size: 28px; color: var(--primary); }
+  .drop b { font-size: 14px; }
+  .limits { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+  .q { display: grid; grid-template-columns: 22px 1fr 220px 130px 64px; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid #f0f1f3; font-size: 13.5px; }
+  .bar { height: 6px; border-radius: 3px; background: #e5e7eb; overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: var(--primary); }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .note { margin-top: 12px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1118px; line-height: 1.6; }
+  .icons { color: #6b7280; letter-spacing: 10px; }
+  .alert { border-radius: 6px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
+  .alert.warn { background: var(--warn-soft); color: #78350f; }
+</style>
+</head>
+<body>
+<div style="margin:20px 32px 0;padding:14px 18px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:15px;line-height:1.7;color:#78350f;max-width:1118px">
+  <b>⚠ 12/19 更新：上傳區收成一顆「上傳」按鈕。</b>使用者：「上傳錄音、影片、逐字稿或文件這個功能應該要變成一個按鈕，等彈出來再放這些說明，目前這樣太佔版面了」。
+  ② 改成下面的新樣子：來源卡片標題列右邊一顆「上傳」，格式與上限、告知錄音、選檔都放進對話框；選好檔對話框就關，正在傳的檔才在來源上面出現「上傳進度」卡。
+  ① 對話框最後那句「在網頁版修改」也拿掉了：後台的編輯會議資料已經能改主席、參與人、審核人（FBK-61、FBK-62）。
+</div>
+<header class="doc">
+  <h1>TAD-41 管理後台也能建會議、上傳錄音與影片</h1>
+  <p>規格 §3.4B、§7.2。目前用網頁的人只能進網頁版（Flutter Web）上傳。這張票在「會議資料管理」加上「新增」，在單場的「來源」頁籤加上傳，全部走現有的 API：</p>
+  <ul>
+    <li><b>新增會議</b>：開對話框（modal-lg），欄位照 <code>POST /meetings</code> 的必填項：名稱、類型、日期時間、主辦單位、機密等級、可見範圍。參與人建好後用 <code>participants/batch</code> 一次加入，再勾「已告知與會者錄音」。輸出組合不送，後端會照會議類型自動帶入。建好直接進那場的「來源」頁籤</li>
+    <li><b>上傳</b>：拖放或選檔，一次可以選好幾個，副檔名決定類別（照 <code>GET /uploads/limits</code>）。走分段上傳，每段最多 10 MB，同時傳 3 段；斷線時那一段自動重試，重試失敗就停在「已暫停」，按「繼續」時先問伺服器還缺哪幾段，只補缺的</li>
+    <li><b>先擋</b>：錄音、影片先在瀏覽器讀出時長，用 <code>GET /subscription/quota-check</code> 問剩下的時數，不夠的那個檔不上傳，並寫明還剩幾分鐘。這場會議還沒勾「已告知與會者錄音」時，上傳區上方會請人先勾</li>
+    <li><b>處理進度</b>：來源列表裡有等待處理或處理中的來源時，每 5 秒更新一次，每一步各有名稱：抽音軌、轉檔、切段、語音辨識、整理逐字稿</li>
+    <li><b>網頁錄音</b>：這張不做，放一個「用網頁版錄音」連結，開新分頁到網頁版這場會議的錄音頁</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>① 會議資料管理：頁首加「新增」，打開建立對話框</h2>
+  <p class="why">「新增」照頁首鐵則放在最右邊，前面依序是「重新整理」「匯出」。對話框用 modal-lg（640），短欄位並排，1366×768 不用捲。預設值：日期是今天、主辦單位是自己的主要單位、機密等級「一般」、可見範圍「本單位」。選「跨單位」時下面會多出一列「分享給哪些單位」。</p>
+  <div style="display:flex;gap:24px;align-items:flex-start">
+    <div class="admin" style="width:460px">
+      <div class="ph"><div><h1 style="display:inline">會議資料管理</h1><span class="sub">共 128 場</span></div></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><span class="btn">⟳ 重新整理</span><span class="btn">⤓ 匯出 Excel</span><span class="btn primary">＋ 新增</span></div>
+    </div>
+    <div class="dlg" style="width:640px">
+      <div class="h"><span>新增會議</span><span>✕</span></div>
+      <div class="b">
+        <div class="row"><div class="fg" style="flex:1"><label>會議名稱 <span class="req">*</span></label><div class="in" style="width:100%">產品部週會</div></div>
+          <div class="fg"><label>會議類型 <span class="req">*</span></label><div class="in">部門週會 ▾</div></div></div>
+        <div class="row"><div class="fg"><label>日期 <span class="req">*</span></label><div class="in">2026-12-09</div></div>
+          <div class="fg"><label>開始</label><div class="in" style="min-width:90px">14:00</div></div>
+          <div class="fg"><label>結束</label><div class="in" style="min-width:90px">15:30</div></div>
+          <div class="fg" style="flex:1"><label>主辦單位 <span class="req">*</span></label><div class="in" style="width:100%">產品部 ▾</div></div></div>
+        <div class="row"><div class="fg"><label>機密等級 <span class="req">*</span></label><div class="in">一般 ▾</div></div>
+          <div class="fg"><label>可見範圍 <span class="req">*</span></label><div class="in">本單位 ▾</div></div></div>
+        <div class="fg" style="margin-bottom:14px"><label>參與人</label><div class="in" style="width:100%;color:#9ca3af">打名字搜尋…</div>
+          <div class="chips"><span class="chip">王經理 ✕</span><span class="chip">陳工程師 ✕</span><span class="chip">張設計師 ✕</span></div></div>
+        <label class="chk"><span class="box on">✓</span>已告知與會者這場會議會錄音（上傳錄音、影片前要勾）</label>
+        <p class="hint" style="margin-top:10px">要產出哪些文件照會議類型的輸出組合帶入；主席、審核人、地點這類細節建好後在「編輯會議資料」修改。</p>
+      </div>
+      <div class="f"><span class="btn">取消</span><span class="btn primary">建立並上傳檔案</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>② 單場詳細 → 來源：一顆「上傳」按鈕＋對話框（12/19 改）</h2>
+  <p class="why">平常只有來源卡片標題列右邊一顆「上傳」（還沒有來源時，空白狀態也有一顆）。按了開對話框：上面是告知錄音的確認（還沒確認才出現），中間是選檔（拖放，一次好幾個），下面寫可以收哪些格式、各自的上限與三星手機提示；底部左邊「用網頁版錄音」。選好檔對話框就關，正在傳的檔才在來源上面出現一張「上傳進度」卡，每個檔一列（取消／重試／繼續），傳完按 ✕ 收掉。上傳中離開這頁會先問一聲（registerUnsaved）。</p>
+  <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
+  <div class="admin" style="width:760px">
+    <div class="ph"><div><h1 style="display:inline">產品部週會</h1><span class="sub">MT-202612-0012</span></div></div>
+    <div class="tabs"><span>概況</span><span class="on">來源</span><span>逐字稿</span><span>文件</span><span>存取</span><span>保存</span></div>
+    <div class="card pad">
+      <div class="ch"><h2>上傳進度</h2><span class="icons">✕</span></div>
+      <div class="q"><span>🎙</span><div><b>週會錄音.mp3</b><div class="muted">錄音・48 MB・52 分鐘</div></div><div class="bar"><span style="width:64%"></span></div><span class="tag info">上傳中 64%</span><span class="icons">✕</span></div>
+      <div class="q"><span>🎬</span><div><b>螢幕錄影.mp4</b><div class="muted">影片・612 MB・58 分鐘</div></div><div class="bar"><span style="width:21%;background:#d97706"></span></div><span class="tag warn">已暫停（網路）</span><span class="icons">⟳</span></div>
+      <div class="q"><span>🎙</span><div><b>上午場.m4a</b><div class="muted">錄音・120 MB・180 分鐘</div></div><div class="muted" style="color:#991b1b">時數不夠：剩 95 分鐘</div><span class="tag danger">沒有上傳</span><span class="icons">✕</span></div>
+    </div>
+    <div class="card">
+      <div class="ch" style="padding:12px 16px 0"><h2>來源</h2><span class="muted" style="margin-left:auto">處理中，每 5 秒自動更新</span><span class="btn sm primary">⤒ 上傳</span></div>
+      <table class="dt">
+        <thead><tr><th>類別</th><th>檔案</th><th>長度</th><th>大小</th><th>狀態</th><th>上傳時間</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>🎙 錄音</td><td>週會錄音（上週）.mp3</td><td>48:10</td><td>44 MB</td><td><span class="tag ok">完成</span></td><td class="muted">12-09 14:02</td><td class="icons">▶ ⤓ 🗑</td></tr>
+          <tr><td>🎬 影片</td><td>白板討論.mp4</td><td>12:30</td><td>210 MB</td><td><span class="tag info">處理中・語音辨識</span></td><td class="muted">12-09 14:20</td><td class="icons">🗑</td></tr>
+          <tr><td>📄 文件</td><td>簡報.pdf</td><td>12 頁</td><td>3 MB</td><td><span class="tag info">處理中・擷取文字</span></td><td class="muted">12-09 14:31</td><td class="icons">🗑</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="dlg" style="width:560px">
+    <div class="h"><span>上傳錄音、影片、逐字稿或文件</span><span>✕</span></div>
+    <div class="b">
+      <div class="drop">
+        <div class="ic">⤒</div>
+        <div><b>選擇檔案</b> <span class="muted">或拖曳到這裡，一次可以選好幾個</span></div>
+      </div>
+      <div class="limits" style="margin-top:12px">錄音 MP3、M4A、WAV…最多 1024 MB；影片 MP4、MOV、WEBM 最多 1024 MB；錄音與影片最長 240 分鐘<br>逐字稿 TXT、SRT、VTT、DOCX 最多 20 MB；簡報與文件 PDF、PPTX、DOCX 最多 50 MB；一場最多 20 個來源<br>影片很大：只需要聲音的話，上傳錄音檔會快很多</div>
+    </div>
+    <div class="f" style="justify-content:space-between"><a>用網頁版錄音 ↗</a><span class="btn">關閉</span></div>
+  </div>
+  </div>
+  <div class="note">狀態一覽：檢查中 → 上傳中 N% → 合併中 → 已上傳；錯誤分成兩種：「已暫停（網路）」可以按「繼續」接著傳；「沒有上傳」（格式不對、太大、時數不夠、沒告知錄音）旁邊寫明原因，按 ✕ 移除。沒有正在傳的檔時，「上傳進度」卡整張不出現，來源列表直接在頁籤下面。</div>
+</section>
+
+<section class="board">
+  <h2>③ 還沒告知錄音</h2>
+  <p class="why">如果這場會議沒勾「已告知與會者錄音」，錄音、影片在建立上傳時會被後端擋（422）。所以上傳對話框最上面先放一條提醒（12/19 起在對話框裡，不在頁面上），右邊一顆「我已告知」按鈕，按下就用 PATCH 把這個欄位改成勾選，然後才開始傳。逐字稿和文件不受這條影響，照常可以上傳。</p>
+  <div class="dlg" style="width:560px">
+    <div class="h"><span>上傳錄音、影片、逐字稿或文件</span><span>✕</span></div>
+    <div class="b">
+      <div class="alert warn">⚠ 這場會議還沒確認已告知與會者錄音；確認後才能上傳錄音、影片。<span style="margin-left:auto" class="btn sm">我已告知與會者</span></div>
+      <div class="drop"><div class="ic">⤒</div><div><b>選擇檔案</b> <span class="muted">或拖曳到這裡</span></div></div>
+    </div>
+  </div>
+  <div class="note">自我檢查：建立對話框的 6 列欄位加一列勾選，在 1366×768 下約 560px 高，不用捲。12/19 起頁面上只剩一顆「上傳」，沒在傳檔時來源列表緊接在頁籤下面，第一屏就看得到。</div>
+</section>
+</body>
+</html>

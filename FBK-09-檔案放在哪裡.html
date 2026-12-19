@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-09 看得出檔案放在哪裡</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --warn:#92400e; --warn-soft:#fef3c7; --bad:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2 { font-size:18px; margin:10px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; font-size:13px; color:var(--muted); background:#f8fafc; } th, td { padding:9px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  a { color:var(--primary); } small { display:block; color:var(--muted); font-size:12.5px; } small.w { color:var(--warn); } small.b { color:var(--bad); }
+  .ok { background:#ecfdf3; color:#027a48; border-radius:10px; padding:1px 8px; font-size:12px; }
+  .strip { display:flex; gap:12px; } .s { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:13px; } .s b { margin-left:8px; } .s small { display:inline; margin-left:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-09 看得出檔案放在哪裡</h1>
+  <p>示範科技回報 0004：來源頁、文件頁看不出檔案在雲端還是議跡；「錄音保存」只顯示「—」。加一欄「放在」，雲端的點了打開那個資料夾；還沒搬過去、搬不過去的說原因。</p>
+</header>
+<section>
+  <h2>1｜概況小卡：放哪裡、保存到哪天</h2>
+  <p>不再只寫「—」。沒發布寫發布後保留幾天；不會刪也直接寫出來。</p>
+  <div class="strip">
+    <div class="s">錄音保存<b>發布後保留 365 天</b><small>· 議跡空間</small></div>
+    <div class="s">錄音保存<b>錄音 2027-12-17 刪除</b><small>· Google 雲端硬碟（示範科技）</small></div>
+    <div class="s">錄音保存<b>不會自動刪除</b><small>· 議跡空間</small></div>
+  </div>
+</section>
+<section>
+  <h2>2｜來源</h2>
+  <p>平常一行字；有狀況才多一行。「議跡空間」就是議跡自己的儲存，不管機房裡用的是 NAS 還是物件儲存。</p>
+  <div class="card"><table>
+    <tr><th>種類</th><th>檔案</th><th>長度</th><th>放在</th><th>狀態</th></tr>
+    <tr><td>錄音</td><td>第三次進度會議.m4a</td><td>1:42:10</td><td><a>Google 雲端硬碟（示範科技）↗</a></td><td><span class="ok">完成</span></td></tr>
+    <tr><td>錄音</td><td>上午場.m4a</td><td>52:03</td><td>議跡空間<small>會自動搬到 Google 雲端硬碟（示範科技）</small></td><td><span class="ok">完成</span></td></tr>
+    <tr><td>錄音</td><td>下午場.m4a</td><td>48:30</td><td>議跡空間<small class="w">Google 雲端硬碟（示範科技）空間滿了，先放這裡</small></td><td><span class="ok">完成</span></td></tr>
+    <tr><td>錄音</td><td>舊錄音.m4a</td><td>30:12</td><td>Google 雲端硬碟（王小明）<small class="b">現在讀不到：授權失效了</small></td><td><span class="ok">完成</span></td></tr>
+    <tr><td>文件</td><td>簡報.pdf</td><td>12 頁</td><td>議跡空間</td><td><span class="ok">完成</span></td></tr>
+  </table></div>
+</section>
+<section>
+  <h2>3｜文件</h2>
+  <p>文件在議跡一定有一份；另外送到雲端硬碟的列在下面，點了打開那一份。</p>
+  <div class="card"><table>
+    <tr><th>文件種類</th><th>檔案</th><th>格式</th><th>放在</th></tr>
+    <tr><td>會議記錄</td><td>MT-202612-0001.docx</td><td>DOCX</td><td>議跡空間<small><a>Google 雲端硬碟：會議記錄/2026-12 ↗</a></small></td></tr>
+    <tr><td>摘要</td><td>MT-202612-0001-摘要.pdf</td><td>PDF</td><td>議跡空間<small class="b">SharePoint：法務 沒送成：空間滿了</small></td></tr>
+  </table></div>
+</section>
+</body>
+</html>

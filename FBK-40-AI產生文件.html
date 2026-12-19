@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-40 文件產生：「AI 產生」模式</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; }
+  .card h3 { margin:0 0 10px; font-size:15px; }
+  .modal { width:640px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); background:#fafbfc; border-radius:0 0 12px 12px; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .hint { color:var(--muted); font-size:13px; margin:0 0 10px; line-height:1.6; }
+  .pick { display:grid; grid-template-columns:180px 150px 1fr; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
+  .chip { display:inline-block; padding:3px 10px; border-radius:14px; border:1px solid #d1d5db; font-size:12px; margin-right:4px; } .chip.on { background:var(--info-soft); border-color:var(--primary); color:var(--primary); }
+  .sel { height:28px; border:1px solid #d1d5db; border-radius:6px; padding:0 8px; display:inline-flex; align-items:center; gap:10px; font-size:13px; }
+  .lbl { font-size:13px; color:#374151; margin-right:4px; }
+  .q { display:inline-flex; width:16px; height:16px; border-radius:50%; background:#eef2f7; color:var(--muted); font-size:11px; align-items:center; justify-content:center; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } th { text-align:left; background:#f6f8fb; padding:9px 12px; color:#374151; font-weight:600; } td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); }
+  .tag.warn { background:var(--warn-soft); color:var(--warn); }
+  .fb { color:var(--warn); font-size:12px; margin-top:4px; }
+  .note { border-left:3px solid var(--primary); background:#fff; padding:10px 14px; margin:12px 0 0; font-size:13px; color:#374151; max-width:640px; line-height:1.6; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; font-size:14px; }
+  .doc { padding:10px 0; border-bottom:1px solid var(--line); } .sub { color:var(--muted); font-size:12px; }
+</style></head><body>
+<header class="doc"><h1>FBK-40 文件產生：多一種「AI 產生」</h1>
+<p>回報 FB-20261218-0002：合併列印有極限，想把範本與會議記錄交給 AI 直接產生 Word。FBK-39 實測後選「做法 1c」：AI 看範本決定每一格放什麼、寫說明類文字；決議與待辦清單由程式照確認過的內容逐項填，版面完全照範本。</p>
+<p>畫面只動三處：輸出組合選範本的地方多一個「產生方式」、文件區標出 AI 產生的與退回的原因、發布前寫大約扣幾點。預設照舊是合併列印。</p></header>
+
+<section class="board"><h2>1. 文件設定 → 輸出組合 → 要產出的文件</h2>
+<p class="why">勾了 DOCX 或 PDF 的那一份，範本下拉旁邊多一個「產生方式」：合併列印（預設）／AI 產生。其他格式（Excel、簡報、純文字）沒有這個選項（範本裡沒有讓 AI 填的表格）。小問號說明兩種差在哪。選了 AI 產生，下面一行提示會扣點數、失敗會自動改用合併列印。</p>
+<div class="row"><div class="card" style="width:860px">
+  <h3>要產出的文件</h3>
+  <p class="hint">點格式加入或拿掉；每一份可以選範本。</p>
+  <div class="pick"><b>會議記錄</b><div><span class="chip on">DOCX</span><span class="chip on">PDF</span><span class="chip">MD</span></div>
+    <div><div style="margin-bottom:6px"><span class="lbl">DOCX 範本</span><span class="sel">示範科技會議記錄（外部） v3 ⌄</span>　<span class="lbl">產生方式</span><span class="sel">AI 產生 ⌄</span> <span class="q">?</span></div>
+    <div><span class="lbl">PDF 範本</span><span class="sel">示範科技會議記錄（外部） v3 ⌄</span>　<span class="lbl">產生方式</span><span class="sel">合併列印 ⌄</span> <span class="q">?</span></div></div></div>
+  <div class="pick"><b>待辦清單</b><div><span class="chip on">XLSX</span><span class="chip">DOCX</span></div><div><span class="lbl">XLSX 範本</span><span class="sel">預設範本 ⌄</span></div></div>
+  <p class="hint" style="margin-top:10px">AI 產生：把範本與會議記錄交給 AI，照範本的版面寫好每一格，每份大約扣 100～250 點（看記錄多長）；AI 不能用或失敗時自動改用合併列印。</p>
+</div>
+<div class="note" style="max-width:320px">小問號：「合併列印：照範本裡的 {{標記}} 填值，範本要先放好標記。AI 產生：範本不用放標記（上次的成品也可以），AI 照範本的表格決定每一格放什麼；決議、待辦照確認過的內容逐項填，不會改寫。」</div>
+</div></section>
+
+<section class="board"><h2>2. 會議 → 文件</h2>
+<p class="why">AI 產生的那一份，文件種類後面一個「AI 產生」小籤。AI 失敗退回合併列印的：小籤換成橘色「已改用合併列印」，檔名下面一行寫原因（白話）。其他欄位不變。</p>
+<div class="row"><div class="card" style="width:860px">
+  <h3>草稿文件 <span class="tag warn">草稿</span></h3>
+  <table><thead><tr><th>文件種類</th><th>檔案</th><th>格式</th><th>版本</th><th>產生時間</th></tr></thead><tbody>
+  <tr><td>會議記錄 <span class="tag">AI 產生</span></td><td>2026-12-14_範例工業：主機連接說明…_會議記錄_v2_草稿.docx</td><td>DOCX</td><td>v2</td><td>12/18 15:02</td></tr>
+  <tr><td>會議記錄 <span class="tag warn">已改用合併列印</span></td><td>2026-12-14_範例工業：主機連接說明…_會議記錄_v2_草稿.pdf<div class="fb">AI 產生沒有成功（AI 點數用完了），這份用合併列印產生。</div></td><td>PDF</td><td>v2</td><td>12/18 15:03</td></tr>
+  <tr><td>待辦清單</td><td>2026-12-14_範例工業：主機連接說明…_待辦清單_v2_草稿.xlsx</td><td>XLSX</td><td>v2</td><td>12/18 15:01</td></tr>
+  </tbody></table>
+</div>
+<div class="phone"><b>App 會議 → 文件</b>
+  <div class="doc">會議記錄 DOCX <span class="tag">AI 產生</span><div class="sub">v2・12/18 15:02</div></div>
+  <div class="doc">會議記錄 PDF <span class="tag warn">已改用合併列印</span><div class="sub">AI 產生沒有成功（AI 點數用完了），這份用合併列印產生。</div></div>
+  <p class="sub">同一份資料：小籤與原因跟後台一樣。</p></div>
+</div></section>
+
+<section class="board"><h2>3. 發布會議記錄（確認對話框）</h2>
+<p class="why">發布時會產生正式版文件。勾選的文件裡有 AI 產生的，清單下面一行寫「其中 N 份用 AI 產生，大約扣 X 點」（照這場會議記錄的長度估，跟其他地方同一種寫法）。草稿是會議記錄產好時自動產的，不另外問。</p>
+<div class="modal"><div class="mh"><h3>發布會議記錄</h3><span>✕</span></div><div class="mb">
+  <p class="hint">發布後會產生正式版文件並送到設定的位置。</p>
+  <div>☑ 會議記錄 DOCX <span class="tag">AI 產生</span></div><div>☑ 會議記錄 PDF</div><div>☑ 待辦清單 XLSX</div>
+  <p class="hint" style="margin-top:10px">其中 1 份用 AI 產生，大約扣 180 點。</p>
+</div><div class="mf"><span class="btn">取消</span><span class="btn primary">發布</span></div></div>
+</section></body></html>

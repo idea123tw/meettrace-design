@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-59 備份與還原：從檔案復原改成對話框、還原初始放到另一個頁籤</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --info-soft: #e6f1fb; --danger: #dc2626; --ok: #15803d; --ok-soft: #dcfce7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 24px; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .frame { width: 1180px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px; font-size: 14px; }
+  .ph { background: var(--info-soft); border-radius: 10px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .ph h2 { margin: 0; font-size: 22px; } .ph p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.p { background: var(--primary); color: #fff; border-color: var(--primary); } .btn.d { background: var(--danger); color: #fff; border-color: var(--danger); }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; } .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; } .tab.on { background: var(--info-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 16px; overflow: hidden; }
+  .card.pad { padding: 16px 20px; } .card h3 { margin: 0 0 6px; font-size: 15px; }
+  .card.danger { border-color: var(--danger); }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 10px 14px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  td { padding: 8px 14px; border-bottom: 1px solid var(--line); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--ok-soft); color: var(--ok); }
+  .badge.n { background: #f3f4f6; color: #4b5563; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .modal { width: 500px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; }
+  .mh { background: var(--info-soft); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; } .mh h3 { margin: 0; font-size: 17px; }
+  .mb { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .drop { border: 1px dashed #cbd5e1; border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); }
+  .alert { background: var(--info-soft); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+  .mf { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: flex-end; gap: 8px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 40px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-59 備份與還原：從檔案復原改成對話框、還原初始放到另一個頁籤</h1>
+  <p>使用者 12/19：「我覺得這頁排版可以更好，要還原的功能可以彈出來再說明再讓使用者上傳檔案，不要佔用版面，然後系統還原可以用到另一個頁籤，因為他不會是常要用的功能」。
+  原本一頁由上往下排：備份清單 → 從備份檔復原（說明＋上傳框）→ Google 雲端硬碟 → 還原初始（紅框），要捲很下面。</p>
+</header>
+<section class="board">
+  <div class="label">① 「備份」頁籤（預設）：頁首多一顆「從備份檔復原」，清單與 Google 設定在同一個頁籤</div>
+  <div class="frame">
+    <div class="ph"><div><h2>備份與還原</h2><p>手動備份留最近 3 份；復原、還原初始前自動備份的留 30 天</p></div>
+      <div style="display:flex;gap:8px"><span class="btn">⟳ 重新整理</span><span class="btn">⇪ 從備份檔復原</span><span class="btn p">💾 立即備份</span></div></div>
+    <div class="tabs"><span class="tab on">備份</span><span class="tab">還原初始</span></div>
+    <div class="card">
+      <table>
+        <tr><th>時間</th><th>種類</th><th>誰做的</th><th>大小</th><th>保留到</th><th>狀態</th><th>操作</th></tr>
+        <tr><td>2026/12/19 (六) 11:17</td><td>手動</td><td>管理員</td><td>1.4 MB · 15235 筆</td><td>留最近幾份</td><td><span class="badge">完成</span> <span class="badge n">已傳到 Google</span></td><td class="muted">檢查 下載 復原 刪除</td></tr>
+        <tr><td>2026/12/17 (四) 09:45</td><td>手動</td><td>管理員</td><td>1.5 MB · 14994 筆</td><td>留最近幾份</td><td><span class="badge">完成</span></td><td class="muted">檢查 下載 傳 Google 復原 刪除</td></tr>
+      </table>
+    </div>
+    <div class="card pad"><h3>Google 雲端硬碟</h3><div class="muted">已連結：user@example.com　自動備份：每天凌晨 2 點　Google 上保留：最近 4 份　［立即備份到 Google］</div></div>
+  </div>
+</section>
+<section class="board">
+  <div class="row">
+    <div>
+      <div class="label">② 按「從備份檔復原」才跳出來：說明＋選檔，選好先檢查是哪一家、哪一天</div>
+      <div class="modal">
+        <div class="mh"><h3>從備份檔復原</h3><span>✕</span></div>
+        <div class="mb">
+          <div class="muted">上傳以前下載的備份檔（zip）：先檢查是不是這一家的、哪一天的，確認了才會復原。復原前會先自動備份現在的資料（保留 30 天），隨時可以「復原到還原前」。</div>
+          <div class="drop">⇪ 選擇檔案<br><small>或拖曳到這裡</small></div>
+          <div class="alert">📄 示範科技股份有限公司 · 2026/12/17 09:45 · 14994 筆</div>
+        </div>
+        <div class="mf"><span class="btn">取消</span><span class="btn p">復原這個檔案</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">③ 「還原初始」頁籤：不常用、危險，獨立一頁</div>
+      <div class="frame" style="width:620px">
+        <div class="tabs"><span class="tab">備份</span><span class="tab on">還原初始</span></div>
+        <div class="card pad danger">
+          <h3>⚠ 還原初始</h3>
+          <div class="muted">把測試資料清掉，回到剛開好的樣子。開始前會先自動備份一份，保留 30 天，期間隨時可以復原。</div>
+          <p>會清掉 1,234 筆：會議 120、追蹤事項 300 …</p>
+          <span class="btn d">還原初始</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="note">
+  頁籤記在網址（<code>?tab=reset</code>），沒有「還原初始」權限的人看不到那個頁籤。<br>
+  「從備份檔復原」只有有復原權限的人看得到；對話框按「復原這個檔案」後一樣要輸入組織代碼、密碼確認（原本的確認視窗）。<br>
+  平台方替別家操作時照舊：先選組織、填原因。
+</div>
+</body>
+</html>

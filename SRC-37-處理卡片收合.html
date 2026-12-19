@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜SRC-37 處理失敗的卡片不再佔滿整頁</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --ok-sub: #e2f5e9; --danger: #c62828; --danger-sub: #fde7e7; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .tabs { display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--muted); font-size: 14px; overflow: hidden; white-space: nowrap; }
+  .tabs span { padding: 12px 0; }
+  .tabs span.on { color: var(--primary); border-bottom: 3px solid var(--primary); }
+  .head { padding: 12px 16px 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .chip.info { background: var(--info-sub); color: #0b4f8a; }
+  .chip.ok { background: var(--ok-sub); color: var(--ok); }
+  .chip.danger { background: var(--danger-sub); color: var(--danger); }
+  .card { margin: 0 16px 12px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .now { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .now.bad { color: var(--danger); }
+  .spin { width: 16px; height: 16px; border: 2.5px solid #bcd7f1; border-top-color: var(--primary); border-radius: 50%; display: inline-block; flex: none; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  .pbar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .track { flex: 1; height: 8px; border-radius: 4px; background: #eceff3; overflow: hidden; }
+  .track > span { display: block; height: 100%; background: var(--primary); }
+  .track.red > span { background: var(--danger); }
+  .pct { font-weight: 800; width: 40px; text-align: right; font-family: "Baloo 2", sans-serif; }
+  .more { margin-top: 8px; color: var(--primary); font-weight: 800; font-size: 13px; height: 32px; display: flex; align-items: center; gap: 4px; }
+  .steps { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .st { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+  .st .n { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+  .st .d { color: var(--muted); }
+  .st.done .n { color: var(--ok); }
+  .st.run .n { color: var(--primary); }
+  .st.wait .n { color: #a0a4b0; font-weight: 600; }
+  .st.fail .n { color: var(--danger); }
+  .err { margin-top: 10px; background: var(--danger-sub); color: #7f1d1d; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .src { margin: 0 16px 10px; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .src .t { display: flex; gap: 8px; align-items: flex-start; }
+  .src .t b { flex: 1; font-size: 14px; }
+  .src .m { color: var(--muted); font-size: 12.5px; margin-left: 26px; }
+  .btn { height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; margin: 0 16px; }
+  .btn.out { border: 1.5px solid #c9cdd6; background: #fff; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 24px; background: #2a2f3a; color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; display: flex; gap: 12px; align-items: center; }
+  .toast span.a { color: #9fcbf5; font-weight: 800; white-space: nowrap; }
+  .big { text-align: center; padding-top: 40px; }
+  .big .tm { font-size: 48px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+<style>
+  .line { margin: 8px 16px; background: #fff; border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 2px 0 rgba(31,36,48,.06); font-size: 13.5px; }
+  .line.bad { border: 1.5px solid #f3b9b9; }
+  .line b { flex: 1; }
+  .line .a { color: var(--primary); font-weight: 800; white-space: nowrap; }
+  .line .mini { flex: 1; }
+  .line .mini .track { margin-top: 6px; height: 4px; }
+  .ico { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none; font-size: 14px; }
+  .ico.bad { background: var(--danger-sub); color: var(--danger); }
+  .content { padding: 4px 0; }
+  .p { margin: 0 16px 10px; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .p h4 { margin: 0 0 6px; font-size: 14px; }
+  .p .l { height: 10px; border-radius: 5px; background: #eceff3; margin: 8px 0; }
+  .scrim { position: absolute; inset: 0; background: rgba(15,20,30,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 8px 16px 20px; max-height: 88%; overflow: hidden; }
+  .grab { width: 40px; height: 4px; border-radius: 2px; background: #d3d7de; margin: 4px auto 10px; }
+  .sheet .btns { display: flex; gap: 10px; margin-top: 12px; }
+  .sheet .btns div { flex: 1; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .fill { background: var(--primary); color: #fff; }
+  .outl { border: 1.5px solid #c9cdd6; }
+  .tips { background: #f4f5f7; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .playbar { margin-top: 10px; border: 1.5px solid #c9cdd6; border-radius: 14px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; }
+  .admin { margin: 0 40px 32px; background: #fff; border-radius: 12px; padding: 12px 16px; max-width: 900px; font-size: 13px; }
+  .admin table { border-collapse: collapse; width: 100%; }
+  .admin td, .admin th { padding: 6px 10px; border-bottom: 1px solid #eee; text-align: left; }
+  .admin .ib { color: #555; margin-right: 10px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>設計稿｜SRC-37 處理失敗的卡片不再佔滿整頁</h1>
+  <p>2026-12-15 範例電子那場：錄音停在「處理失敗：切段」，失敗卡片（七個步驟＋可以這樣試＋按鈕）比 360×640 的手機螢幕還高，下面的分頁內容被擠成 0，像當機。改法：</p>
+  <ul>
+    <li><b>卡片一律收成一行</b>（約 52px）：失敗「處理失敗：切段　查看」、處理中「處理中 45%・辨識第 3／10 段　查看」＋細進度條。分頁內容永遠有空間。</li>
+    <li><b>點「查看」從下方拉出完整內容</b>（底部面板，最高 88% 螢幕、裡面自己捲）：步驟、原因、可以這樣試、重新處理／換一個檔案、回報問題。按右上叉叉收起（App 的面板照鐵則只用叉叉關），<b>不固定佔位</b>。
+        票上原本寫「展開時跟分頁內容一起捲動」：四個分頁各有自己的捲動區，塞進去要改四頁、改完卡片又會被捲走看不到；底部面板一樣「點開才看、看完收起、不擋分頁」，改動也只有一處。</li>
+    <li><b>錄音本身沒壞</b>（死在轉格式之後的步驟）：面板多一顆「播放錄音」，來源頁的播放鍵本來就在。</li>
+    <li>平台後台：來源列表的播放鍵不再只限「完成」，失敗但原始檔還在的錄音也能播。</li>
+  </ul>
+</header>
+<div class="row">
+  <div class="col">
+    <h2>① 失敗：收成一行（概要分頁）</h2>
+    <p class="why">卡片只佔一行；下面概要照常看得到、捲得動。四個分頁都一樣。紅框＋紅色圖示一眼看得出是失敗。</p>
+    <div class="phone">
+      <div class="bar">‹　範例電子週會 <span style="flex:1"></span>⋯</div>
+      <div class="head"><span class="chip danger">處理失敗</span> 12/15（一）· MT-202612-0031</div>
+      <div class="tabs"><span class="on">概要</span><span>逐字稿</span><span>會議記錄</span><span>確認事項</span><span>文件</span></div>
+      <div class="line bad"><span class="ico bad">✕</span><b>處理失敗：切段</b><span class="a">查看 ›</span></div>
+      <div class="content">
+        <div class="p"><h4>會議資訊</h4><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><div class="l" style="width:70%"></div></div>
+        <div class="p"><h4>出席</h4><div class="l" style="width:90%"></div><div class="l" style="width:50%"></div></div>
+        <div class="p"><h4>來源（1）</h4><div class="l" style="width:75%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>② 點「查看」：下方拉出完整內容</h2>
+    <p class="why">原本卡片的內容全部搬進面板（自己捲）。錄音沒壞時多「播放錄音」。按右上叉叉收起，回到 ①。</p>
+    <div class="phone">
+      <div class="bar">‹　範例電子週會 <span style="flex:1"></span>⋯</div>
+      <div class="tabs"><span class="on">概要</span><span>逐字稿</span><span>會議記錄</span></div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="now bad">✕ 處理失敗：切段</div>
+        <div class="meta">跑了 3 分鐘後停下 · 錄音本身沒有受影響</div>
+        <div class="steps">
+          <div class="st done"><span class="n">✓ 轉格式</span><span class="d">18 秒</span></div>
+          <div class="st fail"><span class="n">✕ 切段</span><span class="d">失敗</span></div>
+          <div class="err">原因：目前沒有語音辨識服務，請組織管理員到「AI 設定」設定，或請平台方開通。</div>
+          <div class="st wait"><span class="n">○ 語音辨識</span><span class="d">略過</span></div>
+          <div class="st wait"><span class="n">○ 整理逐字稿</span><span class="d">略過</span></div>
+          <div class="st wait"><span class="n">○ 會議記錄草稿</span><span class="d">略過</span></div>
+        </div>
+        <div class="tips"><b style="color:#1f2430">可以這樣試</b><br>· 重新處理一次<br>· 換一個檔案上傳<br>· 還是不行就回報問題</div>
+        <div class="playbar">▶ 播放錄音</div>
+        <div class="btns"><div class="fill">重新處理</div><div class="outl">換一個檔案</div></div>
+        <div style="text-align:center;margin-top:10px;color:var(--primary);font-weight:800;font-size:13px">回報問題</div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>③ 處理中：也是一行</h2>
+    <p class="why">處理中同樣收成一行：目前在做什麼＋百分比＋細進度條。點「查看」拉出同一個面板（步驟、預計完成、可以先離開）。</p>
+    <div class="phone">
+      <div class="bar">‹　範例電子週會 <span style="flex:1"></span>⋯</div>
+      <div class="head"><span class="chip info">資料處理中</span> 12/15（一）· MT-202612-0031</div>
+      <div class="tabs"><span>概要</span><span class="on">逐字稿</span><span>會議記錄</span><span>確認事項</span><span>文件</span></div>
+      <div class="line"><span class="spin"></span><div class="mini"><b>處理中 45%</b> <span style="color:var(--muted);font-size:12.5px">· 辨識第 3／10 段</span><div class="track"><span style="width:45%"></span></div></div><span class="a">查看 ›</span></div>
+      <div class="content">
+        <div class="p"><h4>逐字稿</h4><div class="l" style="width:90%"></div><div class="l" style="width:85%"></div><div class="l" style="width:60%"></div><div class="l" style="width:88%"></div><div class="l" style="width:70%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>④ 來源頁：播放鍵點得到</h2>
+    <p class="why">來源頁上方同樣一行；失敗的錄音卡片照常有播放鍵（後端本來就能播原始檔）。</p>
+    <div class="phone">
+      <div class="bar">‹　來源</div>
+      <div class="line bad"><span class="ico bad">✕</span><b>處理失敗：切段</b><span class="a">查看 ›</span></div>
+      <div class="src"><div class="t">🎙 <b>範例電子週會錄音.m4a</b><span class="chip danger">失敗</span></div><div class="m">1 小時 12 分 · 68 MB</div>
+        <div style="display:flex;gap:14px;margin:10px 0 0 26px;color:var(--primary);font-weight:800;font-size:13px"><span>▶ 播放</span><span>↻ 重新處理</span><span style="color:var(--danger)">刪除</span></div></div>
+      <div class="src"><div class="t">📄 <b>議程.pdf</b><span class="chip ok">完成</span></div><div class="m">2 頁</div></div>
+    </div>
+  </div>
+</div>
+<div class="admin">
+  <b>平台後台・來源列表</b>（播放鍵條件從「完成」改成「錄音或影片、原始檔還在」，失敗的也能播）
+  <table><tr><th>種類</th><th>檔案</th><th>狀態</th><th></th></tr>
+  <tr><td>錄音</td><td>範例電子週會錄音.m4a</td><td><span class="chip danger">失敗</span></td><td><span class="ib">▶</span><span class="ib">⤓</span><span class="ib">↻</span></td></tr></table>
+</div>
+<p class="note">自審：① 360×640 收起時卡片 52px，分頁內容剩約 430px；② 面板最高 88%、內容超過就面板自己捲，不會把後面的頁面推走；③ 處理中跟失敗同一個樣子，只差顏色與文字；④ 字都走多國語系，「查看」用既有的 processingShowDetail 之類新 key。</p>
+</body>
+</html>

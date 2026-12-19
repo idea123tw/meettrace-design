@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜SRC-36 已經有逐字稿的會議補傳錄音</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --ok-sub: #e2f5e9; --danger: #c62828; --danger-sub: #fde7e7; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .tabs { display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid var(--line); font-weight: 700; color: var(--muted); font-size: 14px; overflow: hidden; white-space: nowrap; }
+  .tabs span { padding: 12px 0; }
+  .tabs span.on { color: var(--primary); border-bottom: 3px solid var(--primary); }
+  .head { padding: 12px 16px 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+  .chip.info { background: var(--info-sub); color: #0b4f8a; }
+  .chip.ok { background: var(--ok-sub); color: var(--ok); }
+  .chip.danger { background: var(--danger-sub); color: var(--danger); }
+  .card { margin: 0 16px 12px; background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .now { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .now.bad { color: var(--danger); }
+  .spin { width: 16px; height: 16px; border: 2.5px solid #bcd7f1; border-top-color: var(--primary); border-radius: 50%; display: inline-block; flex: none; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  .pbar { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+  .track { flex: 1; height: 8px; border-radius: 4px; background: #eceff3; overflow: hidden; }
+  .track > span { display: block; height: 100%; background: var(--primary); }
+  .track.red > span { background: var(--danger); }
+  .pct { font-weight: 800; width: 40px; text-align: right; font-family: "Baloo 2", sans-serif; }
+  .more { margin-top: 8px; color: var(--primary); font-weight: 800; font-size: 13px; height: 32px; display: flex; align-items: center; gap: 4px; }
+  .steps { margin-top: 4px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .st { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13.5px; }
+  .st .n { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+  .st .d { color: var(--muted); }
+  .st.done .n { color: var(--ok); }
+  .st.run .n { color: var(--primary); }
+  .st.wait .n { color: #a0a4b0; font-weight: 600; }
+  .st.fail .n { color: var(--danger); }
+  .err { margin-top: 10px; background: var(--danger-sub); color: #7f1d1d; border-radius: 16px; padding: 10px 12px; font-size: 13px; line-height: 1.5; }
+  .src { margin: 0 16px 10px; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .src .t { display: flex; gap: 8px; align-items: flex-start; }
+  .src .t b { flex: 1; font-size: 14px; }
+  .src .m { color: var(--muted); font-size: 12.5px; margin-left: 26px; }
+  .btn { height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; margin: 0 16px; }
+  .btn.out { border: 1.5px solid #c9cdd6; background: #fff; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 24px; background: #2a2f3a; color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; display: flex; gap: 12px; align-items: center; }
+  .toast span.a { color: #9fcbf5; font-weight: 800; white-space: nowrap; }
+  .big { text-align: center; padding-top: 40px; }
+  .big .tm { font-size: 48px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+<style>
+  .line { margin: 8px 16px; background: #fff; border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 2px 0 rgba(31,36,48,.06); font-size: 13.5px; }
+  .line.bad { border: 1.5px solid #f3b9b9; }
+  .line b { flex: 1; }
+  .line .a { color: var(--primary); font-weight: 800; white-space: nowrap; }
+  .line .mini { flex: 1; }
+  .line .mini .track { margin-top: 6px; height: 4px; }
+  .ico { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none; font-size: 14px; }
+  .ico.bad { background: var(--danger-sub); color: var(--danger); }
+  .content { padding: 4px 0; }
+  .p { margin: 0 16px 10px; background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); }
+  .p h4 { margin: 0 0 6px; font-size: 14px; }
+  .p .l { height: 10px; border-radius: 5px; background: #eceff3; margin: 8px 0; }
+  .scrim { position: absolute; inset: 0; background: rgba(15,20,30,.45); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 24px 24px 0 0; padding: 8px 16px 20px; max-height: 88%; overflow: hidden; }
+  .grab { width: 40px; height: 4px; border-radius: 2px; background: #d3d7de; margin: 4px auto 10px; }
+  .sheet .btns { display: flex; gap: 10px; margin-top: 12px; }
+  .sheet .btns div { flex: 1; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .fill { background: var(--primary); color: #fff; }
+  .outl { border: 1.5px solid #c9cdd6; }
+  .tips { background: #f4f5f7; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+  .playbar { margin-top: 10px; border: 1.5px solid #c9cdd6; border-radius: 14px; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; }
+  .admin { margin: 0 40px 32px; background: #fff; border-radius: 12px; padding: 12px 16px; max-width: 900px; font-size: 13px; }
+  .admin table { border-collapse: collapse; width: 100%; }
+  .admin td, .admin th { padding: 6px 10px; border-bottom: 1px solid #eee; text-align: left; }
+  .admin .ib { color: #555; margin-right: 10px; }
+</style>
+<style>
+  .drow { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .fmt { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; color: #fff; flex: none; }
+  .fmt.w { background: #2b579a; } .fmt.x { background: #217346; } .fmt.p { background: #c62828; }
+  .drow .nm { flex: 1; min-width: 0; } .drow .nm b { display: block; font-size: 13.5px; } .drow .nm span { color: var(--muted); font-size: 12px; }
+  .ob { height: 34px; padding: 0 14px; border: 1.5px solid #c9cdd6; border-radius: 12px; display: flex; align-items: center; font-weight: 800; font-size: 13px; }
+  .dots { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--muted); }
+  .menu { position: absolute; right: 28px; top: 236px; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); padding: 6px 0; width: 180px; font-size: 14px; }
+  .menu div { padding: 10px 16px; display: flex; gap: 10px; }
+  .wordbar { height: 56px; background: #2b579a; color: #fff; display: flex; align-items: center; padding: 0 16px; font-weight: 800; }
+  .page { margin: 16px; background: #fff; height: 520px; box-shadow: 0 2px 8px rgba(0,0,0,.1); padding: 24px; font-size: 12px; color: #333; position: relative; }
+  .wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 48px; color: rgba(198,40,40,.12); transform: rotate(-30deg); font-weight: 800; }
+</style>
+<style>
+  .opt { border: 1.5px solid #d6dae2; border-radius: 16px; padding: 12px 14px; margin-top: 10px; display: flex; gap: 10px; }
+  .opt.on { border-color: var(--primary); background: #f1f7fd; }
+  .opt.off { opacity: .55; }
+  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #9aa0ad; flex: none; margin-top: 2px; }
+  .opt.on .radio { border: 6px solid var(--primary); }
+  .opt b { display: block; font-size: 14px; } .opt span { color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .warnline { color: var(--danger); font-size: 12.5px; margin-top: 4px; }
+  .file { margin: 12px 16px; background:#fff; border-radius: 16px; padding: 12px 14px; display:flex; gap:10px; align-items:center; box-shadow: 0 2px 0 rgba(31,36,48,.06); font-size:13.5px }
+</style>
+</head>
+<body>
+<header class="doc"><h1>設計稿｜SRC-36 已經有逐字稿的會議補傳錄音</h1>
+<p>2026-12-14 範例工業那場：逐字稿先在本機做好匯入 SRT，之後補傳原始錄音，系統又整場重新辨識、排隊等點數一整晚，平台沒設語音辨識排到了也會失敗。改法：</p>
+<ul>
+<li>上傳頁按「開始上傳」時，這場有<b>有時間軸的匯入逐字稿</b>（SRT／VTT）而且要傳的有錄音或影片：先跳這個面板，<b>預設「用現有逐字稿對到這段錄音」</b>。</li>
+<li>對到：不跑辨識、不扣點；逐字稿段落改掛到錄音（點段落就能播），錄音直接是「完成」。</li>
+<li>重新辨識：照原本的流程。平台和組織都沒設語音辨識時這一項不能選、寫明原因；後端也不再讓錄音先排隊等點數。</li>
+<li>長度：手機選檔時不知道錄音多長，<b>伺服器合併後用實際長度檢查</b>（差距 ≤ 錄音的 10%，最少寬容 2 分鐘）；差太多就自動改走辨識，提示「錄音跟逐字稿長度差太多，改成重新辨識」。</li>
+<li>一次選了好幾段錄音：只問一次，對到第一段錄音（一份逐字稿只能對一段錄音）。</li>
+</ul></header>
+<div class="row">
+ <div class="col"><h2>① 有語音辨識服務</h2><p class="why">兩個選項都可以選，預設對到逐字稿。叉叉＝先不傳，回到上傳頁。</p><div class="phone"><div class="bar">‹　上傳檔案</div>
+  <div class="file">🎙 <b style="flex:1">範例工業_原始錄音.m4a</b><span style="color:var(--muted)">182 MB</span></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">這場已經有逐字稿</b><span style="font-size:18px;color:var(--muted)">✕</span></div>
+  <div class="meta" style="margin-top:6px">「範例工業_逐字稿.srt」約 2 小時 58 分、1,204 段。這段錄音要怎麼處理？</div>
+  <div class="opt on"><div class="radio"></div><div><b>用現有逐字稿對到這段錄音（建議）</b><span>不用重新辨識、不扣點；點逐字稿的段落就能播這段錄音。</span></div></div>
+  <div class="opt"><div class="radio"></div><div><b>重新辨識</b><span>整場用語音辨識再跑一次，會取代現在的逐字稿，也要算點數。</span></div></div>
+  <div class="btns"><div class="fill">開始上傳</div></div></div></div></div>
+ <div class="col"><h2>② 沒有語音辨識服務</h2><p class="why">重新辨識灰掉並寫原因，避免傳完排隊一整晚才失敗。</p><div class="phone"><div class="bar">‹　上傳檔案</div>
+  <div class="file">🎙 <b style="flex:1">範例工業_原始錄音.m4a</b><span style="color:var(--muted)">182 MB</span></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">這場已經有逐字稿</b><span style="font-size:18px;color:var(--muted)">✕</span></div>
+  <div class="meta" style="margin-top:6px">「範例工業_逐字稿.srt」約 2 小時 58 分、1,204 段。這段錄音要怎麼處理？</div>
+  <div class="opt on"><div class="radio"></div><div><b>用現有逐字稿對到這段錄音（建議）</b><span>不用重新辨識、不扣點；點逐字稿的段落就能播這段錄音。</span></div></div>
+  <div class="opt off"><div class="radio"></div><div><b>重新辨識</b><span>整場用語音辨識再跑一次，會取代現在的逐字稿，也要算點數。</span><div class="warnline">目前沒有語音辨識服務，不能選</div></div></div>
+  <div class="btns"><div class="fill">開始上傳</div></div></div></div></div>
+ <div class="col"><h2>③ 長度差太多</h2><p class="why">伺服器量到的長度跟逐字稿差太多：自動改走辨識，提示一句。</p>
+  <div class="phone"><div class="bar">‹　上傳檔案</div><div class="file">🎙 <b style="flex:1">別場錄音.m4a</b><span style="color:#1f8a4c;font-weight:800">完成</span></div>
+  <div class="toast">錄音跟逐字稿長度差太多，改成重新辨識</div></div></div>
+</div>
+<p class="note">自審：① 只在真的有可對的逐字稿時才多一步，平常上傳不受影響；② 預設選最省的做法；③ 不能選的選項寫原因，不是消失；④ 新文字都走多國語系。</p>
+</body>
+</html>

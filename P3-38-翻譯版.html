@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜P3-38 會議記錄翻譯版的產生、修改、切換</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --line: #ece6db; --warn-sub: #fff4dc; --ok-sub: #e3f5ea; --ok: #1e7a45; --bad-sub: #fde8e8; --bad: #b42318; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1180px; line-height: 1.6; }
+  h2.part { margin: 18px 40px 0; font-size: 18px; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 32px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col.wide { width: 720px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .tabs { display: flex; gap: 18px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .tabs span { padding: 10px 0; }
+  .tabs span.on { color: var(--primary); font-weight: 800; border-bottom: 3px solid var(--primary); }
+  .chips { display: flex; gap: 8px; padding: 12px 16px 4px; overflow: hidden; white-space: nowrap; }
+  .chip { border: 1.5px solid #c9cdd6; border-radius: 999px; padding: 6px 12px; font-size: 13px; background: #fff; display: inline-flex; gap: 6px; align-items: center; }
+  .chip.on { border-color: var(--primary); background: var(--info-sub); color: #0b4f8a; font-weight: 700; }
+  .chip.add { border-style: dashed; color: var(--primary); font-weight: 700; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.ok { background: var(--ok); } .dot.run { background: #f2a600; } .dot.bad { background: var(--bad); } .dot.old { background: #9aa0ad; }
+  .banner { margin: 10px 16px 0; border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.55; }
+  .banner.info { background: var(--info-sub); color: #0b4f8a; }
+  .banner.warn { background: var(--warn-sub); color: #5b4500; }
+  .banner.bad { background: var(--bad-sub); color: var(--bad); }
+  .banner b { display: block; font-size: 13.5px; }
+  .banner .acts { margin-top: 6px; display: flex; gap: 14px; font-weight: 800; }
+  .banner .acts a { color: inherit; text-decoration: underline; }
+  .card { margin: 10px 16px 0; background: #fff; border-radius: 16px; padding: 12px 14px; }
+  .card h4 { margin: 0 0 6px; font-size: 14.5px; }
+  .card p { margin: 0; line-height: 1.6; color: #3b4050; font-size: 13.5px; }
+  .card ul { margin: 0; padding-left: 18px; line-height: 1.6; color: #3b4050; font-size: 13.5px; }
+  .src { color: var(--muted); font-size: 12.5px; line-height: 1.5; background: #f6f3ee; border-radius: 10px; padding: 6px 10px; margin-bottom: 6px; }
+  .src small { display: block; font-weight: 700; }
+  .ta { border: 1.5px solid #c9cdd6; border-radius: 12px; padding: 8px 10px; min-height: 52px; line-height: 1.5; font-size: 13.5px; }
+  .btn { height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; margin: 0 16px; }
+  .btn.fill { background: var(--primary); color: #fff; }
+  .btn.out { border: 1.5px solid #c9cdd6; background: #fff; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 0 18px; background: var(--canvas); border-top: 1px solid var(--line); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 28px 28px 0 0; padding: 14px 0 18px; box-shadow: 0 -8px 24px rgba(0,0,0,.12); }
+  .sheet .grip { width: 40px; height: 4px; border-radius: 2px; background: #d6d9e0; margin: 0 auto 10px; }
+  .sheet h3 { margin: 0 20px 2px; font-size: 16px; }
+  .sheet .sub { margin: 0 20px 8px; color: var(--muted); font-size: 12.5px; }
+  .opt { display: flex; gap: 12px; padding: 10px 20px; align-items: center; font-size: 14.5px; }
+  .opt .c { width: 20px; height: 20px; border-radius: 5px; border: 2px solid #9aa0ad; flex: none; }
+  .opt.on .c { border: 0; background: var(--primary); }
+  .opt small { display: block; color: var(--muted); font-size: 12px; }
+  .opt .tag { margin-left: auto; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #eef1f6; color: var(--muted); }
+  .opt .tag.ok { background: var(--ok-sub); color: var(--ok); }
+  .opt .tag.edit { background: var(--warn-sub); color: #5b4500; }
+  .scrim { position: absolute; inset: 0; background: rgba(20,24,32,.45); }
+  .progress { margin: 10px 16px 0; background: #fff; border-radius: 16px; padding: 12px 14px; }
+  .progress .top { display: flex; justify-content: space-between; font-weight: 800; }
+  .progress .barline { height: 8px; border-radius: 4px; background: #eef1f6; margin: 8px 0; }
+  .progress .barline i { display: block; height: 8px; border-radius: 4px; background: var(--primary); width: 92%; }
+  .progress .st { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; color: #3b4050; }
+  .progress .st span:last-child { color: var(--muted); }
+  .field { margin: 6px 16px 0; }
+  .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .input { min-height: 48px; border: 1.5px solid #c9cdd6; border-radius: 14px; background: #fff; display: flex; align-items: center; padding: 0 14px; font-size: 14.5px; }
+  .hint { color: var(--muted); font-size: 12.5px; line-height: 1.5; margin-top: 6px; }
+  .expand { color: var(--primary); font-weight: 800; font-size: 13px; margin: 8px 16px 0; }
+  .langrow { display: grid; grid-template-columns: 82px 1fr; gap: 6px 8px; align-items: center; margin: 6px 16px 0; font-size: 13px; }
+  .langrow .input { min-height: 38px; border-radius: 10px; font-size: 13.5px; }
+  .langrow .input.ph { color: #9aa0ad; }
+  /* 後台 */
+  .win { width: 720px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.12); font-size: 14px; }
+  .win.narrow { width: 560px; }
+  .win .t { padding: 16px 20px; border-bottom: 1px solid #e5e7eb; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .win .b { padding: 16px 20px; }
+  .win .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .win .f label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; font-weight: 600; }
+  .win .f .in { min-height: 38px; border: 1px solid #d1d5db; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; justify-content: space-between; color: #111827; gap: 6px; flex-wrap: wrap; }
+  .win .f .in.ph { color: #9ca3af; }
+  .win .f small { display: block; color: #6b7280; font-size: 12px; margin-top: 4px; line-height: 1.5; }
+  .win .f.full { grid-column: 1 / -1; }
+  .pill { background: #eef2ff; color: #3730a3; border-radius: 4px; padding: 1px 6px; font-size: 12.5px; }
+  .win .foot2 { padding: 12px 20px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; gap: 8px; }
+  .win .foot2 span, .wbtn { padding: 7px 14px; border-radius: 6px; font-weight: 600; border: 1px solid #d1d5db; font-size: 13.5px; background: #fff; }
+  .win .foot2 span.p, .wbtn.p { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .wtabs { display: flex; gap: 20px; padding: 0 20px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280; }
+  .wtabs span { padding: 10px 0; }
+  .wtabs span.on { color: #2563eb; font-weight: 700; border-bottom: 2px solid #2563eb; }
+  .seg { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .seg .s { border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 10px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+  .seg .s.on { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+  .wbanner { border-radius: 8px; padding: 9px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.55; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .wbanner.info { background: #eff6ff; color: #1e40af; }
+  .wbanner.warn { background: #fffbeb; color: #92400e; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.cmp th { text-align: left; color: #6b7280; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; width: 50%; }
+  table.cmp td { padding: 8px; border-bottom: 1px solid #f1f5f9; vertical-align: top; line-height: 1.55; }
+  table.cmp td.k { color: #6b7280; font-size: 12px; font-weight: 700; padding-bottom: 0; border: 0; }
+  table.cmp td .edit { border: 1px solid #93c5fd; border-radius: 6px; padding: 6px 8px; background: #fff; }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>P3-38 會議記錄翻譯版：產生、修改、切換（App、管理後台）</h1>
+  <p>正本（會議的主要語言）發布後，AI 照會議類型的設定自動翻成其他語言（P3-36）；看不懂正本的人切到自己的語言看。人確認的是正本，翻譯版只標「AI 翻譯，以正本為準」，不用逐一確認。
+  輸出文件與寄信照語言是 P3-37：這一票順便把那邊要的設定（輸出組合的語言版、外部人員的語言）放上畫面。</p>
+  <ul>
+    <li>翻譯版的狀態：<b>翻好</b>（AI 翻的）、<b>有人改過</b>、<b>翻譯中</b>、<b>需要更新</b>（有人改過、正本後來又改版）、<b>失敗</b></li>
+    <li>修改只改文字：段落、項目的數量與順序跟正本一樣（後端擋 <code>MINUTES_TRANSLATION_STRUCTURE_INVALID</code>）；所以修改畫面一律是「正本一段、翻譯一段」對照著改，不能增刪</li>
+    <li>產生、修改要能編修這場會議記錄的人（<code>can_request</code>），其他人只能看</li>
+  </ul>
+</header>
+
+<h2 class="part">App（前台 Web 同一套 Flutter）</h2>
+<div class="row">
+  <div class="col">
+    <h2>① 會議記錄分頁：語言切換</h2>
+    <p class="why">發布後才出現（還沒發布不能翻）。最前面是正本（寫出語言），後面是各翻譯版，帶狀態點；最後「＋ 產生翻譯」（能編修的人才有）。切到翻譯版，上方一條藍色提示「AI 翻譯，以正本為準」，內容照正本同樣的段落排。</p>
+    <div class="phone">
+      <div class="bar">← 產品部週會</div>
+      <div class="tabs"><span>來源</span><span>逐字稿</span><span class="on">會議記錄</span><span>追蹤事項</span></div>
+      <div class="chips">
+        <span class="chip">正本・繁體中文</span>
+        <span class="chip on"><i class="dot ok"></i>English</span>
+        <span class="chip"><i class="dot run"></i>日本語</span>
+        <span class="chip add">＋ 產生翻譯</span>
+      </div>
+      <div class="banner info"><b>AI 翻譯，以正本為準</b>從第 2 版正本翻的・12/09 14:32<div class="acts"><a>修改</a><a>重新翻譯</a></div></div>
+      <div class="card"><h4>Purpose</h4><p>Confirm the demo schedule and the venue.</p></div>
+      <div class="card"><h4>Decisions</h4><ul><li>Demo moved to Thursday afternoon</li><li>Budget stays at NT$3M</li></ul></div>
+      <div class="card"><h4>Action items</h4><ul><li>Send the revised quote — 王冠宇, next Friday</li></ul></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>② 其他狀態的提示</h2>
+    <p class="why">同一個位置換顏色：翻譯中（黃，不能改，翻好自動換內容）、需要更新（黃，兩個按鈕讓人選重翻蓋掉或自己改）、失敗（紅，寫白話原因與重試）。有人改過的寫誰改的。</p>
+    <div class="phone">
+      <div class="bar">← 產品部週會</div>
+      <div class="chips"><span class="chip">正本・繁體中文</span><span class="chip on"><i class="dot run"></i>日本語</span></div>
+      <div class="banner warn"><b>翻譯中…</b>翻好會自動顯示；處理進度在「來源」分頁也看得到。</div>
+      <div class="chips"><span class="chip on"><i class="dot old"></i>English</span></div>
+      <div class="banner warn"><b>需要更新</b>這份由周杰改過，之後正本改到第 3 版。重新翻譯會蓋掉周杰改的內容。<div class="acts"><a>重新翻譯</a><a>自己改</a></div></div>
+      <div class="chips"><span class="chip on"><i class="dot ok"></i>English</span></div>
+      <div class="banner info"><b>AI 翻譯，以正本為準</b>周杰 12/09 15:10 改過<div class="acts"><a>修改</a></div></div>
+      <div class="chips"><span class="chip on"><i class="dot bad"></i>ไทย</span></div>
+      <div class="banner bad"><b>翻譯失敗</b>AI 服務暫時無法完成，請稍後再試。<div class="acts"><a>重新翻譯</a></div></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>③ 產生翻譯（可多選）</h2>
+    <p class="why">列出正本以外的 7 種語言，寫上目前狀態；會議類型設定自動翻的標「自動」。勾到「有人改過」的，按鈕下面多一行警告並送 <code>overwrite</code>。送出後馬上回到①，選的語言出現「翻譯中」。</p>
+    <div class="phone">
+      <div class="bar">← 產品部週會</div>
+      <div class="scrim"></div>
+      <div class="sheet">
+        <div class="grip"></div>
+        <h3>產生翻譯</h3>
+        <div class="sub">用正本第 2 版翻；可以選好幾種。</div>
+        <div class="opt on"><div class="c"></div><div>English</div><span class="tag edit">有人改過</span></div>
+        <div class="opt"><div class="c"></div><div>日本語</div><span class="tag">翻譯中</span></div>
+        <div class="opt on"><div class="c"></div><div>简体中文</div></div>
+        <div class="opt"><div class="c"></div><div>한국어</div><span class="tag ok">自動・翻好</span></div>
+        <div class="opt"><div class="c"></div><div>Tiếng Việt · ไทย · Bahasa Indonesia</div></div>
+        <div class="banner warn" style="margin:8px 20px 10px">English 有人改過，重新翻譯會蓋掉改過的內容。</div>
+        <div class="btn fill">翻譯 2 種語言</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col">
+    <h2>④ 修改翻譯版（對照著改）</h2>
+    <p class="why">手機上下對照：灰底是正本、下面是翻譯可以改。段落標題、決議、待辦、待確認事項、追蹤事項的標題與說明都能改；不能新增、刪除、換順序。存檔帶 <code>version</code>，被別人改過先存就提示重新載入。平板、網頁寬的時候左右對照（同管理後台⑧）。</p>
+    <div class="phone">
+      <div class="bar">✕ 修改 English<span style="margin-left:auto;color:var(--primary)">存檔</span></div>
+      <div class="banner info">只能改文字；段落與項目跟正本一樣。</div>
+      <div class="card"><h4>Purpose</h4>
+        <div class="src"><small>正本</small>確認展示時程與場地。</div>
+        <div class="ta">Confirm the demo schedule and the venue.</div>
+      </div>
+      <div class="card"><h4>Decisions・1</h4>
+        <div class="src"><small>正本</small>客戶展示改到週四下午。</div>
+        <div class="ta">Demo moved to Thursday afternoon.</div>
+      </div>
+      <div class="card"><h4>Action items・1</h4>
+        <div class="src"><small>正本</small>送出修正版報價單</div>
+        <div class="ta">Send the revised quote</div>
+        <div class="hint">主責人、期限照原文，不用翻。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>⑤ 處理進度多一步「翻譯會議記錄」</h2>
+    <p class="why">TAD-43／TAD-45 的進度卡：有翻譯工作才列這一步，帶「完成幾種／共幾種語言」。發布後才翻，所以多半是發布後進度卡又出現一下，只有這一步在跑。</p>
+    <div class="phone">
+      <div class="bar">← 產品部週會</div>
+      <div class="tabs"><span class="on">來源</span><span>逐字稿</span><span>會議記錄</span></div>
+      <div class="progress">
+        <div class="top"><span>處理進度</span><span>92%</span></div>
+        <div class="barline"><i></i></div>
+        <div style="font-size:13px;color:#3b4050">AI 正在翻譯會議記錄：完成 1／2 種語言</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px">預計 14:36 完成（約 2 分鐘）</div>
+        <div style="height:8px"></div>
+        <div class="st"><span>語音辨識</span><span>完成</span></div>
+        <div class="st"><span>AI 會議記錄</span><span>完成</span></div>
+        <div class="st"><span>產生文件</span><span>完成</span></div>
+        <div class="st"><span><b>翻譯會議記錄</b></span><span>進行中・1／2 種語言</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>⑥ 組織設定：會議類型、範本</h2>
+    <p class="why">會議類型多一欄「發布後自動翻譯成」（多選，可以不選）。會議記錄範本的每個段落標題下面「各語言標題（選填）」展開填，旁邊寫「不填就由 AI 翻譯」；填了的語言產文件時用這個標題。</p>
+    <div class="phone">
+      <div class="bar">← 會議類型：部門會議</div>
+      <div class="field"><label>發布後自動翻譯成</label>
+        <div class="input" style="gap:6px;flex-wrap:wrap;padding:8px 10px"><span class="chip on">English</span><span class="chip on">日本語</span><span class="chip">＋</span></div>
+        <div class="hint">會議記錄正本發布後，AI 自動翻成這些語言；跟正本同一種的不翻。不選就只有正本，要時再到會議記錄按「產生翻譯」。</div>
+      </div>
+      <div style="height:18px;border-bottom:8px solid #f1ede5;margin-top:12px"></div>
+      <div class="bar" style="font-size:15px">範本段落：會議目的</div>
+      <div class="field"><label>段落標題</label><div class="input">會議目的</div></div>
+      <div class="expand">▾ 各語言標題（選填）</div>
+      <div class="hint" style="margin:2px 16px 0">不填就由 AI 翻譯。產生英文、日文文件時用這裡的標題。</div>
+      <div class="langrow"><span>English</span><div class="input">Purpose</div></div>
+      <div class="langrow"><span>日本語</span><div class="input">会議の目的</div></div>
+      <div class="langrow"><span>简体中文</span><div class="input ph">（AI 翻譯）</div></div>
+      <div class="langrow"><span>한국어…</span><div class="input ph">（AI 翻譯）</div></div>
+    </div>
+  </div>
+</div>
+
+<h2 class="part">管理後台</h2>
+<div class="row">
+  <div class="col wide">
+    <h2>⑦⑧ 會議資料詳細：新頁籤「翻譯版」</h2>
+    <p class="why">放在「逐字稿」後面。上面語言切換（同 App①，狀態用小點）與「產生翻譯」（對話框同 App③，勾選清單）。內容左右對照：左邊正本、右邊翻譯，按「修改」右邊變成輸入框，一次存整份。提示條同 App②。</p>
+    <div class="win">
+      <div class="t">產品部週會 <span style="font-weight:400;color:#6b7280;font-size:13px">MT-202612-0042</span></div>
+      <div class="wtabs"><span>來源</span><span>逐字稿</span><span class="on">翻譯版</span><span>文件</span><span>授權</span><span>存取紀錄</span></div>
+      <div class="b">
+        <div class="seg">
+          <span class="s">正本・繁體中文</span><span class="s on"><i class="dot ok"></i>English</span><span class="s"><i class="dot run"></i>日本語 翻譯中</span>
+          <span style="margin-left:auto" class="wbtn p">產生翻譯</span>
+        </div>
+        <div class="wbanner info"><span><b>AI 翻譯，以正本為準</b>・從第 2 版正本翻的・12/09 14:32</span><span class="wbtn">修改</span></div>
+        <table class="cmp">
+          <tr><th>正本（繁體中文）</th><th>English</th></tr>
+          <tr><td class="k" colspan="2">會議目的</td></tr>
+          <tr><td>確認展示時程與場地。</td><td><div class="edit">Confirm the demo schedule and the venue.</div></td></tr>
+          <tr><td class="k" colspan="2">決議事項</td></tr>
+          <tr><td>客戶展示改到週四下午。</td><td><div class="edit">Demo moved to Thursday afternoon.</div></td></tr>
+          <tr><td class="k" colspan="2">追蹤事項 T-001</td></tr>
+          <tr><td>送出修正版報價單</td><td><div class="edit">Send the revised quote</div></td></tr>
+        </table>
+      </div>
+      <div class="foot2"><span>取消</span><span class="p">存檔</span></div>
+    </div>
+  </div>
+
+  <div class="col" style="width:560px">
+    <h2>⑨ 會議類型、範本（後台）</h2>
+    <p class="why">會議類型對話框多「發布後自動翻譯成」（多選）。會議記錄範本的段落列表每列多一個「各語言標題」按鈕，點開小對話框填 7 種語言（選填）。</p>
+    <div class="win narrow">
+      <div class="t">編輯會議類型</div>
+      <div class="b grid">
+        <div class="f"><label>名稱</label><div class="in">部門會議</div></div>
+        <div class="f"><label>預設辨識語言</label><div class="in">組織預設 ▾</div></div>
+        <div class="f full"><label>發布後自動翻譯成</label><div class="in"><span><span class="pill">English</span> <span class="pill">日本語</span></span>▾</div>
+          <small>會議記錄正本發布後，AI 自動翻成這些語言（跟正本同語言的不翻）。看不懂正本的人切到自己的語言看；輸出文件要不要另外產語言版在「文件設定 → 輸出組合」。</small></div>
+      </div>
+      <div class="foot2"><span>取消</span><span class="p">儲存</span></div>
+    </div>
+    <div style="height:16px"></div>
+    <div class="win narrow">
+      <div class="t">各語言標題：會議目的</div>
+      <div class="b grid">
+        <div class="f full"><small style="margin:0 0 4px">選填。不填就由 AI 翻譯；填了的語言產生文件時用這裡的標題。</small></div>
+        <div class="f"><label>English</label><div class="in">Purpose</div></div>
+        <div class="f"><label>日本語</label><div class="in">会議の目的</div></div>
+        <div class="f"><label>简体中文</label><div class="in ph">AI 翻譯</div></div>
+        <div class="f"><label>한국어</label><div class="in ph">AI 翻譯</div></div>
+      </div>
+      <div class="foot2"><span>取消</span><span class="p">確定</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col" style="width:560px">
+    <h2>⑩ 輸出組合：另外產生語言版（P3-37 的設定）</h2>
+    <p class="why">輸出組合編輯對話框「基本」頁籤多一欄。只對會議記錄、待辦清單有效（其他文件只有正本），旁邊說清楚；寄信時每個人收自己語言的那份。</p>
+    <div class="win narrow">
+      <div class="t">編輯輸出組合：部門會議</div>
+      <div class="b grid">
+        <div class="f full"><label>另外產生語言版</label><div class="in"><span><span class="pill">English</span> <span class="pill">日本語</span></span>▾</div>
+          <small>會議記錄、待辦清單除了正本，再各產一份這些語言的版本（等翻譯翻好才產，頁尾印「AI 翻譯，以正本為準」）。Email 寄給每個人自己語言的那份；看不懂的語言沒有就寄正本。</small></div>
+      </div>
+      <div class="foot2"><span>取消</span><span class="p">儲存</span></div>
+    </div>
+  </div>
+  <div class="col" style="width:560px">
+    <h2>⑪ 外部人員：語言（P3-37 的設定）</h2>
+    <p class="why">外部人員沒有帳號、沒有介面語言，新增、編輯對話框多一欄「收文件的語言」。不選＝收正本。列表多一欄語言（空的顯示「正本」）。</p>
+    <div class="win narrow">
+      <div class="t">編輯外部人員</div>
+      <div class="b grid">
+        <div class="f"><label>姓名</label><div class="in">Ms. Smith</div></div>
+        <div class="f"><label>Email</label><div class="in">smith@example.com</div></div>
+        <div class="f"><label>收文件的語言</label><div class="in">English ▾</div><small>會議文件有這個語言的翻譯版就寄那份；不選收正本。</small></div>
+      </div>
+      <div class="foot2"><span>取消</span><span class="p">儲存</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="note">自審（Claude）：① 語言用各自的寫法（English、日本語）而不是「英文」，看不懂中文的人也找得到自己的語言；正本那顆寫出是哪種語言。② 翻譯版不給「確認」按鈕，避免讓人以為要逐一審（§8.5 第 3 點）。③ 修改不讓增刪段落，所以對照式編輯比自由編輯器簡單也不會出錯。④ App 的翻譯版沒做左右對照（手機太窄），平板寬度改左右。⑤ 輸出組合、外部人員的語言放進這一票是因為 P3-37 只做了後端。</div>
+</body>
+</html>

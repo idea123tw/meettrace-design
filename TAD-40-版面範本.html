@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-40 版面範本：可以下載、教怎麼放標記</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --primary-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --warn-soft: #fef3c7; --danger: #dc2626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
+  a { color: var(--primary); text-decoration: none; }
+  .ext { font-size: 10px; margin-left: 2px; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ch h2 { font-size: 15px; margin: 0; }
+  .ch .acts { display: flex; gap: 8px; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.link { border: 0; background: none; color: var(--primary); padding: 0; height: auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .step { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fcfdfe; }
+  .step h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .step p { margin: 0 0 8px; font-size: 12.5px; color: #4b5563; line-height: 1.55; }
+  .word { font-family: Calibri, "Microsoft JhengHei", sans-serif; font-size: 12px; background: #fff; border: 1px dashed #c7cdd6; border-radius: 4px; padding: 6px 8px; line-height: 1.6; }
+  .word table { width: 100%; border-collapse: collapse; }
+  .word td { border: 1px solid #c7cdd6; padding: 1px 4px; height: auto; font-size: 11.5px; }
+  .word .hd td { background: #d9e2f3; font-weight: 600; }
+  code, .mk { font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 12px; background: var(--primary-soft); color: #0b4f8a; padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid #f0f1f3; height: 40px; vertical-align: middle; }
+  .tag { display: inline-flex; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-left: 4px; }
+  .tag.neutral { background: #eef2f7; color: #475569; }
+  .tag.info { background: var(--primary-soft); color: #0b4f8a; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .icons { color: #6b7280; letter-spacing: 10px; white-space: nowrap; }
+  .icons .new { color: var(--primary); font-weight: 700; }
+  .cc { font-family: Consolas, monospace; font-size: 12.5px; }
+  .note { margin-top: 12px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1118px; line-height: 1.6; }
+  .dlg { background: #fff; border-radius: 10px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; }
+  .dlg .h { padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; }
+  .dlg .b { padding: 16px 20px; font-size: 14px; }
+  .dlg .f { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: #fafbfc; border-radius: 0 0 10px 10px; }
+  .dlg .f .left { margin-right: auto; }
+  .row { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .fg label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: inline-flex; align-items: center; background: #fff; min-width: 120px; }
+  .picked { display: flex; gap: 12px; align-items: center; }
+  .thumb { width: 112px; height: 84px; border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: center; color: #2b579a; font-weight: 700; font-size: 12px; }
+  .add { width: 160px; height: 84px; border: 1px dashed #c7cdd6; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #6b7280; font-size: 13px; }
+  .add small { font-size: 11px; color: #9ca3af; }
+  .fphint { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+  .alert { border-radius: 6px; padding: 8px 12px; font-size: 13px; margin-bottom: 10px; display: flex; gap: 8px; }
+  .alert.ok { background: var(--ok-soft); color: #14532d; }
+  .alert.warn { background: var(--warn-soft); color: #78350f; }
+  .found { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .found h4 { margin: 0 0 8px; font-size: 13px; }
+  .found dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 13px; }
+  .found dt { color: var(--muted); }
+  .found dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mk.miss { background: #f3f4f6; color: #9ca3af; }
+  .side { display: flex; gap: 24px; align-items: flex-start; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>TAD-40 版面範本：可以下載、教怎麼放標記，跟「會議記錄範本」分清楚</h1>
+  <p>規格 §8A.6、§8.1。我們把這一頁頁籤改名為「版面範本」，管的是 Word、簡報、Excel 的外觀。會議設定裡的「會議記錄範本」管 AI 要寫哪幾段，兩頁各用一行說明互相連過去。</p>
+  <ul>
+    <li><b>下載</b>：每一列都可以下載範本檔，平台預設的也可以，下載後當起點來改；平台預設的也能預覽</li>
+    <li><b>教怎麼用公司的 Word 檔</b>：表格上方加一張「怎麼用公司的 Word 檔」卡片，用四格說明四種放法，旁邊放「下載範例檔」和「全部標記」兩個按鈕。全部標記改用對話框列出，資料從後端讀，免得這一頁拉得很長</li>
+    <li><b>上傳</b>：選檔的地方不再寫「加照片」，提示只講 DOCX／PPTX／XLSX。檢查完把找到的標記分成三類列出來，再給一顆「下載預覽」按鈕，用範例會議套進剛選的檔案，不必先存</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>① 文件設定 → 版面範本（1366 寬）</h2>
+  <p class="why">頁籤名稱和第一段說明直接寫明「這裡管外觀」，再附上會議記錄範本那一頁的連結（開新分頁）。說明卡用四格並排，每格一小段文字加一個 Word 樣子的小示意。這張卡要讓第一次來的人看得懂，所以不收合。表格的操作欄每一列都有下載；平台預設的那幾列只有預覽和下載。</p>
+  <div class="admin">
+    <div class="tabs"><span>輸出組合</span><span>文件種類</span><span class="on">版面範本</span><span>雲端硬碟</span></div>
+    <p class="hint">版面範本決定文件<b>長什麼樣</b>：公司的 Word 檔（頁首、標誌、字型）、簡報母片、Excel 表頭。沒上傳就用平台預設。AI 要寫哪幾段在 <a>會議設定 → 會議記錄範本<span class="ext">↗</span></a>。</p>
+
+    <div class="card pad">
+      <div class="ch">
+        <h2>怎麼用公司的 Word 檔</h2>
+        <div class="acts">
+          <button class="btn sm">⌗ 全部標記（16）</button>
+          <button class="btn sm">⤓ 下載範例檔</button>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>① 文字標記</h3>
+          <p>在 Word 任何地方打 <code>{{會議名稱}}</code>、<code>{{會議日期}}</code>，產出時換成這場會議的值。頁首頁尾、表格格子都可以。</p>
+          <div class="word">主旨：<span class="mk">{{會議名稱}}</span><br>日期：<span class="mk">{{會議日期}}</span>　地點：<span class="mk">{{地點}}</span></div>
+        </div>
+        <div class="step">
+          <h3>② 區塊標記</h3>
+          <p>一段只放一個段落標題，例如 <code>{{決議事項}}</code>，那一段就換成決議事項的內容。<code>{{內容}}</code> 放其餘全部。</p>
+          <div class="word"><b>貳、決議</b><br><span class="mk">{{決議事項}}</span><br><b>參、其他</b><br><span class="mk">{{內容}}</span></div>
+        </div>
+        <div class="step">
+          <h3>③ 表格重複列</h3>
+          <p>表格的一列放 <code>{{事項}}</code>、<code>{{主責人}}</code>、<code>{{期限}}</code>，產出時有幾件待辦就長出幾列。</p>
+          <div class="word"><table><tr class="hd"><td>事項</td><td>主責人</td><td>期限</td></tr><tr><td><span class="mk">{{事項}}</span></td><td><span class="mk">{{主責人}}</span></td><td><span class="mk">{{期限}}</span></td></tr></table></div>
+        </div>
+        <div class="step">
+          <h3>④ 只要公司的版面</h3>
+          <p>頁首、頁尾、標誌、字型照你的 Word 檔，內文打一段 <code>{{內容}}</code>，整份會議內容就接在那裡。</p>
+          <div class="word"><span style="color:#888">［公司標誌］　某某股份有限公司</span><br><span class="mk">{{內容}}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="dt">
+        <thead><tr><th>範本名稱</th><th>格式</th><th>文件種類</th><th>版本</th><th>狀態</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr><td>公司會議記錄 <span class="tag info">預設</span></td><td class="cc">DOCX</td><td>會議記錄</td><td class="cc">v3</td><td><span class="tag ok">啟用</span></td><td class="icons">👁 <span class="new">⤓</span> ⤒ ⟲ ★ ⊘</td></tr>
+          <tr><td>董事會簡報</td><td class="cc">PPTX</td><td>報告簡報</td><td class="cc">v1</td><td><span class="tag ok">啟用</span></td><td class="icons">👁 <span class="new">⤓</span> ⤒ ⟲ ☆ ⊘</td></tr>
+          <tr><td>會議記錄（平台預設） <span class="tag neutral">平台預設</span></td><td class="cc">DOCX</td><td>會議記錄</td><td class="cc">v1</td><td><span class="tag ok">啟用</span></td><td class="icons"><span class="new">👁 ⤓</span></td></tr>
+          <tr><td>待辦清單（平台預設） <span class="tag neutral">平台預設</span></td><td class="cc">XLSX</td><td>待辦清單</td><td class="cc">v1</td><td><span class="tag ok">啟用</span></td><td class="icons"><span class="new">👁 ⤓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">藍字是這次新加的操作：所有列都多了「下載範本檔」，平台預設那幾列多了預覽和下載。原本的預覽、上傳新版本、版本紀錄、設成預設、停用都保留。</div>
+</section>
+
+<section class="board">
+  <h2>② 全部標記（對話框，modal-lg）</h2>
+  <p class="why">標記清單由後端的 <code>GET /doc-templates/markers</code> 提供：文字標記、會議記錄的段落標題、表格重複列可以用的欄名。每個標記旁有複製鈕，點一下就能貼進 Word。</p>
+  <div class="dlg" style="width:640px">
+    <div class="h"><span>全部標記</span><span>✕</span></div>
+    <div class="b">
+      <table class="dt">
+        <thead><tr><th>標記</th><th>換成什麼</th></tr></thead>
+        <tbody>
+          <tr><td colspan="2" style="background:#fafbfc;color:var(--muted);font-size:12.5px;height:28px">文字標記：任何地方都能放</td></tr>
+          <tr><td><span class="mk">{{會議名稱}}</span> ⧉</td><td>會議名稱</td></tr>
+          <tr><td><span class="mk">{{會議日期}}</span> ⧉</td><td>會議日期（YYYY-MM-DD）</td></tr>
+          <tr><td><span class="mk">{{參與人}}</span> ⧉</td><td>參與人（以頓號分隔）</td></tr>
+          <tr><td colspan="2" style="background:#fafbfc;color:var(--muted);font-size:12.5px;height:28px">區塊標記：單獨一段</td></tr>
+          <tr><td><span class="mk">{{內容}}</span> ⧉</td><td>其他標記沒放到的全部內容</td></tr>
+          <tr><td><span class="mk">{{決議事項}}</span> <span class="mk">{{待辦事項}}</span> …</td><td>會議記錄裡同名段落的內容（段落標題見會議記錄範本）</td></tr>
+          <tr><td colspan="2" style="background:#fafbfc;color:var(--muted);font-size:12.5px;height:28px">表格重複列：放在表格的同一列</td></tr>
+          <tr><td>會議記錄 <span class="mk">{{事項}}</span> <span class="mk">{{主責人}}</span> <span class="mk">{{期限}}</span></td><td>決議、待辦一件一列</td></tr>
+          <tr><td>待辦清單 <span class="mk">{{事項}}</span> <span class="mk">{{類型}}</span> …</td><td>待辦一件一列（<code>{{事項}}</code> 一定要有）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="f"><button class="btn">關閉</button></div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>③ 上傳範本：檢查完看得到標記和預覽（modal-lg）</h2>
+  <p class="why">選檔區不再寫「加照片」和「拍照」，換成檔案圖示，文字寫「選擇範本檔」，下方提示「只收 DOCX、PPTX、XLSX，最多 20MB」。檢查通過後，用一張小卡把找到的標記分成三類列出，提醒照舊放在下方。卡片右下角的「下載預覽」會呼叫 <code>POST /doc-templates/preview-upload</code>，用範例會議套進剛選的檔案，不存檔。</p>
+  <div class="side">
+    <div class="dlg" style="width:640px">
+      <div class="h"><span>上傳版面範本</span><span>✕</span></div>
+      <div class="b">
+        <div class="row">
+          <div class="fg" style="flex:1"><label>範本名稱 *</label><div class="in" style="width:100%">公司會議記錄</div></div>
+          <div class="fg"><label>格式</label><div class="in">DOCX ▾</div></div>
+          <div class="fg"><label>文件種類</label><div class="in">會議記錄 ▾</div></div>
+        </div>
+        <div class="picked"><div class="thumb">DOCX<br>公司會議記錄.docx</div></div>
+        <p class="fphint">只收 DOCX、PPTX、XLSX，最多 20MB。</p>
+        <div class="alert ok">✓ 檢查通過，可以上傳。</div>
+        <div class="found">
+          <h4>範本裡找到的標記</h4>
+          <dl>
+            <dt>文字標記</dt><dd><span class="mk">{{會議名稱}}</span><span class="mk">{{會議日期}}</span><span class="mk">{{地點}}</span><span class="mk">{{主席}}</span></dd>
+            <dt>區塊標記</dt><dd><span class="mk">{{決議事項}}</span><span class="mk">{{內容}}</span></dd>
+            <dt>表格重複列</dt><dd><span class="mk">{{事項}}</span><span class="mk">{{主責人}}</span><span class="mk">{{期限}}</span></dd>
+          </dl>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <span style="font-size:12.5px;color:var(--muted)">用範例會議（產品部週會）套進這份檔案，看看排起來的樣子</span>
+            <button class="btn sm">⤓ 下載預覽</button>
+          </div>
+        </div>
+      </div>
+      <div class="f"><button class="btn">取消</button><button class="btn primary">上傳範本</button></div>
+    </div>
+    <div class="dlg" style="width:420px">
+      <div class="h"><span>（沒過的時候）</span><span>✕</span></div>
+      <div class="b">
+        <div class="alert" style="background:#fee2e2;color:#7f1d1d">✕ 範本還不能用，請修正後再上傳：<br>認不得的標記：{{會議名子}}（段落中間只能放會議名稱、日期這類文字標記）</div>
+        <p style="font-size:13px;color:var(--muted);margin:0">沒過的時候不顯示「下載預覽」：產出時會原樣印出那些字，先修好再看。旁邊附一個「全部標記」連結，可以對照正確的寫法。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>④ 會議設定 → 會議記錄範本：說明連回來</h2>
+  <p class="why">原本那一行說明的最後，補一句連到「文件設定 → 版面範本」（開新分頁）。</p>
+  <div class="admin" style="width:900px">
+    <div class="tabs"><span>會議類型</span><span class="on">會議記錄範本</span><span>行事曆</span></div>
+    <div class="card pad"><p class="hint" style="margin:0">範本決定 AI 草稿要寫哪幾段、照什麼順序；…已建立的會議照用當時的版本。Word、簡報長什麼樣（公司抬頭、字型）在 <a>文件設定 → 版面範本<span class="ext">↗</span></a>。</p></div>
+  </div>
+  <div class="note">自我檢查：1366 寬下四格說明不換成兩列（每格約 250px），示意圖不超過 4 行。說明卡本身約 230px 高，表格不會被擠出第一屏。</div>
+</section>
+</body>
+</html>

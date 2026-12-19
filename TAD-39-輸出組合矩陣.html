@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-39 輸出組合改成一張表</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --primary-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --warn-soft: #fef3c7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .hint { font-size: 13px; color: var(--muted); margin: 0 0 12px; line-height: 1.6; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  .ch { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); min-height: 52px; }
+  .ch h2 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .dirty { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #7c4a03; }
+  .dirty .dot { width: 8px; height: 8px; border-radius: 50%; background: #d97706; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 10px; background: #fafbfc; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 6px 10px; border-bottom: 1px solid #f0f1f3; height: 44px; vertical-align: middle; }
+  tr.group td { background: #fafbfc; color: var(--muted); font-size: 12.5px; height: 30px; font-weight: 600; }
+  tr.changed td:first-child { box-shadow: inset 3px 0 0 #d97706; }
+  .name { font-weight: 500; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; border: 1px solid #d1d5db; color: #6b7280; background: #fff; margin-right: 4px; letter-spacing: .02em; }
+  .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .dest { color: #4b5563; letter-spacing: 6px; white-space: nowrap; }
+  .dest i { font-style: normal; }
+  .tag { display: inline-flex; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .tag.neutral { background: #eef2f7; color: #475569; }
+  .tag.warn { background: var(--warn-soft); color: #92400e; }
+  .icons { color: #9ca3af; letter-spacing: 10px; white-space: nowrap; }
+  .q { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #9ca3af; font-size: 10px; color: #6b7280; margin-left: 4px; }
+  .note { margin-top: 12px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1118px; line-height: 1.6; }
+  /* 對話框 */
+  .dlg { width: 800px; background: #fff; border-radius: 10px; border: 1px solid #d1d5db; box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; flex-direction: column; }
+  .dlg .h { padding: 14px 20px; border-bottom: 1px solid var(--line); font-weight: 600; display: flex; justify-content: space-between; }
+  .dlg .t { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  .dlg .t span { padding: 8px 12px; color: #4b5563; font-size: 14px; }
+  .dlg .t span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .dlg .b { padding: 16px 20px; min-height: 360px; font-size: 14px; }
+  .dlg .f { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; background: #fafbfc; border-radius: 0 0 10px 10px; }
+  .row { display: flex; gap: 16px; margin-bottom: 14px; align-items: flex-end; flex-wrap: wrap; }
+  .fg label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: inline-flex; align-items: center; background: #fff; min-width: 120px; }
+  .tg { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; }
+  .tg .sw { width: 34px; height: 18px; border-radius: 9px; background: var(--primary); position: relative; }
+  .tg .sw.off { background: #d1d5db; }
+  .tg .sw::after { content: ""; position: absolute; top: 2px; left: 18px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .tg .sw.off::after { left: 2px; }
+  .mini th, .mini td { font-size: 13px; height: 38px; }
+  .alert { background: var(--primary-soft); color: #0b4a85; border-radius: 6px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.6; }
+  .cb { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; font-size: 13px; }
+  .cb b { width: 14px; height: 14px; border: 1px solid #9ca3af; border-radius: 3px; display: inline-block; }
+  .cb b.on { background: var(--primary); border-color: var(--primary); }
+  .boards { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+</style>
+</head>
+<body>
+<div style="margin:20px 32px 0;padding:12px 16px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:14px;line-height:1.7;color:#78350f;max-width:1118px"><b>⚠ 12/19 更新：主畫面已由 FBK-57 改成條列。</b>下面的矩陣（會議類型 × 文件種類、格子切格式、先改再一起存）不再是主畫面：使用者覺得欄位太多。現在一種會議一列、六欄，寄 Email、使用中直接在列表改，以 <code>FBK-57-輸出組合條列.html</code> 為準；三個頁籤的編輯對話框照舊。</div>
+<header class="doc">
+  <h1>TAD-39 輸出組合改成一張表：每種會議要產哪些文件一眼看完</h1>
+  <p>現況：一列一個組合，9 組都叫「預設輸出」；要比較各會議類型產哪些文件得一組一組點開；編輯對話框每份文件一張卡片，很長。這版：</p>
+  <ul>
+    <li><b>主畫面是矩陣</b>：列＝會議類型（每種一列，沒有組合的也列，格子都是空的），再來「會議系列的例外」，最後「其他會議」（不分類型的預設）；欄＝文件種類（啟用中的，照排序）。</li>
+    <li><b>格子</b>：這種文件可以輸出的格式各一顆小籤，亮的就是會產出（同一種文件可以產兩種格式，例如會議記錄 DOCX＋PDF）。點一下切換。</li>
+    <li><b>先改再一起存</b>：點了只改畫面，改過的列左邊一條橘線；卡片標題列出現「N 列還沒儲存［復原］［儲存］」，一次存整張表（新的批次 API，同一個交易）。換頁前會問。</li>
+    <li>沒有組合的會議類型點了第一顆就新建一組（名稱＝會議類型名稱、設為這種會議的預設）；一列全部取消＝刪掉那一組（那種會議改成不自動產出）。</li>
+    <li><b>名稱</b>：主要顯示會議類型名稱；組合自己取了名字才在下面小字顯示（「預設輸出」與會議類型同名的不顯示）。</li>
+    <li><b>送到哪裡</b>：每列一欄小圖示（文件區、Email、Google 雲端硬碟、OneDrive／SharePoint），欄頭小問號說明機密等級的限制。新加的格式沿用那一列原本的發送位置。</li>
+    <li><b>編輯對話框</b>改成三個頁籤：產出文件（名稱、會議類型、預設、啟用、每份文件的種類／格式／範本一行一份）／送到哪裡（Email 收件對象、雲端硬碟、Email 附檔，機密等級限制寫在上面）／檔名。800 寬、高度固定（modal-tabbed），1366×768 不捲。</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>A. 主畫面：矩陣（改了兩列還沒儲存）</h2>
+  <p class="why">表格在卡片裡，文件種類多（自訂種類）時表格橫向捲動，第一欄不動。表頭「送到哪裡」的問號說明機密等級的限制。</p>
+  <div class="admin">
+    <div class="tabs"><span class="on">輸出組合</span><span>文件種類</span><span>文件範本</span><span>雲端硬碟</span></div>
+    <p class="hint">每種會議發布後要產出哪些文件、送到哪裡。點格子裡的格式切換要不要產出，改完按「儲存」。…（TAD-37 的說明行）</p>
+    <div class="card">
+      <div class="ch"><h2>每種會議產出的文件</h2>
+        <div class="dirty"><span class="dot"></span>2 列還沒儲存 <span class="btn sm">復原</span><span class="btn sm primary">儲存</span></div></div>
+      <table>
+        <thead><tr><th style="width:190px">會議</th><th>會議記錄</th><th>摘要重點</th><th>待辦清單</th><th>報告簡報</th><th>逐字稿</th><th>送到哪裡<span class="q">?</span></th><th>操作</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="8">會議類型</td></tr>
+          <tr><td class="name">部門會議</td><td><span class="chip on">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip on">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i title="文件區">🗂</i><i title="Email">✉</i></td><td class="icons">✎🗑</td></tr>
+          <tr class="changed"><td class="name">主管會議</td><td><span class="chip on">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip on">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip on">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i>🗂</i><i>✉</i><i>☁</i></td><td class="icons">✎🗑</td></tr>
+          <tr><td class="name">董事會／股東會<div class="sub">董事會正式版</div></td><td><span class="chip on">DOCX</span><span class="chip on">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i>🗂</i></td><td class="icons">✎🗑</td></tr>
+          <tr class="changed"><td class="name">教育訓練<div class="sub">還沒有組合：點格式就新增</div></td><td><span class="chip on">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i>🗂</i></td><td class="icons"></td></tr>
+          <tr><td class="name">專案會議 <span class="tag neutral">停用</span></td><td><span class="chip on">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip on">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i>🗂</i></td><td class="icons">✎🗑</td></tr>
+          <tr class="group"><td colspan="8">會議系列的例外（系列有自己的組合時優先）</td></tr>
+          <tr><td class="name">業務部週會<div class="sub">系列・週會精簡版</div></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip on">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"><i>🗂</i><i>✉</i></td><td class="icons">✎🗑</td></tr>
+          <tr class="group"><td colspan="8">其他</td></tr>
+          <tr><td class="name">其他會議<div class="sub">沒有類型、類型沒設組合的</div></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">XLSX</span><span class="chip">DOCX</span><span class="chip">PDF</span></td><td><span class="chip">PPTX</span><span class="chip">PDF</span></td><td><span class="chip">DOCX</span><span class="chip">TXT</span><span class="chip">PDF</span></td><td class="dest"></td><td class="icons"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">自審：5 種文件、每格最多 3 顆小籤，1366 寬（內容約 1100）放得下；自訂種類多了就橫向捲。<br>
+    同一種會議類型掛了好幾組（只有一組是預設）：預設那組是主列，其他的放在「其他」群組、標「不會自動套用」，免得藏起來找不到。<br>
+    矩陣只換「產出哪些格式」；範本、發送位置、檔名在編輯對話框。新增的格式：範本用預設、發送位置照那一列第一份文件的。</div>
+</section>
+
+<section class="board">
+  <h2>B. 編輯對話框（三個頁籤，modal-xl 800 寬、高度固定）</h2>
+  <div class="boards">
+    <div class="dlg"><div class="h">編輯「主管會議」<span>✕</span></div>
+      <div class="t"><span class="on">產出文件</span><span>送到哪裡</span><span>檔名</span></div>
+      <div class="b">
+        <div class="row"><div class="fg"><label>名稱 *</label><span class="in" style="width:260px">主管會議</span></div><div class="fg"><label>會議類型</label><span class="in">主管會議 ▾</span></div></div>
+        <div class="row"><span class="tg"><span class="sw"></span>這種會議的預設</span><span class="tg"><span class="sw"></span>啟用</span></div>
+        <table class="mini"><thead><tr><th>文件種類</th><th>格式</th><th>範本</th><th></th></tr></thead>
+          <tbody><tr><td>會議記錄</td><td>DOCX ▾</td><td>預設範本 ▾</td><td class="icons">🗑</td></tr>
+            <tr><td>待辦清單</td><td>XLSX ▾</td><td>預設範本 ▾</td><td class="icons">🗑</td></tr>
+            <tr><td>報告簡報</td><td>PPTX ▾</td><td>公司簡報母片 v2 ▾</td><td class="icons">🗑</td></tr></tbody></table>
+        <div style="margin-top:10px"><span class="btn sm">＋ 新增文件</span></div>
+      </div>
+      <div class="f"><span class="btn">取消</span><span class="btn primary">儲存</span></div></div>
+
+    <div class="dlg"><div class="h">編輯「主管會議」<span>✕</span></div>
+      <div class="t"><span>產出文件</span><span class="on">送到哪裡</span><span>檔名</span></div>
+      <div class="b">
+        <div class="alert">🔒 一律放在文件區。內部機密的會議 Email 只附連結、雲端硬碟要在「雲端硬碟」頁籤另外開啟；限指定人員的會議只放文件區。</div>
+        <div class="row"><span class="tg"><span class="sw off"></span>Email 附上檔案（關閉時只附下載連結）</span></div>
+        <table class="mini"><thead><tr><th>文件</th><th>Email 寄給</th><th>雲端硬碟</th></tr></thead>
+          <tbody><tr><td>會議記錄 DOCX</td><td><span class="cb"><b class="on"></b>參與人</span><span class="cb"><b></b>主席</span><span class="cb"><b></b>單位主管</span></td><td><span class="cb"><b class="on"></b>OneDrive：會議文件</span></td></tr>
+            <tr><td>待辦清單 XLSX</td><td><span class="cb"><b class="on"></b>參與人</span><span class="cb"><b></b>主席</span><span class="cb"><b></b>單位主管</span></td><td><span class="cb"><b></b>OneDrive：會議文件</span></td></tr>
+            <tr><td>報告簡報 PPTX</td><td><span class="cb"><b></b>參與人</span><span class="cb"><b></b>主席</span><span class="cb"><b class="on"></b>單位主管</span></td><td><span class="cb"><b></b>OneDrive：會議文件</span></td></tr></tbody></table>
+        <p class="hint" style="margin-top:8px">收件對象完整五種（參與人、主席、記錄人、單位主管、外部參與人）；勾了雲端硬碟才出現「改版時另存／覆蓋」與「轉成 Google 文件」。</p>
+      </div>
+      <div class="f"><span class="btn">取消</span><span class="btn primary">儲存</span></div></div>
+  </div>
+</section>
+</body>
+</html>

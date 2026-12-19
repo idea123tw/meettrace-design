@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-07、FBK-08 後台逐字稿校正</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#e6f2fa; --warn:#92400e; --warn-soft:#fef3c7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; }
+  header.doc p, header.doc li { color:var(--muted); max-width:1100px; line-height:1.6; }
+  section { padding:8px 40px 20px; } section h2 { font-size:18px; margin:14px 0 4px; }
+  .why { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  .ch { display:flex; justify-content:space-between; padding:14px 20px; } .ch b { font-size:15px; }
+  .bar { display:flex; align-items:center; gap:12px; padding:10px 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#fff; box-shadow:0 2px 6px rgba(15,23,42,.06); }
+  .b { height:28px; min-width:28px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #d1d5db; border-radius:6px; padding:0 8px; font-size:13px; background:#fff; white-space:nowrap; }
+  .p { width:34px; height:34px; border-radius:50%; background:var(--primary); color:#fff; border:0; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .t { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; white-space:nowrap; }
+  .tr { flex:1; height:4px; background:#e5e7eb; border-radius:2px; position:relative; } .tr i { position:absolute; inset:0 62% 0 0; background:var(--primary); border-radius:2px; } .tr u { position:absolute; left:38%; top:-5px; width:14px; height:14px; border-radius:50%; background:var(--primary); margin-left:-7px; }
+  .chk { display:inline-flex; gap:6px; align-items:center; font-size:13px; white-space:nowrap; } .chk i { width:16px; height:16px; border-radius:4px; background:var(--primary); color:#fff; font-size:11px; display:inline-flex; align-items:center; justify-content:center; font-style:normal; }
+  .r { display:grid; grid-template-columns:72px 120px 1fr; gap:12px; padding:10px 20px; line-height:1.7; border-left:3px solid transparent; }
+  .r .tm { color:var(--primary); font-variant-numeric:tabular-nums; font-size:13px; } .r .sp { color:var(--muted); font-size:13px; }
+  .r.on { background:var(--soft); border-left-color:var(--primary); font-weight:600; } .r.on .sp { color:var(--primary); }
+  .w { background:var(--warn-soft); color:var(--warn); border-radius:10px; padding:1px 8px; font-size:12px; font-weight:400; margin-left:8px; }
+  .mid { border-top:1px dashed #94a3b8; position:relative; height:0; } .mid span { position:absolute; right:8px; top:-9px; background:#fff; color:#64748b; font-size:11px; padding:0 6px; }
+  .back { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .btn { height:28px; display:inline-flex; align-items:center; border:1px solid #d1d5db; border-radius:6px; padding:0 10px; font-size:13px; background:#fff; white-space:nowrap; gap:6px; }
+  .pri { background:var(--primary); color:#fff; border-color:var(--primary); } .off { opacity:.45; } .ed { grid-column:1 / -1; background:#f8fafc; border:1px solid var(--primary); border-radius:10px; padding:14px 16px; display:grid; gap:10px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; } .sel,.ta { border:1px solid #d1d5db; border-radius:6px; background:#fff; padding:6px 10px; } .ta { line-height:1.7; } .ta em { border-left:2px solid var(--primary); margin:0 1px; }
+  .old { color:var(--muted); font-size:13px; } .ok { background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:10px 14px; margin:0 20px 12px; display:flex; gap:10px; align-items:center; } .sp2 { flex:1; } .n { background:#f3f4f6; color:#4b5563; border-radius:10px; padding:1px 8px; font-size:12px; margin-left:8px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-07、FBK-08 後台逐字稿校正：點一句就改</h1>
+  <p>示範科技回報 0018、0017：後台的逐字稿只能看；詞庫只能一筆一筆新增。改成按「編輯」後點哪一句改哪一句，改完順手加進詞庫。</p>
+  <ul>
+    <li>按「編輯」才能改，平常點一句是播放；編輯時點時間還是播放</li>
+    <li>沒有編輯權限、會議已發布：沒有「編輯」</li>
+    <li>說話者對應：整份的「說話者 1」一次換成某個人</li>
+  </ul>
+</header>
+<section>
+  <h2>1｜編輯中，點開一句</h2>
+  <p class="why">就地展開，上下文都還看得到。拆開的位置就是游標的位置；不是同一位說話者的不能合併。</p>
+  <div class="card">
+    <div class="ch"><b>逐字稿</b><span class="row"><span class="chk">只看待確認（12）</span><span class="btn">說話者對應</span><span class="btn pri">完成</span></span></div>
+    <div class="r"><span class="tm">27:02</span><span class="sp">說話者 1</span><span>那我們先把上個月的客訴看完，再談人力。<span class="n">已修改</span></span></div>
+    <div class="r"><div class="ed">
+      <div class="row"><span class="tm">27:08</span><span class="sel">說話者 2 ▾</span><span class="btn">▶ 播這句</span><span class="sp2"></span><span class="btn">✓ 標示已確認</span></div>
+      <div class="ta">客訴這邊總共七件，其中四件是同一個案場。<em></em>主要是夜班交接沒有寫紀錄。</div>
+      <div class="old">原本辨識：客訴這邊總共七見，其中四見是同一個按場。主要是夜班交接沒有寫紀錄。</div>
+      <div class="row"><span class="btn">從游標處拆成兩段</span><span class="btn off">跟上一段合併</span><span class="btn">跟下一段合併</span><span class="sp2"></span><span class="btn">取消</span><span class="btn pri">儲存</span></div>
+    </div></div>
+    <div class="r"><span class="tm">27:21</span><span class="sp">說話者 2</span><span>那交接表要改成一定要簽名才能下班。</span></div>
+  </div>
+</section>
+<section>
+  <h2>2｜改完，順手加進詞庫（FBK-08）</h2>
+  <p class="why">只改了一小段字才問。按一下就加，下次辨識就會寫對；不想加就關掉。也可以先選一段字再按「加進詞庫」。</p>
+  <div class="card">
+    <div class="ch"><b>逐字稿</b><span class="row"><span class="btn">說話者對應</span><span class="btn pri">完成</span></span></div>
+    <div class="r"><span class="tm">27:08</span><span class="sp">說話者 2</span><span>範例電子那邊說變壓器下週會到。<span class="n">已修改</span></span></div>
+    <div class="ok"><span>加進詞庫？「<b>範例電子</b>」常被聽成「花城」</span><span class="sp2"></span><span class="sel">客戶名稱 ▾</span><span class="btn pri">加進詞庫</span><span class="btn">不用</span></div>
+    <div class="r"><span class="tm">27:21</span><span class="sp">說話者 1</span><span>好，那驗收往後排三天。</span></div>
+  </div>
+</section>
+<section>
+  <h2>3｜說話者對應</h2>
+  <p class="why">選一個人，這位說話者的每一段一次換過去。AI 的建議要按「套用」才算數。</p>
+  <div class="card" style="width:640px">
+    <div class="ch"><b>說話者對應</b><span>✕</span></div>
+    <div class="r" style="grid-template-columns:1fr 1fr"><span><b>說話者 1</b><br><span class="old">212 段，第一次 0:03</span></span><span><span class="sel">王經理 ▾</span></span></div>
+    <div class="r" style="grid-template-columns:1fr 1fr"><span><b>說話者 2</b><br><span class="old">148 段，第一次 0:21</span></span><span><span class="sel">還沒指定 ▾</span><br><span class="old">AI 建議：陳工程師（82%）</span> <span class="btn">套用</span></span></div>
+  </div>
+</section>
+</body>
+</html>

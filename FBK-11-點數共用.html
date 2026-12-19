@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-11 AI 點數：個人額度或組織共用</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:20px; }
+  .card h2 { font-size:15px; margin:0 0 4px; } .hint { font-size:13px; margin:0 0 16px; }
+  .modes { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .mode { border:1px solid var(--line); border-radius:8px; padding:16px; display:flex; flex-direction:column; gap:8px; font-size:14px; }
+  .mode.on { border-color:var(--primary); background:var(--soft); }
+  .mode .t { display:flex; align-items:center; gap:8px; font-weight:600; } .mode .t .tag { margin-left:auto; font-weight:400; font-size:12px; background:#dbeafe; color:#1e40af; border-radius:4px; padding:2px 8px; }
+  .mode ul { margin:0; padding-left:18px; color:var(--muted); font-size:13px; line-height:1.8; } .mode .d { color:var(--muted); font-size:13px; }
+  .btn { display:inline-block; padding:6px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; font-size:13px; } .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .pool { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:20px; font-size:13px; } .pool .top { display:flex; justify-content:space-between; }
+  .bar { height:8px; background:#e5e7eb; border-radius:6px; margin:6px 0 4px; } .bar i { display:block; height:100%; background:var(--primary); border-radius:6px; } small { color:var(--muted); }
+  .row { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; }
+  .dlg { width:420px; background:#fff; border-radius:12px; border:1px solid var(--line); font-size:14px; } .dlg .h { padding:14px 20px; border-bottom:1px solid var(--line); font-weight:600; } .dlg .b { padding:16px 20px; line-height:1.7; } .dlg .f { padding:12px 20px; border-top:1px solid var(--line); text-align:right; }
+  .dlg ul { margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:13px; }
+  .panel { width:340px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13px; } .panel h3 { margin:0 0 4px; font-size:14px; } .layer { margin-top:12px; } .layer .top { display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FBK-11 AI 點數：每個人各自的額度，或整個組織共用</h1>
+  <p>示範科技回報 0005，12/17 決定組織二選一，預設維持每個人各自的額度。放在後台「方案與用量」，組織管理員（<b>ai_points:manage</b>）能改；看得到這頁的人都看得到現在是哪一種。</p>
+</header>
+<section>
+  <h2 class="s">1｜「方案與用量」多一張卡（現在是每個人各自的額度）</h2>
+  <p>兩種並排，現在用的那一種藍框加「使用中」；另一種有「改成這個」。數字是平台給這家的上限。</p>
+  <div class="card">
+    <h2>AI 點數怎麼算</h2>
+    <p class="hint">只有用平台方的 AI 服務才扣點；組織用自己的金鑰不扣。</p>
+    <div class="modes">
+      <div class="mode on"><div class="t">👤 每個人各自的額度 <span class="tag">使用中</span></div><div class="d">一個人用完不影響別人。</div><ul><li>每個人每 5 小時 1,000 點</li><li>每個人每週 5,000 點</li><li>整個組織每週最多 20,000 點</li></ul></div>
+      <div class="mode"><div class="t">👥 整個組織共用</div><div class="d">大家用同一池，用得多的人不會先被卡住；用完時所有人一起等。</div><ul><li>整個組織每 5 小時 4,000 點</li><li>整個組織每週 20,000 點</li></ul><div><span class="btn">改成這個</span></div></div>
+    </div>
+  </div>
+  <h2 class="s">2｜共用時：卡片下面多兩條，看整個組織用了多少</h2>
+  <div class="card">
+    <h2>AI 點數怎麼算</h2>
+    <div class="pool">
+      <div><div class="top"><span>組織每 5 小時</span><b>剩 2,700／4,000</b></div><div class="bar"><i style="width:32%"></i></div><small>2 小時 15 分後重置（14:30）</small></div>
+      <div><div class="top"><span>組織本週</span><b>剩 14,700／20,000</b></div><div class="bar"><i style="width:27%"></i></div><small>12/22（一）08:00 重置</small></div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="s">3｜切換前說清楚影響；切換後頁首的點數小卡跟著變</h2>
+  <div class="row">
+    <div class="dlg"><div class="h">改成整個組織共用</div><div class="b">之後大家扣同一池點數：每 5 小時 4,000 點、每週 20,000 點。<ul><li>馬上生效；正在處理的會議照樣做完</li><li>因為點數不夠在等的工作，會馬上再試一次</li><li>本週已經用掉的照樣算進組織每週總額</li><li>誰用了多少照樣有紀錄，隨時可以改回來</li></ul></div><div class="f"><span class="btn">取消</span> <span class="btn p">改成共用</span></div></div>
+    <div class="panel"><h3>AI 點數</h3><small>整個組織共用</small>
+      <div class="layer"><div class="top"><span>組織每 5 小時</span><b>剩 2,700／4,000</b></div><div class="bar"><i style="width:32%"></i></div><small>2 小時 15 分後重置（14:30）</small></div>
+      <div class="layer"><div class="top"><span>組織本週</span><b>剩 14,700／20,000</b></div><div class="bar"><i style="width:27%"></i></div><small>12/22（一）08:00 重置</small></div>
+    </div>
+  </div>
+  <p style="margin-top:14px">一起改的：重新處理、重新產生的確認框寫「扣組織共用的點數」「組織還有 2,700 點」；AI 用量的成員表拿掉「5 小時剩、本週剩、用完次數」三欄（共用時沒有個人額度）。App 的「AI 點數」頁照同樣的兩層顯示；切換只在後台。平台方「AI 點數」多一個「整個組織每 5 小時」的預設與個別組織上限。</p>
+</section>
+</body>
+</html>

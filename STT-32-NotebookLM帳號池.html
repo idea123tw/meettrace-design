@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜STT-32 NotebookLM 帳號池：放好幾個 Google 帳號輪流用</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --danger: #dc2626; --danger-soft: #fee2e2; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .admin { width: 1118px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px 24px; font-size: 14px; }
+  .ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .ph h1 { font-size: 20px; margin: 0; } .ph .sub { color: var(--muted); font-size: 13px; margin-left: 8px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .tabs span { padding: 8px 12px; color: #4b5563; } .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 16px; }
+  .card.pad { padding: 16px 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .ch h2, .ch h3 { font-size: 15px; margin: 0; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; } .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  table.dt { width: 100%; border-collapse: collapse; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); height: 40px; }
+  .grip { color: #9ca3af; cursor: grab; width: 28px; } .num { color: var(--muted); width: 28px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .warn { background: var(--warn-soft); color: var(--warn); } .bad { background: var(--danger-soft); color: var(--danger); } .neutral { background: #f3f4f6; color: #4b5563; } .info { background: var(--info-soft); color: var(--primary); }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .code { font-family: Consolas, monospace; font-size: 13px; color: #374151; }
+  .dragging { background: #f0f7ff; box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; max-width: 1118px; }
+  .icon { color: #6b7280; padding: 0 6px; } .icon.del { color: var(--danger); }
+  .modal { width: 800px; background: #fff; border-radius: 10px; border: 1px solid #d1d5db; box-shadow: 0 12px 32px rgba(0,0,0,.18); font-size: 14px; }
+  .mh { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); } .mh h3 { margin: 0; font-size: 16px; }
+  .mb { padding: 16px 20px; } .mf { padding: 12px 20px; border-top: 1px solid var(--line); text-align: right; }
+  .mb h4 { margin: 20px 0 8px; font-size: 14px; }
+  .sw { display: inline-block; width: 36px; height: 20px; border-radius: 10px; background: var(--primary); position: relative; vertical-align: middle; } .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .sw.off { background: #cbd5e1; } .sw.off::after { right: auto; left: 2px; }
+  .ta { width: 100%; height: 84px; border: 1px solid #d1d5db; border-radius: 6px; padding: 8px 10px; color: #9ca3af; font-size: 13px; }
+  ol { margin: 4px 0 12px; padding-left: 20px; line-height: 1.8; color: #374151; } .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div style="margin:20px 32px 0;padding:12px 16px;border:2px solid #b45309;background:#fef3c7;border-radius:10px;font-size:14px;line-height:1.7;color:#78350f;max-width:1118px"><b>12/19 更新（FBK-55）：</b>使用者問 NotebookLM 帳號是不是很容易過期。現在系統每小時幫 Google 登入的帳號（NotebookLM、Gemini）續一次登入，帳號清單的「最後使用」下面多一行小字「續登入 12/19 14:00」，滑過去的提示是「系統每小時幫 Google 帳號續一次登入，放著沒用也不會過期；過期了會通知管理員」。過期或連續 3 次續不了：平台的帳號寄信給平台方，組織自己的帳號寄給那家的管理員。</div>
+<header class="doc">
+  <h1>STT-32 NotebookLM 帳號池</h1>
+  <p>NotebookLM 一個 Google 帳號一天能用的次數有限。平台方放好幾個帳號，辨識時自動挑最久沒用的；次數用完、登入過期就換下一個，做到一半也接得下去。</p>
+</header>
+<section class="board">
+  <h2>① AI 服務商（語音轉文字頁籤）</h2>
+  <p class="why">NotebookLM 沒有金鑰：「平台金鑰」那一欄改顯示「能用／全部」，點了就打開帳號對話框；操作欄多一顆帳號鈕。一個能用的都沒有時用紅色，最容易被發現。編輯對話框裡不再有金鑰欄，換成一句話說帳號在哪裡加。</p>
+  <div class="admin">
+    <div class="ph"><div><h1 style="display:inline">AI 服務商</h1><span class="sub">平台開放給組織選的 AI 服務</span></div><div><span class="btn">⟳ 重新整理</span> <span class="btn primary">＋ 新增</span></div></div>
+    <div class="tabs"><span>文字</span><span class="on">語音轉文字</span><span>圖片文字辨識</span></div>
+    <div class="card"><table class="dt">
+      <tr><th></th><th>#</th><th>服務商</th><th>模型</th><th>平台金鑰</th><th>開放</th><th>目前狀態</th><th>資料使用條款</th><th>操作</th></tr>
+      <tr><td class="grip">⋮⋮</td><td class="num">1</td><td>Google NotebookLM</td><td>不限制</td><td><span class="tag ok">帳號 3／5 能用</span></td><td><span class="tag ok">開放</span> <span class="tag info">預設</span></td><td><span class="tag ok">正常</span></td><td><a>條款</a></td><td><span class="icon">👥</span><span class="icon">⚡</span><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+      <tr><td class="grip">⋮⋮</td><td class="num">2</td><td>Azure Speech</td><td>不限制</td><td class="code">••••9xQ0</td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td><a>條款</a></td><td><span class="icon">⚡</span><span class="icon">✎</span><span class="icon del">🗑</span></td></tr>
+    </table></div>
+  </div>
+</section>
+<section class="board">
+  <h2>② 帳號對話框（800）</h2>
+  <p class="why">上面是清單、下面是加入。加入時當場連一次，Email 是跟 Google 查的，不用自己打；貼的是已經有的帳號就更新登入，所以「過期重貼」不用另外的按鈕。加完欄位清空，可以接著貼下一個。</p>
+  <div class="modal">
+    <div class="mh"><h3>Google NotebookLM 的帳號</h3><span>✕</span></div>
+    <div class="mb">
+      <p class="hint">5 個帳號，現在 3 個能用。一個帳號同時只轉一份，帳號越多能同時轉越多份。</p>
+      <table class="dt" style="border:1px solid var(--line)">
+        <tr><th>Google 帳號</th><th>狀態</th><th>轉過</th><th>最後使用</th><th>使用</th><th>操作</th></tr>
+        <tr><td>stt01@example.com</td><td><span class="tag info">正在用</span></td><td>42 份</td><td class="code">12/16 14:20</td><td><span class="sw"></span></td><td><span class="icon">⚡</span><span class="icon del">🗑</span></td></tr>
+        <tr><td>stt02@example.com</td><td><span class="tag ok">能用</span></td><td>41 份</td><td class="code">12/16 14:02</td><td><span class="sw"></span></td><td><span class="icon">⚡</span><span class="icon del">🗑</span></td></tr>
+        <tr><td>stt03@example.com</td><td><span class="tag warn">次數用完，16:10 再試</span></td><td>44 份</td><td class="code">12/16 14:10</td><td><span class="sw"></span></td><td><span class="icon">⚡</span><span class="icon del">🗑</span></td></tr>
+        <tr><td>stt04@example.com</td><td><span class="tag bad">登入過期，請重貼</span></td><td>12 份</td><td class="code">12/14 09:30</td><td><span class="sw"></span></td><td><span class="icon">⚡</span><span class="icon del">🗑</span></td></tr>
+        <tr><td>stt05@example.com</td><td><span class="tag neutral">停用</span></td><td>0 份</td><td class="code">—</td><td><span class="sw off"></span></td><td><span class="icon">⚡</span><span class="icon del">🗑</span></td></tr>
+      </table>
+      <h4>加入帳號、重貼登入</h4>
+      <ol>
+        <li>開一個新的 Chrome 使用者設定檔，只登入這一個 Google 帳號，打開 notebooklm.google.com</li>
+        <li>用 Cookie-Editor 這類擴充功能匯出 JSON（或在電腦跑 notebooklm login，複製 storage_state.json 的內容）</li>
+        <li>貼在下面。存完不要在那個設定檔按登出，登出會讓登入失效</li>
+      </ol>
+      <div class="ta">登入狀態（JSON）</div>
+      <div class="row"><span class="hint" style="margin:0">會先連線確認能用再存，大約 10 秒。登入加密保存，之後看不到內容。</span><span class="btn primary">連線並加入</span></div>
+    </div>
+    <div class="mf"><span class="btn">關閉</span></div>
+  </div>
+  <p class="note">錯誤寫在輸入框下面：看不懂的 JSON、登入過期、連不上各一句。刪除先確認（「刪除後這個帳號不再拿來轉錄，登入也會清掉」）。沒有帳號時表格換成「還沒有帳號」，加入區照樣在。</p>
+</section>
+</body>
+</html>

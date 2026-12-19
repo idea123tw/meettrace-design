@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜TAD-32 提醒規則顯示送出管道</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f3f5f9; --card: #fff;
+    --primary: #0078d4; --primary-soft: #e6f1fb;
+    --info: #0369a1; --info-soft: #e0f2fe; --warn: #b45309; --warn-soft: #fef3c7;
+    --ok: #15803d; --ok-soft: #dcfce7; --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { margin: 4px 0; color: var(--muted); max-width: 980px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 980px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+
+  /* 手機框 */
+  .phone { width: 375px; background: var(--bg); border-radius: 28px; border: 10px solid #111827; overflow: hidden; }
+  .appbar { background: #fff; padding: 14px 16px; font-weight: 600; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .screen { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .lead { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .tile { display: flex; gap: 12px; align-items: flex-start; }
+  .tile .ico { width: 28px; height: 28px; border-radius: 8px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .tile .t { font-weight: 600; }
+  .tile .s { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .switch { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+  .switch .txt { font-size: 14px; }
+  .switch .hint { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .tog { width: 40px; height: 24px; border-radius: 12px; background: #cbd5e1; position: relative; flex: none; }
+  .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+  .tog.on { background: var(--primary); }
+  .tog.on::after { left: 19px; }
+  .tog.off-dis { background: #e5e7eb; }
+  .divider { height: 1px; background: var(--line); margin: 6px 0 8px; }
+  .sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; letter-spacing: .02em; }
+  .kw { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 14px; }
+  .kw .v { color: var(--muted); font-size: 13px; }
+  .status { font-size: 12.5px; color: var(--muted); background: #f8fafc; border-radius: 10px; padding: 8px 10px; line-height: 1.5; }
+  .status.err { color: var(--danger); background: #fef2f2; }
+  .actions { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .btn-tonal { background: var(--primary-soft); color: var(--primary); border-radius: 20px; padding: 7px 14px; font-size: 13.5px; font-weight: 600; }
+  .btn-text-danger { color: var(--danger); font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
+
+  .chip { display: inline-flex; gap: 4px; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 600; }
+  .chip.info { background: var(--info-soft); color: var(--info); }
+  .chip.warn { background: var(--warn-soft); color: var(--warn); }
+  .chip.ok { background: var(--ok-soft); color: var(--ok); }
+  .chip.neutral { background: #eef2f7; color: #475569; }
+  .mcard .top { display: flex; justify-content: space-between; gap: 8px; }
+  .mcard .name { font-weight: 600; font-size: 15.5px; }
+  .mcard .when { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); align-items: center; }
+
+  /* 關鍵字對話框 */
+  .sheet { background: #fff; border-radius: 16px; padding: 16px; margin: 0 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .sheet h3 { margin: 0 0 6px; font-size: 16px; }
+  .field { border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 8px 0 4px; }
+  .help { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .sheet .foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+  .btn { border-radius: 20px; padding: 7px 16px; font-size: 14px; font-weight: 600; }
+  .btn.primary { background: var(--primary); color: #fff; }
+  .btn.ghost { color: var(--primary); }
+
+  /* 後台 */
+  .admin { width: 1080px; background: #f5f7fa; border-radius: 10px; border: 1px solid #d1d5db; overflow: hidden; }
+  .admin .top { background: #fff; padding: 18px 24px 0; }
+  .admin h1 { font-size: 20px; margin: 0; }
+  .admin .subtitle { color: var(--muted); font-size: 13px; }
+  .tabs { display: flex; gap: 24px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+  .tabs span { padding: 10px 2px; font-size: 14px; color: var(--muted); }
+  .tabs span.on { color: var(--primary); border-bottom: 2px solid var(--primary); font-weight: 600; }
+  .admin .body { padding: 20px 24px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+  .acard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .acard h3 { margin: 0 0 4px; font-size: 15px; }
+  .acard .hint { color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .frow { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid #f1f5f9; align-items: start; }
+  .frow:first-of-type { border-top: 0; }
+  .frow label { font-size: 14px; font-weight: 600; padding-top: 6px; }
+  .input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 7px 10px; font-size: 14px; background: #fff; }
+  .input.small { width: 90px; }
+  .afoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .abtn { border-radius: 6px; padding: 7px 14px; font-size: 14px; border: 1px solid #cbd5e1; background: #fff; }
+  .abtn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .stat { font-size: 28px; font-weight: 700; color: var(--primary); }
+  .rule li { margin: 4px 0; font-size: 13px; color: #374151; line-height: 1.5; }
+  table.grid { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; }
+  table.grid th { text-align: left; color: var(--muted); font-weight: 600; padding: 10px; border-bottom: 1px solid var(--line); background: #fafbfc; }
+  table.grid td { padding: 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+  .decisions { background: #fff; border-radius: 10px; padding: 16px 20px; max-width: 1080px; }
+  .decisions li { margin: 6px 0; line-height: 1.6; font-size: 14px; }
+
+  .ch { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #dbe3ee; background: #f8fafc; color: #334155; border-radius: 6px; padding: 1px 7px; font-size: 12px; margin: 0 4px 4px 0; }
+  .ch.team { border-color: #c7d2fe; background: #eef2ff; color: #3730a3; }
+  .ch.off { border-color: #fde68a; background: var(--warn-soft); color: var(--warn); }
+  .lk { color: var(--primary); font-size: 12px; }
+  .tag { display: inline-block; border-radius: 4px; padding: 1px 6px; font-size: 12px; background: #eef2f7; color: #475569; margin-left: 4px; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style></head><body>
+<header class="doc"><h1>TAD-32 提醒規則：看得到用什麼管道送</h1>
+<p>後端 <code>GET /reminder-rules</code> 每條規則多回 <code>event_code</code>（對應的通知事件）與 <code>channels</code>（照範本管理：line／email／push／in_app／sms；事件在範本管理關掉時 <code>event_enabled=false</code>），
+整份多回 <code>channel_webhooks</code>（有幾個 Teams／Slack 頻道設定收「逾期升級」）。畫面只顯示，管道一律到範本管理、頻道通知改。</p></header>
+<section class="board">
+<h2>Angular 後台：設定 → 提醒規則（規則表格）</h2>
+<p class="why">在「通知誰」後面加「送出管道」欄。每個管道一個小框（文字，不靠顏色）；逾期升級多「Teams 頻道 ×2」這種，跟一般管道用不同底色分開。
+每格最後一行「到範本管理改」連到那個事件（<code>/notifications/templates?event=…</code>，沒權限就只顯示文字）；升級的另有「頻道通知」連結。
+範本管理把事件關了：顯示警示「範本管理已關閉，不會送出」。卡片說明補一句管道在哪裡改。</p>
+<div class="admin">
+  <div class="top"><h1>提醒規則</h1><div class="subtitle">追蹤事項到期前後什麼時候提醒、通知誰</div><div style="height:14px"></div></div>
+  <div style="padding:20px 24px">
+    <div class="acard">
+      <h3>規則</h3>
+      <div class="hint">每天照下面的規則檢查一次。<b>用什麼管道送</b>由「範本管理」決定，個人可以在通知偏好關掉允許關的；逾期升級另外送到「頻道通知」設定的 Teams／Slack 頻道。</div>
+      <table class="grid" style="margin-top:12px">
+        <tr><th>時間點</th><th>通知誰</th><th style="width:300px">送出管道</th><th>個人可關</th><th>狀態</th><th>操作</th></tr>
+        <tr><td>到期前 3 天 <span class="tag">預設</span></td><td>主責人</td>
+          <td><span class="ch">站內</span><span class="ch">Email</span><span class="ch">App 推播</span><span class="ch">LINE*</span><br><span class="lk">到範本管理改 ↗</span></td>
+          <td>可以</td><td><span class="tag ok">啟用</span></td><td>✎ ⊘ 🗑</td></tr>
+        <tr><td>到期當天 <span class="tag">預設</span></td><td>主責人</td>
+          <td><span class="ch">站內</span><span class="ch">App 推播</span><br><span class="lk">到範本管理改 ↗</span></td>
+          <td>可以</td><td><span class="tag ok">啟用</span></td><td>✎ ⊘ 🗑</td></tr>
+        <tr><td>逾期 3 天升級<div class="foot">訊息：逾期升級</div></td><td>主責人、單位主管</td>
+          <td><span class="ch">站內</span><span class="ch">Email</span><span class="ch">App 推播</span><span class="ch">LINE*</span><br>
+              <span class="ch team">Teams 頻道 ×2</span><span class="ch team">Slack 頻道 ×1</span><br>
+              <span class="lk">到範本管理改 ↗</span>　<span class="lk">頻道通知 ↗</span></td>
+          <td>不行</td><td><span class="tag ok">啟用</span></td><td>✎ ⊘ 🗑</td></tr>
+        <tr><td>確認逾時 2 個工作日</td><td>確認人</td>
+          <td><span class="ch off">⚠ 範本管理已關閉，不會送出</span><br><span class="lk">到範本管理改 ↗</span></td>
+          <td>可以</td><td><span class="tag ok">啟用</span></td><td>✎ ⊘ 🗑</td></tr>
+      </table>
+      <div class="foot">* LINE 只送給有綁 LINE 的人。</div>
+    </div>
+  </div>
+</div>
+<h2>決定</h2>
+<div class="decisions"><ul>
+  <li>管道由後端算（照範本管理實際生效的設定），前端不自己猜，改了範本管理這裡跟著變。</li>
+  <li>升級規則才列頻道：只算「已啟用、事件含逾期升級」的頻道設定數量；到期前、當天、逾期、確認逾時不送頻道。</li>
+  <li>沒有任何頻道設定時，升級列不放「Teams 頻道 ×0」，只在連結列放「頻道通知 ↗」讓人知道可以設。</li>
+  <li>連結用 &lt;app-link&gt;，沒有範本管理或頻道通知的權限就顯示純文字。</li>
+</ul></div>
+</section></body></html>

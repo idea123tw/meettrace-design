@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜REC-25 錄音前試音、音量太小的提示</title>
+<style>
+  :root { --ink: #1f2430; --muted: #6b6f80; --canvas: #fffaf2; --primary: #0078d4; --info-sub: #e3f0fc; --ok: #1f8a4c; --ok-sub: #e2f5e9; --warn: #b26a00; --warn-sub: #fff1d6; --line: #ece6db; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: #6b7280; max-width: 1100px; line-height: 1.6; }
+  .row { display: flex; gap: 32px; padding: 16px 40px 40px; flex-wrap: wrap; align-items: flex-start; }
+  .col { width: 360px; }
+  .col h2 { font-size: 16px; margin: 0 0 4px; }
+  .col p.why { color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 10px; min-height: 84px; }
+  .phone { width: 360px; height: 720px; border-radius: 36px; border: 10px solid #1f2430; background: var(--canvas); overflow: hidden; position: relative; font-size: 14px; display: flex; flex-direction: column; }
+  .bar { height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-weight: 800; font-size: 17px; }
+  .bar .sp { flex: 1; }
+  .body { flex: 1; display: flex; flex-direction: column; padding: 16px; }
+  .card { background: #fff; border-radius: 24px; padding: 14px 16px; box-shadow: 0 4px 0 rgba(31,36,48,.06); margin-bottom: 12px; }
+  .card.warn { background: var(--warn-sub); }
+  .card.ok { background: var(--ok-sub); }
+  .card .t { font-weight: 800; display: flex; gap: 8px; align-items: center; }
+  .card .b { margin-top: 6px; line-height: 1.55; font-size: 13.5px; }
+  .center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+  .name { font-weight: 800; font-size: 16px; }
+  .tm { font-size: 52px; font-weight: 800; font-family: "Baloo 2", sans-serif; }
+  .muted { color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .bars { display: flex; gap: 4px; align-items: center; height: 56px; justify-content: center; width: 100%; }
+  .bars i { width: 6px; border-radius: 3px; background: var(--primary); display: block; }
+  .bars.low i { background: #9fb7cf; }
+  .btn { height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; gap: 8px; background: var(--primary); color: #fff; }
+  .btn.tonal { background: #dceafa; color: #0b4f8a; flex: 1; }
+  .btn.fill { flex: 1; }
+  .two { display: flex; gap: 12px; }
+  .link { color: var(--primary); font-weight: 800; font-size: 14px; height: 48px; display: inline-flex; align-items: center; gap: 6px; }
+  .verdict { font-weight: 800; display: flex; gap: 6px; align-items: center; justify-content: center; }
+  .verdict.ok { color: var(--ok); }
+  .verdict.low { color: var(--warn); }
+  .note { margin: 0 40px 24px; font-size: 13px; background: #fff8e6; border-left: 3px solid #f2a600; padding: 8px 12px; color: #5b4500; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>REC-25 錄音前試音、錄音中音量太小的提示</h1>
+  <p>錄音畫面（還沒開始錄）在大字計時下面多一顆「試音」。按下去先用麥克風聽 10 秒，畫面上顯示音量，並說聲音夠不夠；不夠就教手機怎麼放。按「開始錄音」時試音自動結束。錄音中音量連續 1 分鐘都很小，最上面出現提示（只在畫面上，不跳通知、不中斷錄音），聲音大起來就自己收起。</p>
+  <ul>
+    <li>判斷：最近幾秒音量裡比較大的那些（第 90 百分位）低於 -37 dBFS 算「太小」；講話時一般在 -30～-20 dBFS。</li>
+    <li>試音不存檔、不上傳：錄到暫存資料夾，結束就刪。</li>
+    <li>錄音設定（麥克風來源、自動增益）在 <code>docs/eval/錄音設定比較.md</code>，跟畫面無關。</li>
+  </ul>
+</header>
+
+<div class="row">
+  <div class="col">
+    <h2>1. 還沒開始錄：多一顆「試音」</h2>
+    <p class="why">試音是次要動作，用文字按鈕放在計時下面，不搶「開始錄音」。說明一句話：先試試看聲音收不收得到。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音<span class="sp"></span>?</div>
+      <div class="body">
+        <div class="center">
+          <div class="name">產品週會</div>
+          <div class="tm">00:00</div>
+          <div class="muted">按下「開始錄音」。錄音中可以暫停，離開這個畫面也會繼續錄。</div>
+          <div class="link">🎙 試音</div>
+          <div class="muted">先講幾句話，看看離手機最遠的人聲音收不收得到。</div>
+        </div>
+        <div class="btn">🎙 開始錄音</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>2. 試音中：聲音清楚</h2>
+    <p class="why">音量條跟錄音中一樣；下面綠字「聲音清楚，可以開始錄音」。按鈕變成「結束試音」。10 秒到了自動結束，結果留在畫面上。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音<span class="sp"></span>?</div>
+      <div class="body">
+        <div class="center">
+          <div class="name">產品週會</div>
+          <div class="tm">00:00</div>
+          <div class="bars"><i style="height:12px"></i><i style="height:24px"></i><i style="height:40px"></i><i style="height:30px"></i><i style="height:46px"></i><i style="height:22px"></i><i style="height:34px"></i><i style="height:18px"></i><i style="height:42px"></i><i style="height:28px"></i><i style="height:36px"></i><i style="height:16px"></i><i style="height:30px"></i><i style="height:44px"></i><i style="height:20px"></i><i style="height:26px"></i></div>
+          <div class="verdict ok">✓ 聲音清楚，可以開始錄音</div>
+          <div class="link">■ 結束試音</div>
+        </div>
+        <div class="btn">🎙 開始錄音</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>3. 試音中：聲音太小</h2>
+    <p class="why">橘字「聲音太小」，下面一句教怎麼放：手機放在桌子中間、靠近說話的人，不要蓋住麥克風。不擋「開始錄音」。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音<span class="sp"></span>?</div>
+      <div class="body">
+        <div class="center">
+          <div class="name">產品週會</div>
+          <div class="tm">00:00</div>
+          <div class="bars low"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:4px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:7px"></i><i style="height:4px"></i><i style="height:9px"></i><i style="height:4px"></i><i style="height:6px"></i><i style="height:4px"></i><i style="height:8px"></i><i style="height:5px"></i><i style="height:4px"></i><i style="height:6px"></i></div>
+          <div class="verdict low">! 聲音太小</div>
+          <div class="muted">把手機放在桌子中間、靠近說話的人，不要蓋住手機下方的麥克風。</div>
+          <div class="link">■ 結束試音</div>
+        </div>
+        <div class="btn">🎙 開始錄音</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <h2>4. 錄音中音量一直很小</h2>
+    <p class="why">最上面一張橘色提示卡（跟「錄音被中斷」同一種樣式），說明聲音很小、教怎麼放。錄音照常進行；聲音大起來（或暫停、停止）就收起。</p>
+    <div class="phone">
+      <div class="bar">← 會議錄音<span class="sp"></span>?</div>
+      <div class="body">
+        <div class="card warn">
+          <div class="t">🔈 聲音很小</div>
+          <div class="b">已經 1 分鐘幾乎收不到聲音。把手機移到桌子中間、靠近說話的人，不要蓋住麥克風。</div>
+        </div>
+        <div class="center">
+          <div class="name">產品週會</div>
+          <div class="tm">12:48</div>
+          <div class="muted">錄音中</div>
+          <div class="bars low"><i style="height:4px"></i><i style="height:5px"></i><i style="height:4px"></i><i style="height:6px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:7px"></i><i style="height:4px"></i><i style="height:5px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:6px"></i></div>
+        </div>
+        <div class="two"><div class="btn tonal">⏸ 暫停</div><div class="btn fill">■ 停止</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="note">自審：大字級時「試音」說明行會換行，中間區本來就可以捲動，不會爆版。深色模式：音量條用主色、提示卡用 warningSubtle，跟既有的中斷提示一致。右上角的「?」是 REC-28 才加的，這裡先畫出來看位置。</p>
+</body>
+</html>

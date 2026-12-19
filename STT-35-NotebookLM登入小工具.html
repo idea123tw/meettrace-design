@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜STT-35 NotebookLM 帳號：下載登入小工具、帳號安全提醒</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #92400e; --warn-soft: #fef3c7; --warn-line: #f59e0b; --danger: #dc2626; --danger-soft: #fee2e2; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; }
+  header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .modal { width: 800px; background: #fff; border-radius: 12px; box-shadow: 0 12px 32px rgba(15,23,42,.18); font-size: 14px; overflow: hidden; }
+  .mh { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+  .mh h3 { margin: 0; font-size: 16px; } .x { color: var(--muted); font-size: 18px; }
+  .mb { padding: 16px 20px; }
+  .mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); background: #fafbfc; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; line-height: 1.6; }
+  table.dt { width: 100%; border-collapse: collapse; margin-bottom: 4px; }
+  .dt th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 8px 12px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  .dt td { padding: 6px 12px; border-bottom: 1px solid var(--line); height: 40px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .info { background: var(--info-soft); color: var(--primary); }
+  .warnbox { border: 1px solid var(--warn-line); background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 10px 14px; margin: 12px 0 0; line-height: 1.65; }
+  .warnbox b { color: #7c2d12; }
+  .warnbox ul { margin: 4px 0 0; padding-left: 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .step .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; align-items: center; justify-content: center; margin-right: 6px; }
+  .step h4 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; }
+  .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .step.on { border-color: var(--primary); background: #f5faff; }
+  .step.done { border-color: #86efac; background: #f0fdf4; } .step.done .n { background: var(--ok); }
+  .status { display: flex; align-items: center; gap: 10px; border-radius: 8px; padding: 10px 14px; margin-top: 12px; }
+  .status.wait { background: var(--info-soft); color: #0b4a85; }
+  .status.done { background: var(--ok-soft); color: var(--ok); }
+  .spin { width: 16px; height: 16px; border: 2px solid #93c5fd; border-top-color: var(--primary); border-radius: 50%; }
+  details { margin-top: 14px; } summary { color: var(--primary); cursor: pointer; font-size: 13px; }
+  textarea { width: 100%; height: 70px; border: 1px solid #d1d5db; border-radius: 6px; margin-top: 6px; }
+  label { font-size: 13px; font-weight: 600; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; width: 800px; line-height: 1.6; }
+  .cnt { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>STT-35 NotebookLM 帳號：下載登入小工具、帳號安全提醒</h1>
+  <p>2026-12-17 使用者回報：原本「開新的 Chrome 設定檔、用 Cookie-Editor 匯出 JSON 再貼上」連使用者自己都看不懂。改成三步：下載小工具 → 點兩下、在跳出來的 Chrome 登入小帳號 → 這裡自己出現帳號（STT-33 的一次性代碼、STT-34 的小工具）。</p>
+  <ul>
+    <li>帳號清單維持 STT-32 的樣子，放最上面</li>
+    <li>黃色提醒框先講結論「一定要用小帳號」，再列原因與外洩時怎麼辦；放在下載按鈕旁邊，按之前一定看得到</li>
+    <li>手動貼上收進「進階」，給公司網路擋住、小工具送不回來的人</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>1. 打開（還沒有帳號）</h2>
+  <p class="why">三張步驟卡一眼看懂要做什麼；主要按鈕就是「下載登入小工具」。提醒框在步驟卡上面，第一句就是結論。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>Google NotebookLM 的帳號</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <p class="hint" style="margin:0 0 8px">還沒有帳號。NotebookLM 一個帳號每天能轉的次數有限，可以加好幾個帳號輪流用。</p>
+        <div class="warnbox">
+          <b>⚠ 一定要另外註冊一個 Google 小帳號，只用來做這件事。</b>不要用自己的主帳號，也不要用公司的 Workspace 帳號。
+          <ul>
+            <li>存在這裡的登入等於那個帳號的鑰匙：Gmail、雲端硬碟都進得去，不用密碼也不用兩步驟驗證</li>
+            <li>小帳號裡什麼都不要放；開兩步驟驗證、設好復原電話</li>
+            <li>這不是 Google 官方的用法，可能改版就壞、也可能被限制；壞了就換一個小帳號</li>
+            <li>組織的會議錄音會經過這個帳號（轉完就刪掉筆記本）</li>
+            <li>懷疑外洩：登入小帳號 →「安全性」→「你的裝置」全部登出，或改密碼；再到這裡刪掉、重新加</li>
+          </ul>
+        </div>
+        <div class="steps">
+          <div class="step on"><h4><span class="n">1</span>下載登入小工具</h4><p>Windows 用的 .bat（不用安裝）。15 分鐘內要用，過期再下載一次。</p></div>
+          <div class="step"><h4><span class="n">2</span>點兩下、登入小帳號</h4><p>會跳出一個全新的 Chrome（跟你平常的分開）。登入好、看到 NotebookLM 首頁，就把那個視窗關掉。</p></div>
+          <div class="step"><h4><span class="n">3</span>回來這裡</h4><p>小工具送回登入、議跡連線確認（約 10 秒），帳號就會出現在上面。</p></div>
+        </div>
+        <details><summary>進階：手動貼上登入（小工具送不回來時）</summary></details>
+      </div>
+      <div class="mf"><span class="btn">關閉</span><span class="btn primary">⤓ 下載登入小工具</span></div>
+    </div>
+  </div>
+  <p class="note">設計理由：使用者是平台方自己，一年加不了幾次帳號，所以把說明寫完整、不要靠記憶。提醒框用全域 .alert-warning 的顏色；步驟卡只是說明，不是按鈕（鐵則：頁首不做步驟列，這是對話框內的說明，可以）。</p>
+</section>
+
+<section class="board">
+  <h2>2. 下載後：等小工具送回來</h2>
+  <p class="why">按了下載，第 1 步打勾、第 2 步亮起；下面一條藍色狀態「等小工具送回登入…」，每 3 秒問一次 STT-33 的狀態，寫出代碼幾點到期。小工具送來、連線確認中時文字換成「連線確認中…」。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>Google NotebookLM 的帳號</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="cnt">2 個帳號，1 個能用</div>
+        <table class="dt">
+          <thead><tr><th>帳號</th><th>狀態</th><th>轉過幾份</th><th>最後使用</th><th>開關</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>meettrace.nlm01@example.com</td><td><span class="tag ok">能用</span></td><td>12</td><td>12/17 09:40</td><td>●</td><td>⚡ 🗑</td></tr>
+          </tbody>
+        </table>
+        <div class="steps">
+          <div class="step done"><h4><span class="n">✓</span>下載登入小工具</h4><p>已下載 meettrace-notebooklm-login-20261217-1030.bat</p></div>
+          <div class="step on"><h4><span class="n">2</span>點兩下、登入小帳號</h4><p>到「下載」資料夾點兩下。Windows 跳出安全性警告時按「執行」。</p></div>
+          <div class="step"><h4><span class="n">3</span>回來這裡</h4><p>帳號會自己出現。</p></div>
+        </div>
+        <div class="status wait"><span class="spin"></span>等小工具送回登入…（代碼 10:45 到期）<span style="flex:1"></span><span class="btn sm">重新下載</span></div>
+      </div>
+      <div class="mf"><span class="btn">關閉</span><span class="btn primary">⤓ 下載登入小工具</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>3. 完成</h2>
+  <p class="why">綠色狀態寫「已加入 xxx@example.com」（同一個帳號是「已更新登入」），清單自動重新整理、新帳號那列短暫亮一下；toast 同一句。步驟卡回到初始，可以接著加下一個。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>Google NotebookLM 的帳號</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="cnt">3 個帳號，2 個能用</div>
+        <table class="dt">
+          <thead><tr><th>帳號</th><th>狀態</th><th>轉過幾份</th><th>最後使用</th><th>開關</th><th>操作</th></tr></thead>
+          <tbody>
+            <tr><td>meettrace.nlm01@example.com</td><td><span class="tag ok">能用</span></td><td>12</td><td>12/17 09:40</td><td>●</td><td>⚡ 🗑</td></tr>
+            <tr style="background:#f0fdf4"><td>meettrace.nlm02@example.com</td><td><span class="tag ok">能用</span></td><td>0</td><td>—</td><td>●</td><td>⚡ 🗑</td></tr>
+          </tbody>
+        </table>
+        <div class="status done">✓ 已加入 meettrace.nlm02@example.com。要再加一個，再下載一次小工具。</div>
+      </div>
+      <div class="mf"><span class="btn">關閉</span><span class="btn primary">⤓ 下載登入小工具</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>4. 進階：手動貼上</h2>
+  <p class="why">原本的貼上欄位收進來，說明改白話：小工具送不回來時，它會把登入複製到剪貼簿，貼到這裡就好。也收 Cookie-Editor 匯出的 JSON。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>Google NotebookLM 的帳號</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <details open><summary>進階：手動貼上登入（小工具送不回來時）</summary>
+          <p class="hint">小工具送不回議跡時（例如公司網路擋住），會把登入複製到剪貼簿：直接貼在下面。也可以貼瀏覽器擴充功能（Cookie-Editor 這類）在 notebooklm.google.com 匯出的 JSON。</p>
+          <div style="margin-top:8px"><label>登入（JSON）</label><textarea></textarea></div>
+          <p class="hint">會先連線確認能用再存，大約 10 秒。同一個帳號再貼一次就是更新登入。登入加密保存，之後看不到內容。貼完記得把剪貼簿蓋掉。</p>
+          <div style="text-align:right;margin-top:8px"><span class="btn">連線並加入</span></div>
+        </details>
+      </div>
+      <div class="mf"><span class="btn">關閉</span><span class="btn primary">⤓ 下載登入小工具</span></div>
+    </div>
+  </div>
+  <p class="note">主要按鈕永遠是「下載登入小工具」（每個對話框最多一顆 btn-primary）；手動貼上的「連線並加入」是區塊內的次要按鈕。</p>
+</section>
+</body>
+</html>

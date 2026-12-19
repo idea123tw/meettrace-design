@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-41 建議事項：AI 建議直接填好，待確認也能採用</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:18px 20px; font-size:14px; }
+  .card h3 { margin:0 0 10px; font-size:15px; }
+  .modal { width:460px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; } .mf { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--line); background:#fafbfc; border-radius:0 0 12px 12px; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); } .tag.ok { background:var(--ok-soft); color:var(--ok); } .tag.gray { background:#f1f3f5; color:#4b5563; }
+  .toolbar { display:flex; gap:8px; align-items:center; padding:10px 0 12px; border-bottom:1px solid var(--line); margin-bottom:6px; } .toolbar .grow { flex:1; color:var(--muted); font-size:13px; }
+  .item { display:grid; grid-template-columns:1fr auto; gap:6px 12px; padding:10px 0; border-top:1px solid var(--line); } .item:first-of-type { border-top:0; }
+  .item .meta { color:var(--muted); font-size:12.5px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .who { color:var(--ink); } .ai { font-size:11px; color:var(--primary); border:1px solid #b9d6f2; border-radius:8px; padding:0 5px; margin-left:3px; }
+  .pending { color:var(--warn); font-weight:600; }
+  ul.skip { margin:6px 0 0; padding-left:18px; color:#374151; font-size:13px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } th { text-align:left; background:#f6f8fb; padding:9px 12px; color:#374151; font-weight:600; } td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:middle; }
+  .alert { display:flex; align-items:center; gap:10px; background:var(--warn-soft); border:1px solid #f3d19c; color:#7c4a03; border-radius:8px; padding:8px 12px; font-size:13px; margin-bottom:12px; } .alert .grow { flex:1; }
+  .note { border-left:3px solid var(--primary); background:#fff; padding:10px 14px; margin:12px 0 0; font-size:13px; color:#374151; max-width:640px; line-height:1.6; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; font-size:14px; }
+  .phone .bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; } .phone h4 { margin:0; font-size:15px; }
+  .pitem { padding:10px 0; border-top:1px solid var(--line); } .pitem .meta { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .fab { margin-top:12px; height:40px; border-radius:20px; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:14px; }
+</style></head><body>
+<header class="doc">
+  <h1>FBK-41 建議事項：AI 建議直接填好，待確認也能採用</h1>
+  <p>回報 FB-20261218-0003：按「採用」後還要一格一格填主責人；會議沒提到的人根本不知道怎麼填，50 項逐一確認不可能。使用者 12/18 決定：AI 判斷的主責人、期限直接填上（標「AI 建議」），判斷不出來寫「待確認」也能採用；人按採用就是確認（§1.5 仍成立）。</p>
+  <p>改的地方：建議事項清單與「全部採用」、追蹤事項清單（主責人待確認）、指定主責人、App 同一套。</p>
+</header>
+
+<section class="board">
+  <h2>1. 建議事項清單（後台「會議資料 → 建議事項」）</h2>
+  <p class="why">主責人、期限：AI 判斷的直接顯示名字並帶小籤「AI」；判斷不出來顯示橘字「待確認」。右邊的提醒標籤不再有「主責人要指定」（不擋採用了），只留可能重複、把握度低。上方按鈕從「採用資料齊全的」改成「全部採用」。</p>
+  <div class="row">
+    <div class="card" style="width:720px">
+      <div class="toolbar">
+        <span class="grow">AI 找出 50 項，還有 50 項要你決定</span>
+        <span class="btn"><b>＋</b> 新增事項</span>
+        <span class="btn">☑ 全部採用</span>
+      </div>
+      <div class="item"><div><div>提供詳細規格書，並另提供一份標準建議書給範例工業</div>
+        <div class="meta"><span>主責人 <span class="who">王小明</span><span class="ai">AI</span></span><span>期限 <span class="who">12/24</span><span class="ai">AI</span></span><span>把握度 82%</span></div></div><div></div></div>
+      <div class="item"><div><div>用公司的 AI 主機試轉影片，測完告知範例工業該主機規格</div>
+        <div class="meta"><span>主責人 <span class="pending">待確認</span></span><span>期限 <span class="who">12/14</span><span class="ai">AI</span></span><span>把握度 64%</span></div></div><div></div></div>
+      <div class="item"><div><div>評估同時觀看的上線人數</div>
+        <div class="meta"><span>主責人 <span class="pending">待確認</span></span><span>期限 <span class="pending">待確認</span></span><span>把握度 48%</span></div></div><div><span class="tag warn">把握度低</span></div></div>
+      <div class="item"><div><div>上次那個備份已經做完了</div>
+        <div class="meta"><span>前次事項進度 · 對到 T-0012 每週備份</span></div></div><div><span class="tag warn">前次事項進度</span></div></div>
+      <div class="item"><div><div>整理網路頻寬資料給對方</div>
+        <div class="meta"><span>主責人 <span class="who">阿明</span><span class="ai">AI</span></span><span>期限 <span class="pending">待確認</span></span></div></div><div><span class="tag warn">可能重複</span></div></div>
+    </div>
+  </div>
+
+  <h2>2. 全部採用</h2>
+  <p class="why">按「全部採用」先跳確認框，寫清楚會怎樣：缺的欄位照樣採用；只有可能重複、前次事項進度要一筆一筆看（那兩種採用的動作本來就不一樣：延續原任務、更新原任務）。採用完 toast 寫幾筆，略過的列出來。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>全部採用？</h3><span>✕</span></div>
+      <div class="mb">還沒決定的 50 項會一次採用。主責人、期限待確認的照樣採用，會議記錄發布後在追蹤事項補上。<br>可能重複（2 項）、前次事項進度（3 項）會略過，請一筆一筆看。</div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">全部採用</span></div>
+    </div>
+    <div class="card" style="width:380px">
+      <h3>採用完的結果</h3>
+      <div>已採用 45 筆</div>
+      <div style="margin-top:6px">略過 5 筆，請逐筆確認：</div>
+      <ul class="skip"><li>整理網路頻寬資料給對方（可能重複）</li><li>上次那個備份已經做完了（前次事項進度）</li><li>…</li></ul>
+    </div>
+  </div>
+  <div class="note">逐筆的編輯框：主責人欄位不再必填（空著就是「待確認」），欄位下方小字「空著＝待確認，發布後在追蹤事項補上」。</div>
+
+  <h2>3. 追蹤事項：主責人待確認</h2>
+  <p class="why">發布後，沒有主責人的事項照樣建成追蹤事項，主責人欄顯示橘色「待確認」；不通知任何人（沒有主責人），確認人（預設是記錄人）在「待我確認」看得到。清單上方一條提示「N 項主責人待確認」，點「只看這些」篩出來。補上主責人不用填改派原因，補上那一刻才通知主責人。</p>
+  <div class="row">
+    <div class="card" style="width:760px">
+      <div class="alert"><span class="grow">有 12 項追蹤事項主責人待確認：補上之後才會通知主責人。</span><span class="btn sm">只看這些</span></div>
+      <table>
+        <tr><th>事項</th><th>主責人</th><th>期限</th><th>狀態</th><th></th></tr>
+        <tr><td>提供詳細規格書與標準建議書</td><td>王小明</td><td>12/24</td><td><span class="tag">進行中</span></td><td></td></tr>
+        <tr><td>用公司的 AI 主機試轉影片</td><td><span class="tag warn">待確認</span></td><td>12/14</td><td><span class="tag gray">未開始</span></td><td><span class="btn sm">指定主責人</span></td></tr>
+        <tr><td>評估同時觀看的上線人數</td><td><span class="tag warn">待確認</span></td><td><span class="pending">待確認</span></td><td><span class="tag gray">未開始</span></td><td><span class="btn sm">指定主責人</span></td></tr>
+      </table>
+    </div>
+    <div class="modal" style="width:420px">
+      <div class="mh"><h3>指定主責人</h3><span>✕</span></div>
+      <div class="mb">用公司的 AI 主機試轉影片<br><br><b>主責人</b><br><span class="btn" style="width:100%;justify-content:space-between">選一個人… <span>▾</span></span><br><span style="color:var(--muted);font-size:12.5px">指定後會通知他；原本沒有主責人，不用填改派原因。</span></div>
+      <div class="mf"><span class="btn">取消</span><span class="btn primary">指定</span></div>
+    </div>
+  </div>
+
+  <h2>4. App（會議 → 建議事項、追蹤事項）</h2>
+  <p class="why">跟後台同一套：每項一行主責人·期限，「AI」小籤、「待確認」橘字；底部「全部採用」；追蹤事項清單上方同一條提示。</p>
+  <div class="row">
+    <div class="phone">
+      <div class="bar"><h4>建議事項 50</h4><span class="tag">還有 50 項</span></div>
+      <div class="pitem">提供詳細規格書給範例工業<div class="meta">王小明 <span class="ai">AI</span> · 12/24 <span class="ai">AI</span></div></div>
+      <div class="pitem">用公司的 AI 主機試轉影片<div class="meta"><span class="pending">主責人待確認</span> · 12/14 <span class="ai">AI</span></div></div>
+      <div class="pitem">評估同時觀看的上線人數<div class="meta"><span class="pending">主責人待確認 · 期限待確認</span></div></div>
+      <div class="fab">全部採用</div>
+    </div>
+    <div class="phone">
+      <div class="bar"><h4>追蹤事項</h4></div>
+      <div class="alert" style="margin:0 0 8px"><span class="grow">12 項主責人待確認</span><span class="btn sm">只看這些</span></div>
+      <div class="pitem">用公司的 AI 主機試轉影片<div class="meta"><span class="pending">主責人待確認</span> · 12/14</div></div>
+      <div class="pitem">提供詳細規格書與標準建議書<div class="meta">王小明 · 12/24</div></div>
+    </div>
+  </div>
+</section>
+</body></html>

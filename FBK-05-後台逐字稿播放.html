@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-05 後台逐字稿：一邊播一邊跟著捲</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#e6f2fa; --warn:#92400e; --warn-soft:#fef3c7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; }
+  header.doc p, header.doc li { color:var(--muted); max-width:1100px; line-height:1.6; }
+  section { padding:8px 40px 20px; } section h2 { font-size:18px; margin:14px 0 4px; }
+  .why { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .card { width:1100px; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  .ch { display:flex; justify-content:space-between; padding:14px 20px; } .ch b { font-size:15px; }
+  .bar { display:flex; align-items:center; gap:12px; padding:10px 20px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:#fff; box-shadow:0 2px 6px rgba(15,23,42,.06); }
+  .b { height:28px; min-width:28px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #d1d5db; border-radius:6px; padding:0 8px; font-size:13px; background:#fff; white-space:nowrap; }
+  .p { width:34px; height:34px; border-radius:50%; background:var(--primary); color:#fff; border:0; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .t { font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; white-space:nowrap; }
+  .tr { flex:1; height:4px; background:#e5e7eb; border-radius:2px; position:relative; } .tr i { position:absolute; inset:0 62% 0 0; background:var(--primary); border-radius:2px; } .tr u { position:absolute; left:38%; top:-5px; width:14px; height:14px; border-radius:50%; background:var(--primary); margin-left:-7px; }
+  .chk { display:inline-flex; gap:6px; align-items:center; font-size:13px; white-space:nowrap; } .chk i { width:16px; height:16px; border-radius:4px; background:var(--primary); color:#fff; font-size:11px; display:inline-flex; align-items:center; justify-content:center; font-style:normal; }
+  .r { display:grid; grid-template-columns:72px 120px 1fr; gap:12px; padding:10px 20px; line-height:1.7; border-left:3px solid transparent; }
+  .r .tm { color:var(--primary); font-variant-numeric:tabular-nums; font-size:13px; } .r .sp { color:var(--muted); font-size:13px; }
+  .r.on { background:var(--soft); border-left-color:var(--primary); font-weight:600; } .r.on .sp { color:var(--primary); }
+  .w { background:var(--warn-soft); color:var(--warn); border-radius:10px; padding:1px 8px; font-size:12px; font-weight:400; margin-left:8px; }
+  .mid { border-top:1px dashed #94a3b8; position:relative; height:0; } .mid span { position:absolute; right:8px; top:-9px; background:#fff; color:#64748b; font-size:11px; padding:0 6px; }
+  .back { background:var(--primary); color:#fff; border-color:var(--primary); }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-05 後台逐字稿：像聽音樂看歌詞</h1>
+  <p>示範科技回報 0003：網頁的逐字稿是一頁 10 筆的表格，不能播。改成整份連續往下捲，播到哪一句就亮哪一句，那一句停在畫面正中間。</p>
+  <ul>
+    <li>播放列黏在畫面上方：播放、退 15 秒、進 15 秒、進度、速度、「跟著播放捲動」（預設勾）</li>
+    <li>點時間或那一句，就從那裡播；反白選字不會誤觸播放</li>
+    <li>自己捲動時先不跟，播放列出現「回到播放位置」；取消勾選就完全不跟</li>
+    <li>沒有播放權限、錄音已刪除：沒有播放列，逐字稿照樣能看</li>
+  </ul>
+</header>
+<section>
+  <h2>1｜播放中，跟著捲</h2>
+  <p class="why">亮的那一句永遠在播放列以下、畫面底部以上的正中間。</p>
+  <div class="card">
+    <div class="ch"><b>逐字稿</b><span class="chk">只看待確認（12）</span></div>
+    <div class="bar"><span class="p">❚❚</span><span class="b">−15</span><span class="b">+15</span><span class="t">27:14 / 1:12:05</span><span class="tr"><i></i><u></u></span><span class="b">1.25×</span><span class="chk"><i>✓</i>跟著播放捲動</span></div>
+    <div class="r"><span class="tm">27:02</span><span class="sp">說話者 1</span><span>那我們先把上個月的客訴看完，再談人力。</span></div>
+    <div class="r"><span class="tm">27:08</span><span class="sp">說話者 2</span><span>客訴這邊總共七件，其中四件是同一個案場。<span class="w">待確認</span></span></div>
+    <div class="r on"><span class="tm">27:13</span><span class="sp">說話者 2</span><span>主要是夜班交接沒有寫紀錄，隔天早班不知道前一晚發生什麼事。</span></div>
+    <div class="r"><span class="tm">27:21</span><span class="sp">說話者 1</span><span>那交接表要改成一定要簽名才能下班。</span></div>
+    <div class="r"><span class="tm">27:26</span><span class="sp">說話者 3</span><span>我這週把表單改好，下週一開始用。</span></div>
+  </div>
+</section>
+<section>
+  <h2>2｜自己捲走了</h2>
+  <p class="why">聲音繼續播，畫面不動。按「回到播放位置」就捲回去繼續跟。</p>
+  <div class="card">
+    <div class="bar"><span class="p">❚❚</span><span class="b">−15</span><span class="b">+15</span><span class="t">27:40 / 1:12:05</span><span class="tr"><i></i><u></u></span><span class="b">1.25×</span><span class="b back">回到播放位置</span><span class="chk"><i>✓</i>跟著播放捲動</span></div>
+    <div class="r"><span class="tm">12:30</span><span class="sp">說話者 3</span><span>案場的設備盤點上禮拜做完了。</span></div>
+    <div class="r"><span class="tm">12:36</span><span class="sp">說話者 1</span><span>報廢的部分要先送單。</span></div>
+  </div>
+</section>
+</body>
+</html>

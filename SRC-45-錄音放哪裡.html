@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>SRC-45、SRC-46 錄音放哪裡 設計稿</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#f3f4f6;margin:0;padding:24px;color:#1f2937;font-size:14px}
+  h1{font-size:20px;margin:0 0 4px} h2{font-size:16px;margin:32px 0 12px}
+  .lead,.muted{color:#6b7280} .muted{font-size:13px} .lead{margin:0 0 24px}
+  .admin{width:1160px;background:#f5f6f8;border:1px solid #e5e7eb;border-radius:8px;padding:24px}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:24px}
+  .pad{padding:20px}
+  .head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px}
+  .head b{font-size:15px}
+  .btn{display:inline-block;border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:5px 12px;font-size:13px;white-space:nowrap}
+  .btn.p{background:#0078D4;color:#fff;border-color:#0078D4}
+  .chips{display:flex;gap:8px;margin-bottom:16px} .chip{background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:5px 12px}
+  table{width:100%;border-collapse:collapse} th{background:#f9fafb;text-align:left;font-size:13px;padding:8px 20px;color:#6b7280;font-weight:600} td{padding:10px 20px;border-top:1px solid #eef0f2}
+  .tag{border-radius:4px;padding:2px 8px;font-size:12px;background:#f3f4f6;color:#4b5563;white-space:nowrap} .ok{background:#ecfdf5;color:#047857} .warn{background:#fffbeb;color:#92400e} .use{background:#e6f2fb;color:#0065b3}
+  .alert{border-radius:8px;padding:10px 14px;margin-bottom:16px;background:#fffbeb;color:#92400e;display:flex;justify-content:space-between;align-items:center;gap:12px} .alert.i{background:#eff6ff;color:#1e40af}
+  .sw{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px} .sw i{flex:none;width:36px;height:20px;border-radius:10px;background:#d1d5db;margin-top:2px} .sw i.on{background:#0078D4}
+  .row{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .phone{width:360px;background:#fff;border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.08);overflow:hidden}
+  .bar{height:56px;display:flex;align-items:center;padding:0 16px;font-weight:600;border-bottom:1px solid #e5e7eb}
+  .c{padding:16px;display:flex;flex-direction:column;gap:12px;background:#fafafa}
+  .pc{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px} .pc h3{margin:0 0 6px;font-size:15px}
+  .pb{display:inline-block;border:1px solid #2563eb;color:#2563eb;border-radius:10px;padding:8px 14px;font-weight:600;margin:8px 8px 0 0;font-size:13px}
+  .pb.f{background:#2563eb;color:#fff} .t{color:#2563eb;font-weight:600;font-size:13px;margin:12px 12px 0 0;display:inline-block}
+  .dlg{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 32px rgba(0,0,0,.15);width:360px} .dlg h3{margin:0 0 8px}
+  .opt{border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin-top:8px} .opt.s{border-color:#2563eb;background:#eff6ff}
+  .cap{width:360px;font-size:13px;color:#4b5563;padding-left:18px} .cap li,.notes li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<h1>SRC-45、SRC-46 錄音放哪裡</h1>
+<p class="lead">順序：自己的雲端硬碟（組織允許才有）→ 組織的雲端硬碟 → 議跡。組織的設定在組織後台與 Flutter 的「組織管理」，自己的在 App／網頁版「我的」。</p>
+
+<h2>一、組織後台：系統設定 → 錄音放哪裡</h2>
+<div class="admin">
+  <h1 style="font-size:20px">錄音放哪裡</h1>
+  <p class="muted" style="margin:0 0 20px">會議的錄音與影片可以放在組織自己的雲端硬碟，不佔議跡的空間</p>
+  <div class="chips"><span class="chip">議跡 <b>1.2 GB</b>（24 個）</span><span class="chip">組織的雲端 <b>8.4 GB</b>（160 個）</span><span class="chip">員工自己的 <b>640 MB</b>（11 個）</span></div>
+  <div class="alert"><span>還有 12 個錄音（620 MB）不在現在用的位置，搬完之前請不要解除舊的連結。</span><span class="btn">搬到現在的位置</span></div>
+  <div class="card">
+    <div class="head"><b>新錄音放在哪裡</b><span><span class="btn">連結 Google 雲端硬碟</span> <span class="btn">連結 OneDrive</span> <span class="btn">連結 SharePoint</span> <span style="color:#0078D4;font-size:13px;margin-left:8px">需要 IT 管理員同意？</span></span></div>
+    <table>
+      <tr><th>位置</th><th>帳號</th><th>資料夾</th><th>狀態</th><th style="text-align:right">操作</th></tr>
+      <tr><td><b>Google 雲端硬碟</b></td><td>office@example.com</td><td>議跡錄音</td><td><span class="tag use">新錄音放這裡</span></td><td style="text-align:right"><span class="btn">選資料夾</span> <span class="btn">測試連線</span> <span class="btn" style="color:#b91c1c">解除連結</span></td></tr>
+      <tr><td><b>OneDrive</b></td><td>it@example.com</td><td>會議/錄音</td><td><span class="tag warn">要重新連結</span><div class="muted">授權失效，新錄音先放議跡</div></td><td style="text-align:right"><span class="btn">重新連結</span> <span class="btn" style="color:#b91c1c">解除連結</span></td></tr>
+      <tr><td><b>議跡</b><div class="muted">算在方案的儲存空間裡</div></td><td>—</td><td>—</td><td></td><td style="text-align:right"><span class="btn">改放這裡</span></td></tr>
+    </table>
+  </div>
+  <div class="card pad"><b style="font-size:15px">規則</b><div style="height:14px"></div>
+    <div class="sw"><i></i><div>內部機密的會議也放到組織的雲端硬碟<div class="muted">關閉時，內部機密會議的錄音放在議跡。限指定人員的會議一律放議跡。</div></div></div>
+    <div class="sw"><i class="on"></i><div>允許員工把錄音放在自己的雲端硬碟<div class="muted">員工離職、刪檔或收回授權後，那些錄音就播不了。停用帳號時會提醒你先搬回來。</div></div></div>
+  </div>
+  <div class="card"><div class="head"><b>放在員工自己雲端硬碟的錄音</b></div>
+    <table><tr><th>員工</th><th>錄音</th><th>大小</th><th style="text-align:right">操作</th></tr>
+    <tr><td>王小明 <span class="tag">已停用</span></td><td>8 個</td><td>480 MB</td><td style="text-align:right"><span class="btn">搬到組織的雲端</span> <span class="btn">搬到議跡</span></td></tr></table></div>
+</div>
+<ul class="notes">
+  <li>還沒連任何雲端：表格只有「議跡」一列，上方一句說明；平台沒設好的那一家不出現按鈕。</li>
+  <li>選好位置立刻生效。原本放在議跡的舊錄音會自動搬過去；放在「之前的雲端硬碟」的不會自己動，用黃色提示列提醒搬。</li>
+  <li>打開「允許員工用自己的」與「內部機密」都先跳確認，把後果寫完整；關閉直接關。</li>
+  <li>解除連結：那裡還有錄音就先說幾個、多大，提供「先搬到議跡」；沒有就一般確認。</li>
+  <li>手機寬度（Flutter）只看不改，跟其他組織設定一樣。</li>
+</ul>
+
+<h2>二、App／網頁版：我的 → 我的錄音放哪裡（SRC-46）</h2>
+<div class="row">
+  <div><div class="phone"><div class="bar">← 我的錄音放哪裡</div><div class="c">
+    <div class="muted">你錄的、上傳的錄音可以放在自己的雲端硬碟。會議的其他人照樣可以在議跡裡聽。</div>
+    <div class="pc"><h3>現在放在：組織的雲端硬碟</h3><div class="muted">還沒連結自己的雲端硬碟，照組織的設定。</div>
+      <span class="pb">連結 Google 雲端硬碟</span><span class="pb">連結 OneDrive</span></div>
+  </div></div><ul class="cap"><li>還沒連：一張卡寫現在放哪裡，兩顆連結按鈕。</li><li>入口在「我的」；組織沒開放就沒有這一列（手上還有舊連結或錄音的人才看得到）。</li></ul></div>
+  <div><div class="phone"><div class="bar">← 我的錄音放哪裡</div><div class="c">
+    <div class="pc"><h3>現在放在：我的 Google 雲端硬碟</h3><div class="muted">11 個錄音，640 MB</div></div>
+    <div class="pc"><h3>Google 雲端硬碟 <span class="tag ok">已連結</span></h3><div class="muted">帳號：me@example.com<br>資料夾：議跡錄音</div>
+      <span class="pb">選資料夾</span><span class="pb">測試連線</span><br><span class="t">改用組織的設定</span><span class="t" style="color:#b91c1c">解除連結</span></div>
+    <div class="pc" style="background:#fffbeb;border-color:#fde68a"><b>內部機密的會議不會放這裡</b><div class="muted">內部機密與限指定人員的會議，錄音一律照組織的設定放。</div></div>
+  </div></div><ul class="cap"><li>連好就開始用，不用再按一次。</li><li>授權失效：狀態變「要重新連結」，說明新錄音先照組織的設定放。</li></ul></div>
+  <div><div class="dlg"><h3>解除「Google 雲端硬碟」？</h3><div class="muted">那裡還有 11 個錄音（640 MB）。解除後這些錄音在議跡裡就播不了，檔案還在你的硬碟裡。</div>
+    <div class="opt s"><b>先搬到組織的位置</b><div class="muted">搬完再回來解除。背景處理，可以離開這一頁。</div></div>
+    <div class="opt"><b>直接解除</b><div class="muted">這些錄音會播不了；逐字稿與會議記錄不受影響。</div></div>
+    <div style="text-align:right;margin-top:16px;color:#2563eb;font-weight:600">取消　確定</div></div>
+    <div style="height:16px"></div>
+    <div class="pc" style="width:360px"><b>正在搬 11 個錄音</b><div class="muted">搬完（這裡不再顯示）再解除連結。新錄音已經改照組織的設定放。</div></div>
+    <ul class="cap"><li>沒有錄音在那裡：一般的解除確認，不跳選項。</li><li>搬的時候頁面上方一張卡顯示還剩幾個；搬不過來的顯示幾個，可以再試一次。</li></ul></div>
+</div>
+</body>
+</html>

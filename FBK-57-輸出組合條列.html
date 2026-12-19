@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-57 文件設定的輸出組合改回條列</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7; --info-soft: #e6f1fb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; }
+  .frame { width: 1180px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; } .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; } .tab.on { background: var(--info-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .card { background: #fff; border-radius: 10px; border: 1px solid var(--line); overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 10px 14px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  td { padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.grp td { background: #f8fafc; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 6px 14px; }
+  tr.off td { color: #9ca3af; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--info-soft); color: var(--primary); margin-left: 4px; }
+  .tag.n { background: #f3f4f6; color: #4b5563; } .tag.w { background: var(--warn-soft); color: var(--warn); }
+  .doc { white-space: nowrap; margin-right: 14px; }
+  .sw { display: inline-block; width: 34px; height: 20px; border-radius: 10px; background: #d1d5db; position: relative; vertical-align: middle; }
+  .sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .sw.on { background: var(--primary); } .sw.on::after { left: 16px; }
+  .small { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .ico { color: #6b7280; padding: 0 6px; } .ico.del { color: #dc2626; }
+  .btn { height: 28px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 8px; font-size: 13px; border: 1px solid #d1d5db; background: #fff; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-57 文件設定的輸出組合改回條列</h1>
+  <p>使用者 12/19：「我還是喜歡之前條列的排版，但不要那麼多欄位或資料，之前整個畫面都是資料，但你可以把常用的放外面設定，進階或不常用的，再彈出來設定」。
+  FBK-20 以前是「會議 × 每種文件 × 每種格式」的大表（欄位太多）；FBK-20 改成一種會議一張卡（一個畫面只看得到六張）。改成一種會議一列、六欄。</p>
+</header>
+<section class="board">
+  <div class="frame">
+    <div class="tabs"><span class="tab on">輸出組合</span><span class="tab">文件種類</span><span class="tab">版面範本</span><span class="tab">雲端硬碟</span></div>
+    <div class="card">
+      <table>
+        <tr><th style="width:22%">會議</th><th>產出文件</th><th style="width:120px">寄 Email</th><th style="width:170px">雲端硬碟</th><th style="width:80px">使用中</th><th style="width:90px">操作</th></tr>
+        <tr class="grp"><td colspan="6">會議類型</td></tr>
+        <tr><td>部門會議</td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span></td><td><span class="sw on"></span></td><td>Google 雲端硬碟</td><td><span class="sw on"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+        <tr><td>主管會議</td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span></td><td><span class="sw"></span></td><td>—</td><td><span class="sw on"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+        <tr><td>專案會議</td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span><span class="doc">待辦清單 <span class="tag">XLSX</span></span></td><td><span class="sw on"></span><span class="small">部分文件</span></td><td>—</td><td><span class="sw on"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+        <tr><td>跨部門會議</td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span></td><td><span class="sw"></span></td><td>—</td><td><span class="sw on"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+        <tr class="off"><td>董事會／股東會 <span class="tag n">停用</span></td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span></td><td><span class="sw"></span></td><td>—</td><td><span class="sw"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+        <tr><td>客戶會議</td><td style="color:var(--muted)">還沒有設定，發布後不會自動產出</td><td>—</td><td>—</td><td>—</td><td><span class="btn">設定</span></td></tr>
+        <tr class="grp"><td colspan="6">其他</td></tr>
+        <tr><td>其他會議<div class="small" style="margin:0">沒有類型、類型沒設組合的會議</div></td><td><span class="doc">會議記錄 <span class="tag">DOCX</span><span class="tag">PDF</span></span></td><td><span class="sw"></span></td><td>—</td><td><span class="sw on"></span></td><td><span class="ico">✎</span><span class="ico del">🗑</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">
+    外面直接改（點了馬上存）：<b>寄 Email</b>（開＝每份文件都寄給與會者；本來只有部分文件寄的標「部分文件」，點了變全部）、<b>使用中</b>。<br>
+    看得到但到「編輯」改：產出哪些文件與格式、送哪個雲端硬碟。<br>
+    「編輯」（✎）打開原本的對話框＝進階：格式、範本、AI 產生、收件人是誰、雲端硬碟改版方式、檔名規則、另外產的語言版、是不是預設。<br>
+    自審：① 1366 寬一個畫面看得到十幾種會議（卡片只看得到六種）。② 欄位只有六欄，沒有「每種文件 × 每種格式」那種一長排。③ 分組（會議類型／系列的例外／其他）用表格裡的分組列，表頭不排序（排了分組就散）。④ 沒有權限改的人：兩個開關變成文字「寄／—」「使用中／停用」，沒有操作欄。
+  </div>
+</section>
+</body>
+</html>
