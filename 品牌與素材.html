@@ -116,10 +116,10 @@ window.addEventListener('error', e => {
   img.replaceWith(box);
 }, true);
 </script>
-</head>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/brand.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
 <body>
 <header class="top"><div class="in">
-  <div class="brand"><img src="標誌/meettrace-mark.svg" alt="">議跡 MeetTrace 設計稿</div>
+  <div class="brand"><img loading=lazy src="標誌/meettrace-mark.svg" alt="">議跡 MeetTrace 設計稿</div>
   <nav>
     <a href="#art01">ART-01 產圖工具</a><a href="#art02">ART-02 視覺規範</a><a href="#art03">ART-03 標誌</a>
     <a href="#art05">ART-05 彩色圖示</a><a href="#art06">ART-06 主視覺與插圖</a>
@@ -132,9 +132,9 @@ window.addEventListener('error', e => {
   <div class="flow"><span>gen_art.py 批次</span><b>→</b><span>兩個帳號同時產（4 Neon → 預設）</span><b>→</b><span>原圖 docs/art-raw/&lt;批次&gt;/</span><b>→</b><span>去背、裁切、縮圖</span><b>→</b><span>docs/art-samples/&lt;批次&gt;/ ＋ _contact.png</span><b>→</b><span>docs/art-log.md</span></div>
   <h3>試圖（流程走通）</h3>
   <div class="row">
-    <figure style="width:220px"><img src="_assets/docs/art-raw/trial/trial_mic.png" alt="" style="width:200px"><figcaption>原圖 2048×2048（gemini-neon）</figcaption></figure>
-    <figure style="width:220px"><img src="_assets/docs/art-samples/trial/trial_mic.png" alt="" style="width:200px"><figcaption>去背、裁邊、512×512</figcaption></figure>
-    <figure class="dark" style="width:220px"><img src="_assets/docs/art-samples/trial/trial_mic.png" alt="" style="width:200px"><figcaption>深底看去背：邊緣乾淨</figcaption></figure>
+    <figure style="width:220px"><img loading=lazy src="_assets/docs/art-raw/trial/trial_mic.png" alt="" style="width:200px"><figcaption>原圖 2048×2048（gemini-neon）</figcaption></figure>
+    <figure style="width:220px"><img loading=lazy src="_assets/docs/art-samples/trial/trial_mic.png" alt="" style="width:200px"><figcaption>去背、裁邊、512×512</figcaption></figure>
+    <figure class="dark" style="width:220px"><img loading=lazy src="_assets/docs/art-samples/trial/trial_mic.png" alt="" style="width:200px"><figcaption>深底看去背：邊緣乾淨</figcaption></figure>
     <div class="col note">試圖發現：提示詞寫「app icon」時，Gemini 會自己加一塊圓角方塊底座。之後的去背圖一律加「no background tile, no app icon base」，圖示的底塊由畫面自己畫（顏色、圓角才會一致、深色模式才換得了）。</div>
   </div>
 </section>
@@ -147,7 +147,7 @@ window.addEventListener('error', e => {
   <div class="decision"><b>定案：A 柔和立體。</b>縮到 48px 輪廓最完整；深色底也站得住（C 的深藍線條在深色底上消失）；專業又有色彩，不是可愛卡通也不是整片灰白；材質與光線固定，配參考圖之後每批畫法穩定。B 扁平幾何乾淨但太常見，清單細線縮小後變雜點。</div>
   <h3>深色底與 48px</h3>
   <div class="grid g3">
-    <figure class="dark"><a href="_assets/docs/art-samples/style/_contact.png"><img src="_assets/docs/art-samples/style/_contact.png" alt=""></a><figcaption>總覽（左淺底、右深底；點開看大圖）</figcaption></figure>
+    <figure class="dark"><a href="_assets/docs/art-samples/style/_contact.png"><img loading=lazy src="_assets/docs/art-samples/style/_contact.png" alt=""></a><figcaption>總覽（左淺底、右深底；點開看大圖）</figcaption></figure>
     <figure><div id="small48" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div><figcaption>48px：A（上）B（中）C（下）</figcaption></figure>
     <figure class="dark"><div id="small48d" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"></div><figcaption>48px 深底</figcaption></figure>
   </div>
@@ -206,35 +206,35 @@ window.addEventListener('error', e => {
 
   <h3>向量化定稿（SVG 原稿：<code>docs/設計稿/標誌/</code>，由 <code>tools/imggen/logo_svg.py</code> 產生）</h3>
   <div class="grid g4">
-    <figure><img src="標誌/meettrace-mark.svg" alt="" style="width:160px"><figcaption>一般版 meettrace-mark.svg</figcaption></figure>
-    <figure><img src="標誌/meettrace-mark-small.svg" alt="" style="width:160px"><figcaption>小尺寸版 meettrace-mark-small.svg（16～32px）</figcaption></figure>
-    <figure><div style="color:#14213D"><img src="標誌/meettrace-mark-mono.svg" alt="" style="width:160px"></div><figcaption>單色版 meettrace-mark-mono.svg（currentColor，勾挖空）</figcaption></figure>
-    <figure class="dark"><img src="標誌/meettrace-notification.svg" alt="" style="width:96px;margin:32px auto"><figcaption>Android 通知小圖示（單色白，透明底）</figcaption></figure>
+    <figure><img loading=lazy src="標誌/meettrace-mark.svg" alt="" style="width:160px"><figcaption>一般版 meettrace-mark.svg</figcaption></figure>
+    <figure><img loading=lazy src="標誌/meettrace-mark-small.svg" alt="" style="width:160px"><figcaption>小尺寸版 meettrace-mark-small.svg（16～32px）</figcaption></figure>
+    <figure><div style="color:#14213D"><img loading=lazy src="標誌/meettrace-mark-mono.svg" alt="" style="width:160px"></div><figcaption>單色版 meettrace-mark-mono.svg（currentColor，勾挖空）</figcaption></figure>
+    <figure class="dark"><img loading=lazy src="標誌/meettrace-notification.svg" alt="" style="width:96px;margin:32px auto"><figcaption>Android 通知小圖示（單色白，透明底）</figcaption></figure>
   </div>
   <div class="grid g3" style="margin-top:14px">
-    <figure><img src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:56px"><figcaption>橫式字標（淺底）</figcaption></figure>
-    <figure class="dark"><img src="標誌/meettrace-logo-horizontal-dark.svg" alt="" style="height:56px"><figcaption>橫式字標（深底）</figcaption></figure>
-    <figure style="background:var(--primary)"><img src="標誌/meettrace-mark-mono.svg" alt="" style="width:64px;filter:brightness(0) invert(1)"><figcaption style="color:#fff">主色底上用單色白</figcaption></figure>
+    <figure><img loading=lazy src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:56px"><figcaption>橫式字標（淺底）</figcaption></figure>
+    <figure class="dark"><img loading=lazy src="標誌/meettrace-logo-horizontal-dark.svg" alt="" style="height:56px"><figcaption>橫式字標（深底）</figcaption></figure>
+    <figure style="background:var(--primary)"><img loading=lazy src="標誌/meettrace-mark-mono.svg" alt="" style="width:64px;filter:brightness(0) invert(1)"><figcaption style="color:#fff">主色底上用單色白</figcaption></figure>
   </div>
   <h3>定稿：小尺寸</h3>
   <div class="row">
     <div>
-      <div class="browser-tab"><img src="標誌/png/meettrace-mark-small_16.png" width="16" height="16" alt="">議跡 MeetTrace 管理後台</div>
-      <div class="sizes light"><img src="標誌/png/meettrace-mark-small_16.png" alt=""><img src="標誌/png/meettrace-mark-small_32.png" alt=""><img src="標誌/png/meettrace-mark_48.png" alt=""><img src="標誌/png/meettrace-mark_192.png" width="96" alt=""></div>
+      <div class="browser-tab"><img loading=lazy src="標誌/png/meettrace-mark-small_16.png" width="16" height="16" alt="">議跡 MeetTrace 管理後台</div>
+      <div class="sizes light"><img loading=lazy src="標誌/png/meettrace-mark-small_16.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark-small_32.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark_48.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark_192.png" width="96" alt=""></div>
     </div>
-    <div class="sizes dark"><img src="標誌/png/meettrace-mark-small_16.png" alt=""><img src="標誌/png/meettrace-mark-small_32.png" alt=""><img src="標誌/png/meettrace-mark_48.png" alt=""><img src="標誌/png/meettrace-mark_192.png" width="96" alt=""></div>
-    <div class="col note">16、32px 用小尺寸版；48px 起用一般版（軌跡在 48px 開始看得到）。對照：一般版直接縮到 16px <img src="標誌/png/meettrace-mark_16.png" alt="">，軌跡變成雜點，所以要分兩版。</div>
+    <div class="sizes dark"><img loading=lazy src="標誌/png/meettrace-mark-small_16.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark-small_32.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark_48.png" alt=""><img loading=lazy src="標誌/png/meettrace-mark_192.png" width="96" alt=""></div>
+    <div class="col note">16、32px 用小尺寸版；48px 起用一般版（軌跡在 48px 開始看得到）。對照：一般版直接縮到 16px <img loading=lazy src="標誌/png/meettrace-mark_16.png" alt="">，軌跡變成雜點，所以要分兩版。</div>
   </div>
   <h3>定稿：App 圖示</h3>
   <div class="row" style="align-items:center">
-    <div style="text-align:center"><div class="appicon"><img src="標誌/meettrace-app-icon.svg" alt="" style="width:100%;height:100%"></div><p class="note">iOS（系統裁圓角）<br>meettrace-app-icon.svg：方形、不透明</p></div>
-    <div style="text-align:center"><div class="adaptive"><img class="bg" src="標誌/meettrace-adaptive-background.svg" alt="" style="width:100%;height:100%"><img class="fg" src="標誌/meettrace-adaptive-foreground.svg" alt="" style="width:100%;height:100%"><div class="safe"></div><div class="vis"></div></div><p class="note">Android 自適應 108×108<br>虛線圓＝安全範圍（直徑 66）<br>細框＝一般會看到的範圍（72）</p></div>
+    <div style="text-align:center"><div class="appicon"><img loading=lazy src="標誌/meettrace-app-icon.svg" alt="" style="width:100%;height:100%"></div><p class="note">iOS（系統裁圓角）<br>meettrace-app-icon.svg：方形、不透明</p></div>
+    <div style="text-align:center"><div class="adaptive"><img loading=lazy class="bg" src="標誌/meettrace-adaptive-background.svg" alt="" style="width:100%;height:100%"><img loading=lazy class="fg" src="標誌/meettrace-adaptive-foreground.svg" alt="" style="width:100%;height:100%"><div class="safe"></div><div class="vis"></div></div><p class="note">Android 自適應 108×108<br>虛線圓＝安全範圍（直徑 66）<br>細框＝一般會看到的範圍（72）</p></div>
     <div class="masks" id="masks"></div>
     <div class="col note">啟動器會裁成圓形、圓角方形、水滴…，圖形整個在直徑 66 的安全圓裡，怎麼裁都完整。背景只放純色與一塊淡圓，不放細節。</div>
   </div>
   <h3>定稿：官網頁首</h3>
-  <div class="site-head" style="margin-bottom:10px"><div class="wm"><img src="標誌/meettrace-logo-horizontal.svg" alt="議跡 MeetTrace"></div><nav><span>功能</span><span>價格</span><span>常見問題</span></nav><span class="btn">免費試用</span></div>
-  <div class="site-head dark"><div class="wm"><img src="標誌/meettrace-logo-horizontal-dark.svg" alt="議跡 MeetTrace"></div><nav><span>功能</span><span>價格</span><span>常見問題</span></nav><span class="btn">免費試用</span></div>
+  <div class="site-head" style="margin-bottom:10px"><div class="wm"><img loading=lazy src="標誌/meettrace-logo-horizontal.svg" alt="議跡 MeetTrace"></div><nav><span>功能</span><span>價格</span><span>常見問題</span></nav><span class="btn">免費試用</span></div>
+  <div class="site-head dark"><div class="wm"><img loading=lazy src="標誌/meettrace-logo-horizontal-dark.svg" alt="議跡 MeetTrace"></div><nav><span>功能</span><span>價格</span><span>常見問題</span></nav><span class="btn">免費試用</span></div>
   <h3>給 ART-04 的檔案對照</h3>
   <table>
     <tr><th>要換的地方</th><th>用哪個 SVG</th></tr>
@@ -253,7 +253,7 @@ window.addEventListener('error', e => {
   <p class="lead">盤點 App、後台、官網<b>現有</b>的入口與分類圖示（清單與對照在 <code>docs/art-style.md</code> 第 9 節），照 A 柔和立體產一套，附定案樣張當參考圖。按鈕與表格列的操作圖示（編輯、刪除、下載…）維持線條圖示，不換。</p>
   <div class="decision"><b>進度（2026-12-09 22:30）：</b>40 個都產好（全部 gemini-neon），淺底、深底的總覽都看過，是同一套畫風與配色、去背乾淨；沒有重產。App 打包的大小（192px webp）合計約 323 KB，見 ART-06 的大小表。</div>
   <h3>總覽（左淺底、右深底）</h3>
-  <figure><img src="_assets/docs/art-samples/icons/_contact.png" alt=""><figcaption>docs/art-samples/icons/_contact.png</figcaption></figure>
+  <figure><img loading=lazy src="_assets/docs/art-samples/icons/_contact.png" alt=""><figcaption>docs/art-samples/icons/_contact.png</figcaption></figure>
   <h3>放在圓角底塊上（App 的用法：淺色模式底塊用分類色的淡色，深色模式用淡灰藍底塊）</h3>
   <div class="grid g8" id="iconTiles"></div>
   <h3>深色模式</h3>
@@ -269,12 +269,12 @@ window.addEventListener('error', e => {
   <h3>登入主視覺：同一套構圖，寬的給官網與後台，直的給 App</h3>
   <div class="row">
     <div class="col" style="flex:2 1 600px">
-      <div class="login-wide"><div class="form"><img src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:40px;align-self:flex-start"><b style="font-size:22px">登入</b><input placeholder="Email"><input placeholder="密碼" type="password"><span class="btn">登入</span><span class="note">或使用 Google／Microsoft 帳號</span></div>
+      <div class="login-wide"><div class="form"><img loading=lazy src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:40px;align-self:flex-start"><b style="font-size:22px">登入</b><input placeholder="Email"><input placeholder="密碼" type="password"><span class="btn">登入</span><span class="note">或使用 Google／Microsoft 帳號</span></div>
       <div class="art" style="background-image:url(_assets/docs/art-samples/hero/hero_wide_admin_1200x900.webp)"></div></div>
       <p class="note">後台登入頁示意：左邊表單、右邊主視覺（hero_wide_admin_1200x900.webp）</p>
     </div>
     <div class="phone"><div style="height:100%;background:url(_assets/docs/art-samples/hero/hero_tall_phone_720x1280.webp) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;gap:10px">
-      <img src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:34px;align-self:center"><span style="background:#0078D4;color:#fff;border-radius:10px;padding:12px;text-align:center">登入</span><span style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">立即體驗</span></div></div>
+      <img loading=lazy src="標誌/meettrace-logo-horizontal.svg" alt="" style="height:34px;align-self:center"><span style="background:#0078D4;color:#fff;border-radius:10px;padding:12px;text-align:center">登入</span><span style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center">立即體驗</span></div></div>
   </div>
   <div class="grid g3" id="heroGrid" style="margin-top:14px"></div>
   <h3>App 頁首背景（淡、低對比，字放左邊）</h3>
@@ -299,7 +299,7 @@ const themes = [['meeting', '會議桌'], ['recording', '錄音'], ['todo', '待
 const styleNames = { a: 'A 柔和立體', b: 'B 扁平幾何', c: 'C 等角線條' };
 put('styleGrid', Object.keys(styleNames).flatMap(k => themes.map(([t, n]) =>
   fig(`${S}style/${k}_${t}.png`, `${styleNames[k]}｜${n}`, k === 'a' ? 'chosen' : ''))).join(''));
-const smalls = Object.keys(styleNames).map(k => `<div style="display:flex;gap:8px">${themes.map(([t]) => `<img src="${S}style/${k}_${t}.png" width="48" height="48" alt="">`).join('')}</div>`).join('');
+const smalls = Object.keys(styleNames).map(k => `<div style="display:flex;gap:8px">${themes.map(([t]) => `<img loading=lazy src="${S}style/${k}_${t}.png" width="48" height="48" alt="">`).join('')}</div>`).join('');
 put('small48', smalls); put('small48d', smalls);
 // ART-03 標誌候選
 const logos = [
@@ -312,16 +312,16 @@ const logos = [
 ];
 put('logoGrid', logos.map(([c, n]) => fig(`${S}logo/${c}.png`, `${c}｜${n}`, c === 'l1_bubble_check' ? 'chosen' : '')).join(''));
 document.getElementById('logoSmall').insertAdjacentHTML('beforeend', logos.map(([c, n, v]) => {
-  const sz = [16, 32, 48].map(p => `<img src="${S}logo/small/${c}_${p}.png" width="${p}" height="${p}" alt="">`).join('');
-  return `<tr><td>${c}<br><span class="note">${n}</span></td><td><span class="browser-tab"><img src="${S}logo/small/${c}_16.png" width="16" height="16" alt="">議跡</span></td>
+  const sz = [16, 32, 48].map(p => `<img loading=lazy src="${S}logo/small/${c}_${p}.png" width="${p}" height="${p}" alt="">`).join('');
+  return `<tr><td>${c}<br><span class="note">${n}</span></td><td><span class="browser-tab"><img loading=lazy src="${S}logo/small/${c}_16.png" width="16" height="16" alt="">議跡</span></td>
     <td><div class="sizes light">${sz}</div></td><td><div class="sizes dark">${sz}</div></td><td>${v}</td></tr>`;
 }).join(''));
 put('logoApp', logos.map(([c, n]) => `<figure><div style="display:flex;gap:10px;justify-content:center">
-  <div class="appicon" style="background:#0078D4;width:72px;height:72px"><img src="${S}logo/${c}.png" alt="" style="filter:brightness(0) invert(1)"></div>
-  <div class="appicon" style="background:#fff;width:72px;height:72px;border-radius:50%"><img src="${S}logo/${c}.png" alt=""></div></div><figcaption>${c}</figcaption></figure>`).join(''));
-put('logoHeader', logos.slice(0, 6).map(([c]) => `<figure style="padding:0;border:0;background:none"><div class="site-head"><div class="wm"><img src="${S}logo/${c}.png" alt="">議跡 <span style="color:#0078D4">MeetTrace</span></div></div><figcaption>${c}</figcaption></figure>`).join(''));
+  <div class="appicon" style="background:#0078D4;width:72px;height:72px"><img loading=lazy src="${S}logo/${c}.png" alt="" style="filter:brightness(0) invert(1)"></div>
+  <div class="appicon" style="background:#fff;width:72px;height:72px;border-radius:50%"><img loading=lazy src="${S}logo/${c}.png" alt=""></div></div><figcaption>${c}</figcaption></figure>`).join(''));
+put('logoHeader', logos.slice(0, 6).map(([c]) => `<figure style="padding:0;border:0;background:none"><div class="site-head"><div class="wm"><img loading=lazy src="${S}logo/${c}.png" alt="">議跡 <span style="color:#0078D4">MeetTrace</span></div></div><figcaption>${c}</figcaption></figure>`).join(''));
 put('masks', [['50%', '圓形'], ['22%', '圓角方'], ['50% 50% 50% 12%', '水滴']].map(([r, n]) =>
-  `<div style="text-align:center"><div style="border-radius:${r};position:relative"><img src="標誌/meettrace-adaptive-background.svg" alt="" style="position:absolute;left:-25%;top:-25%;width:150%;height:150%"><img src="標誌/meettrace-adaptive-foreground.svg" alt="" style="position:absolute;left:-25%;top:-25%;width:150%;height:150%"></div><span class="note">${n}</span></div>`).join(''));
+  `<div style="text-align:center"><div style="border-radius:${r};position:relative"><img loading=lazy src="標誌/meettrace-adaptive-background.svg" alt="" style="position:absolute;left:-25%;top:-25%;width:150%;height:150%"><img loading=lazy src="標誌/meettrace-adaptive-foreground.svg" alt="" style="position:absolute;left:-25%;top:-25%;width:150%;height:150%"></div><span class="note">${n}</span></div>`).join(''));
 // ART-05 圖示
 const icons = [['home','首頁'],['meetings','會議'],['actions','追蹤事項'],['record','錄音'],['upload','上傳'],['transcript','逐字稿'],['minutes','會議記錄'],['confirm','確認事項'],
   ['documents','文件'],['qa','AI 問答'],['search','搜尋'],['notifications','通知'],['todo','個人待辦'],['calendar','行事曆'],['series','定期會議'],['account','我的帳號'],
@@ -329,10 +329,10 @@ const icons = [['home','首頁'],['meetings','會議'],['actions','追蹤事項'
   ['org_units','組織架構'],['org_profile','組織資訊'],['glossary','詞庫'],['ai_settings','AI 設定'],['reminders','提醒規則'],['channels','頻道通知'],['retention','保存政策'],['login_methods','登入方式'],
   ['plan','方案與用量'],['security','資料安全'],['guides','使用說明'],['feedback','問題回報'],['doc_text','Word'],['doc_slides','簡報'],['doc_sheet','試算表'],['doc_pdf','PDF']];
 const tints = ['#E6F2FA', '#E0F4F3', '#FFF3D6', '#FDE7E6', '#E3F5EC', '#EEE9FE'];
-const tile = (c, n, i, dark) => `<figure class="${dark ? 'dark' : ''}" style="background:none;border:0;padding:4px"><div class="tile" style="background:${dark ? '#E9F0F8' : tints[i % tints.length]}"><img src="${S}icons/${c}.png" alt=""></div><figcaption>${n}</figcaption></figure>`;
+const tile = (c, n, i, dark) => `<figure class="${dark ? 'dark' : ''}" style="background:none;border:0;padding:4px"><div class="tile" style="background:${dark ? '#E9F0F8' : tints[i % tints.length]}"><img loading=lazy src="${S}icons/${c}.png" alt=""></div><figcaption>${n}</figcaption></figure>`;
 put('iconTiles', icons.map(([c, n], i) => tile(c, n, i, false)).join(''));
 put('iconTilesDark', icons.map(([c, n], i) => tile(c, n, i, true)).join(''));
-const listCard = (c, title, hint) => `<div style="display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--sh1);padding:12px 14px;min-width:300px"><img src="${S}icons/${c}.png" width="40" height="40" alt=""><div><b>${title}</b><br><span class="note">${hint}</span></div><span style="margin-left:auto;color:var(--muted)">›</span></div>`;
+const listCard = (c, title, hint) => `<div style="display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--sh1);padding:12px 14px;min-width:300px"><img loading=lazy src="${S}icons/${c}.png" width="40" height="40" alt=""><div><b>${title}</b><br><span class="note">${hint}</span></div><span style="margin-left:auto;color:var(--muted)">›</span></div>`;
 put('iconInList', [['meetings', '會議', '最近的會議與記錄'], ['actions', '追蹤事項', '我負責與我交辦的'], ['todo', '個人待辦', '只有自己看得到'], ['notifications', '通知偏好', 'App、Email、LINE'], ['calendar', '行事曆連結', 'Google、Outlook'], ['feedback', '問題回報', '附上截圖']].map(a => listCard(...a)).join(''));
 // ART-06
 const B = '_assets/docs/art-samples/';
@@ -341,11 +341,11 @@ const screens = [['bg_home', '早安，王小明', '我的待辦 5 件・要我�
   ['bg_meetings', '會議', '本週 4 場', [['meetings', '產品週會', '今天 14:00・處理完成'], ['record', '客戶訪談', '錄音中'], ['series', '月度檢討', '每月第一個週一']]],
   ['bg_actions', '追蹤事項', '進行中 12・逾期 1', [['overdue', '報價單修訂', '已逾期 2 天'], ['actions', '上線檢查表', '進度 60%'], ['done_week', '本週完成', '7 件']]],
   ['bg_me', '王小明', '業務部・主管', [['notifications', '通知偏好', 'App、Email'], ['calendar', '行事曆連結', '已連 Google'], ['guides', '使用說明', '新手上路']]]];
-put('phones', screens.map(([bg, t, s, cards]) => `<div class="phone"><div class="hdr" style="background-image:url(${B}bg/${bg}_phone_1080x540.webp)"><h4>${t}</h4><p>${s}</p></div><div class="body">${cards.map(([c, a, h]) => `<div class="card"><img src="${S}icons/${c}.png" alt=""><div><b>${a}</b><br><span class="note">${h}</span></div></div>`).join('')}</div></div>`).join(''));
+put('phones', screens.map(([bg, t, s, cards]) => `<div class="phone"><div class="hdr" style="background-image:url(${B}bg/${bg}_phone_1080x540.webp)"><h4>${t}</h4><p>${s}</p></div><div class="body">${cards.map(([c, a, h]) => `<div class="card"><img loading=lazy src="${S}icons/${c}.png" alt=""><div><b>${a}</b><br><span class="note">${h}</span></div></div>`).join('')}</div></div>`).join(''));
 put('bgGrid', screens.map(([bg]) => fig(`${B}bg/${bg}_wide_1600x400.webp`, `${bg}：平板／桌機 1600×400`)).join(''));
 const empties = [['no_meetings', '還沒有會議', '按「錄音」或「上傳」開始第一場'], ['no_actions', '都完成了', '目前沒有要處理的追蹤事項'], ['no_notifications', '沒有新通知', '有新的指派或提醒會出現在這裡'], ['not_found', '找不到資料', '換個關鍵字試試'],
   ['no_documents', '還沒有文件', '確認會議記錄後可以產出文件'], ['offline', '目前離線', '連上網路後會自動更新'], ['error', '出了點問題', '請稍後再試一次'], ['no_permission', '沒有權限', '請向組織管理員申請']];
-const emptyFig = ([c, t, h]) => `<figure style="background:none;border:0"><img src="${B}empty/${c}.png" alt="" style="width:150px"><figcaption><b style="color:inherit">${t}</b><br>${h}</figcaption></figure>`;
+const emptyFig = ([c, t, h]) => `<figure style="background:none;border:0"><img loading=lazy src="${B}empty/${c}.png" alt="" style="width:150px"><figcaption><b style="color:inherit">${t}</b><br>${h}</figcaption></figure>`;
 put('emptyGrid', empties.map(emptyFig).join(''));
 put('emptyGridDark', empties.map(e => emptyFig(e).replace('style="background:none;border:0"', 'class="dark" style="border:0"').replace('style="width:150px"', 'style="width:150px;background:#E9F0F8;border-radius:50%;padding:12px"')).join(''));
 const SIZES = {"rows": [["hero/hero_tall_phone_1080x1920.webp", "官網／後台／App 登入", "1080×1920", "webp q80", "36 KB"], ["hero/hero_tall_phone_720x1280.webp", "App", "720×1280", "webp q80", "22 KB"], ["hero/hero_wide_admin_1200x900.webp", "官網／後台／App 登入", "1200×900", "webp q80", "36 KB"], ["hero/hero_wide_site_1920x1080.webp", "官網／後台／App 登入", "1920×1080", "webp q80", "46 KB"], ["hero/hero_wide_tablet_1600x1200.webp", "官網／後台／App 登入", "1600×1200", "webp q80", "51 KB"], ["bg/bg_actions_phone_1080x540.webp", "App", "1080×540", "webp q80", "13 KB"], ["bg/bg_actions_wide_1600x400.webp", "App 頁首", "1600×400", "webp q80", "16 KB"], ["bg/bg_home_phone_1080x540.webp", "App", "1080×540", "webp q80", "17 KB"], ["bg/bg_home_wide_1600x400.webp", "App 頁首", "1600×400", "webp q80", "20 KB"], ["bg/bg_me_phone_1080x540.webp", "App", "1080×540", "webp q80", "12 KB"], ["bg/bg_me_wide_1600x400.webp", "App 頁首", "1600×400", "webp q80", "15 KB"], ["bg/bg_meetings_phone_1080x540.webp", "App", "1080×540", "webp q80", "15 KB"], ["bg/bg_meetings_wide_1600x400.webp", "App 頁首", "1600×400", "webp q80", "16 KB"], ["icons/*.png × 40", "App（48dp × 4 倍）", "192×192", "轉 webp q82", "共 323 KB（平均 8 KB）"], ["empty/*.png × 8", "App（160dp × 3 倍）", "480×480", "轉 webp q82", "共 205 KB（平均 26 KB）"]], "note": "App 會打包的：手機頁首 4 張、手機登入 720×1280、圖示與空狀態轉 webp 後，合計約 607 KB（0.59 MB）。App 現在 mobile/assets/art 的 舊專案 舊圖是 1.31 MB，換掉舊圖後 App 大小減少約 0.72 MB。平板與官網用的大圖（1600、1920 寬）不進 App。"}; //SIZES

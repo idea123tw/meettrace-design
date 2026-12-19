@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.scr{position:relative;overflow:hidden;background:#F5F8FC;color:#14213D;font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:15px;font-weight:600}
+.status .ic{display:flex;gap:6px;align-items:center}
+.status .ic i{display:inline-block;width:17px;height:11px;border-radius:2px;background:#14213D}
+.status .ic i.b{width:24px;border-radius:3px;background:none;border:1.5px solid #14213D;position:relative}
+.status .ic i.b:after{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:14px;background:#14213D;border-radius:1px}
+h1{margin:0;font-size:26px;line-height:1.3;font-weight:700}
+h2{margin:0;font-size:20px;line-height:1.3;font-weight:700}
+.sub{margin:4px 0 0;color:#5B6472;font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600;color:#14213D}
+.input{height:48px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:16px;color:#14213D;gap:8px}
+.input.ph{color:#8A94A6}
+.input.focus{border:2px solid #0078D4;padding:0 13px;box-shadow:0 0 0 3px rgb(0 120 212/.15)}
+.input .grow{flex:1}
+.input .eye{color:#5B6472;font-size:14px;font-weight:600}
+.hint{font-size:13px;color:#5B6472;line-height:1.5}
+.btn{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;border:1px solid transparent}
+.btn.primary{background:#0078D4;color:#fff;box-shadow:0 1px 3px rgb(20 33 61/.10)}
+.btn.outline{background:#fff;border-color:#CBD5E1;color:#14213D;font-weight:600}
+.btn.ghost{background:transparent;color:#0078D4;font-weight:600}
+.btn.sm{height:40px;font-size:15px;padding:0 16px}
+.link{color:#0078D4;font-weight:600;text-decoration:none}
+.or{display:flex;align-items:center;gap:12px;color:#5B6472;font-size:14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#E3E8EF}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgb(20 33 61/.10)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.chip.info{background:#E6F2FA;color:#005A9E}
+.chip.warn{background:#FFF3D6;color:#8A5A00}
+.chip.danger{background:#FDE7E6;color:#C42B31}
+.chip.ok{background:#E3F5EC;color:#0B7A4B}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.box{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid #0078D4;background:#0078D4;position:relative;margin-top:1px}
+.box:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.box.off{background:#fff;border-color:#8A94A6}
+.box.off:after{display:none}
+.rule{display:flex;align-items:center;gap:8px;font-size:13px;color:#0B7A4B}
+.rule.no{color:#5B6472}
+.dot{width:16px;height:16px;border-radius:50%;background:#22A06B;position:relative;flex:none}
+.dot:after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rule.no .dot{background:#CBD5E1}
+.rule.no .dot:after{display:none}
+.g{width:20px;height:20px}
+.ms{width:18px;height:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ms i{display:block}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;flex:none}
+.scrim{position:absolute;inset:0;background:rgb(20 33 61/.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 24px 34px;box-shadow:0 -12px 32px rgb(20 33 61/.16)}
+.grab{width:40px;height:4px;border-radius:2px;background:#CBD5E1;margin:0 auto 16px}
+.banner{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:14px;line-height:1.45}
+.banner .btn{height:34px;font-size:14px;padding:0 12px;white-space:nowrap}
+.appbar{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.appbar .t{font-size:18px;font-weight:700;flex:1}
+.back{width:24px;height:24px;position:relative}
+.back:before{content:"";position:absolute;left:7px;top:6px;width:10px;height:10px;border:solid #14213D;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:#14213D;transform:translateX(-50%)}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='../book/d05_actions.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<div class="scr" style="width:390px;height:844px;background:#F5F8FC"><style>
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;background:#fff;border-top:1px solid #E3E8EF;display:flex;justify-content:space-around;padding:8px 6px 0}
+.tab{width:68px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;font-weight:600;color:#5B6472}
+.tab.on{color:#0078D4}
+.tab .rec{width:52px;height:52px;margin-top:-22px;border-radius:50%;background:#0078D4;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgb(0 120 212/.35);border:4px solid #fff}
+.badge{position:absolute;top:-5px;right:-7px;min-width:18px;height:18px;border-radius:9px;background:#C42B31;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+.sec h3{margin:0;font-size:17px;font-weight:700}
+.sec .more{font-size:14px;color:#0078D4;font-weight:600}
+.meta{font-size:13px;color:#5B6472;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row{display:flex;align-items:center;gap:12px}
+.ava{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.side{position:absolute;left:0;top:0;bottom:0;width:248px;background:#fff;border-right:1px solid #E3E8EF;padding:18px 14px}
+.nav{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:8px;font-size:15px;color:#14213D;font-weight:500}
+.nav.on{background:#E6F2FA;color:#005A9E;font-weight:700}
+.nav .n{margin-left:auto;font-size:12px;font-weight:700;background:#FDE7E6;color:#C42B31;border-radius:999px;padding:0 8px}
+.navh{font-size:12px;color:#8A94A6;font-weight:700;padding:14px 12px 6px;letter-spacing:.04em}
+.top{position:absolute;left:248px;right:0;top:0;height:64px;background:#fff;border-bottom:1px solid #E3E8EF;display:flex;align-items:center;gap:16px;padding:0 28px}
+.sbox{width:420px;height:40px;border-radius:8px;background:#F5F8FC;border:1px solid #E3E8EF;display:flex;align-items:center;gap:10px;padding:0 12px;color:#8A94A6;font-size:15px}
+.kbd{margin-left:auto;font-size:12px;border:1px solid #CBD5E1;border-radius:4px;padding:0 5px;color:#5B6472}
+.main{position:absolute;left:248px;right:0;top:64px;bottom:0;overflow:hidden}
+.iconbtn{position:relative;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.unread{width:8px;height:8px;border-radius:50%;background:#0078D4;flex:none}
+.tog{width:44px;height:26px;border-radius:13px;background:#0078D4;position:relative;flex:none}
+.tog:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.tog.off{background:#CBD5E1}
+.tog.off:after{right:auto;left:3px}
+.tog.lock{background:#8FC3EA}
+</style><div style="position:relative;height:130px;background:url(../_assets/docs/art-samples/bg/bg_actions_phone_1080x540.webp) center/cover"><div style="position:absolute;inset:0;background:linear-gradient(90deg,rgb(245 248 252/.95),rgb(245 248 252/.55) 60%,rgb(245 248 252/0)),linear-gradient(180deg,rgb(245 248 252/0) 60%,#F5F8FC)"></div><div style="position:relative"><div class="status"><span>9:41</span><span class="ic"><i></i><i style="width:15px"></i><i class="b"></i></span></div><div class="row" style="padding:10px 16px 0"><h1 style="flex:1">追蹤事項</h1><div class="iconbtn" style="background:#fff;border-radius:50%"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14213D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg></div><div class="iconbtn" style="background:#0078D4;border-radius:50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 5v14M5 12h14"/></svg></div></div></div></div><div style="display:flex;gap:18px;padding:0 16px;border-bottom:1px solid #E3E8EF"><div style="padding:10px 0 8px;font-size:15px;font-weight:700;white-space:nowrap;color:#0078D4;border-bottom:3px solid #0078D4">我負責的<span style="font-size:11px;background:#0078D4;color:#fff;border-radius:999px;padding:0 6px;margin-left:4px">4</span></div><div style="padding:10px 0 8px;font-size:15px;font-weight:600;white-space:nowrap;color:#5B6472;border-bottom:3px solid transparent">我協辦的<span style="font-size:11px;background:#E3E8EF;color:#5B6472;border-radius:999px;padding:0 6px;margin-left:4px">2</span></div><div style="padding:10px 0 8px;font-size:15px;font-weight:600;white-space:nowrap;color:#5B6472;border-bottom:3px solid transparent">要我確認<span style="font-size:11px;background:#E3E8EF;color:#5B6472;border-radius:999px;padding:0 6px;margin-left:4px">1</span></div><div style="padding:10px 0 8px;font-size:15px;font-weight:600;white-space:nowrap;color:#5B6472;border-bottom:3px solid transparent">我關注的</div></div><div style="padding:0 16px"><div style="font-size:13px;font-weight:700;color:#C42B31;padding:12px 0 8px">已逾期 · 2</div><div class="card" style="padding:14px 16px 14px 18px;position:relative;overflow:hidden;margin-bottom:10px"><div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#C42B31"></div><div style="font-size:16px;font-weight:700;line-height:1.4">寄出修正後的報價單給客戶</div><div style="display:flex;gap:6px;margin:8px 0"><span class="chip info">處理中</span><span class="chip danger">已逾期 2 天</span></div><div class="row" style="gap:10px"><div style="flex:1"><div style="height:6px;border-radius:3px;background:#E3E8EF"><div style="width:60%;height:6px;border-radius:3px;background:#0078D4"></div></div></div><span class="meta">60%</span></div><div class="meta" style="margin-top:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>每週業務會議 · AI-202612-0001</div></div><div class="card" style="padding:14px 16px 14px 18px;position:relative;overflow:hidden;margin-bottom:10px"><div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#C42B31"></div><div style="font-size:16px;font-weight:700;line-height:1.4">彙整第四季費用收據</div><div style="display:flex;gap:6px;margin:8px 0"><span class="chip warn">待確認</span><span class="chip danger">已逾期 1 天</span></div><div class="row" style="gap:10px"><div style="flex:1"><div style="height:6px;border-radius:3px;background:#E3E8EF"><div style="width:100%;height:6px;border-radius:3px;background:#22A06B"></div></div></div><span class="meta">100%</span></div><div class="meta" style="margin-top:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>月度財務檢討 · AI-202612-0004</div></div><div style="font-size:13px;font-weight:700;color:#8A5A00;padding:12px 0 8px">本週到期 · 1</div><div class="card" style="padding:14px 16px 14px 18px;position:relative;overflow:hidden;margin-bottom:10px"><div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#F5A524"></div><div style="font-size:16px;font-weight:700;line-height:1.4">預訂尾牙場地</div><div style="display:flex;gap:6px;margin:8px 0"><span class="chip" style="background:#EEF1F5;color:#5B6472">尚未開始</span><span class="chip warn">2 天後到期</span></div><div class="row" style="gap:10px"><div style="flex:1"><div style="height:6px;border-radius:3px;background:#E3E8EF"><div style="width:0%;height:6px;border-radius:3px;background:#0078D4"></div></div></div><span class="meta">0%</span></div><div class="meta" style="margin-top:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>尾牙籌備會 · AI-202612-0002</div></div><div style="font-size:13px;font-weight:700;color:#5B6472;padding:12px 0 8px">之後 · 1</div><div class="card" style="padding:14px 16px 14px 18px;position:relative;overflow:hidden;margin-bottom:10px"><div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:#CBD5E1"></div><div style="font-size:16px;font-weight:700;line-height:1.4">更新新人訓練清單</div><div style="display:flex;gap:6px;margin:8px 0"><span class="chip info">處理中</span><span class="chip" style="background:#EEF1F5;color:#5B6472">12/20 到期</span></div><div class="row" style="gap:10px"><div style="flex:1"><div style="height:6px;border-radius:3px;background:#E3E8EF"><div style="width:30%;height:6px;border-radius:3px;background:#0078D4"></div></div></div><span class="meta">30%</span></div><div class="meta" style="margin-top:6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>人資例會 · AI-202612-0003</div></div></div><div class="tabbar"><div class="tab"><div style="position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg></div>首頁</div><div class="tab"><div style="position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>會議</div><div class="tab"><div class="rec"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>錄音</div><div class="tab on"><div style="position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 11l2.5 2.5L16 9"/><rect x="3.5" y="3.5" width="17" height="17" rx="3"/></svg><span class="badge">2</span></div>追蹤事項</div><div class="tab"><div style="position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5B6472" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>我的</div></div><div class="home-ind"></div></div>
+</body></html>

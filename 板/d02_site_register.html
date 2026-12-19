@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.scr{position:relative;overflow:hidden;background:#F5F8FC;color:#14213D;font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:15px;font-weight:600}
+.status .ic{display:flex;gap:6px;align-items:center}
+.status .ic i{display:inline-block;width:17px;height:11px;border-radius:2px;background:#14213D}
+.status .ic i.b{width:24px;border-radius:3px;background:none;border:1.5px solid #14213D;position:relative}
+.status .ic i.b:after{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:14px;background:#14213D;border-radius:1px}
+h1{margin:0;font-size:26px;line-height:1.3;font-weight:700}
+h2{margin:0;font-size:20px;line-height:1.3;font-weight:700}
+.sub{margin:4px 0 0;color:#5B6472;font-size:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:14px;font-weight:600;color:#14213D}
+.input{height:48px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:16px;color:#14213D;gap:8px}
+.input.ph{color:#8A94A6}
+.input.focus{border:2px solid #0078D4;padding:0 13px;box-shadow:0 0 0 3px rgb(0 120 212/.15)}
+.input .grow{flex:1}
+.input .eye{color:#5B6472;font-size:14px;font-weight:600}
+.hint{font-size:13px;color:#5B6472;line-height:1.5}
+.btn{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;border:1px solid transparent}
+.btn.primary{background:#0078D4;color:#fff;box-shadow:0 1px 3px rgb(20 33 61/.10)}
+.btn.outline{background:#fff;border-color:#CBD5E1;color:#14213D;font-weight:600}
+.btn.ghost{background:transparent;color:#0078D4;font-weight:600}
+.btn.sm{height:40px;font-size:15px;padding:0 16px}
+.link{color:#0078D4;font-weight:600;text-decoration:none}
+.or{display:flex;align-items:center;gap:12px;color:#5B6472;font-size:14px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#E3E8EF}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgb(20 33 61/.10)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.chip.info{background:#E6F2FA;color:#005A9E}
+.chip.warn{background:#FFF3D6;color:#8A5A00}
+.chip.danger{background:#FDE7E6;color:#C42B31}
+.chip.ok{background:#E3F5EC;color:#0B7A4B}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.box{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid #0078D4;background:#0078D4;position:relative;margin-top:1px}
+.box:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.box.off{background:#fff;border-color:#8A94A6}
+.box.off:after{display:none}
+.rule{display:flex;align-items:center;gap:8px;font-size:13px;color:#0B7A4B}
+.rule.no{color:#5B6472}
+.dot{width:16px;height:16px;border-radius:50%;background:#22A06B;position:relative;flex:none}
+.dot:after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rule.no .dot{background:#CBD5E1}
+.rule.no .dot:after{display:none}
+.g{width:20px;height:20px}
+.ms{width:18px;height:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.ms i{display:block}
+.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:17px;flex:none}
+.scrim{position:absolute;inset:0;background:rgb(20 33 61/.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:12px 24px 34px;box-shadow:0 -12px 32px rgb(20 33 61/.16)}
+.grab{width:40px;height:4px;border-radius:2px;background:#CBD5E1;margin:0 auto 16px}
+.banner{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:14px;line-height:1.45}
+.banner .btn{height:34px;font-size:14px;padding:0 12px;white-space:nowrap}
+.appbar{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px}
+.appbar .t{font-size:18px;font-weight:700;flex:1}
+.back{width:24px;height:24px;position:relative}
+.back:before{content:"";position:absolute;left:7px;top:6px;width:10px;height:10px;border:solid #14213D;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.home-ind{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:#14213D;transform:translateX(-50%)}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='../book/d02_site_register.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<div class="scr" style="width:1280px;height:820px;background:#F5F8FC">
+  <div style="height:68px;background:#fff;border-bottom:1px solid #E3E8EF;display:flex;align-items:center;padding:0 48px;gap:28px;font-size:15px">
+    <img loading=lazy src="../標誌/meettrace-logo-horizontal.svg" style="height:30px"><span style="flex:1"></span><span>功能</span><span>價格</span><span>常見問題</span><span class="link">登入</span><span class="btn primary sm">免費試用</span>
+  </div>
+  <div style="position:relative;height:250px;overflow:hidden;background:linear-gradient(120deg,#E6F2FA,#F5F8FC)">
+    <img loading=lazy src="../_assets/docs/art-samples/hero/hero_wide_site_1920x1080.webp" style="position:absolute;right:-40px;top:-70px;width:760px;height:430px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%);mask-image:linear-gradient(90deg,transparent 0%,#000 35%)">
+    <div style="position:absolute;left:96px;top:56px;max-width:560px">
+      <div style="font-size:40px;font-weight:700;line-height:1.25">免費試用議跡</div>
+      <div style="font-size:17px;color:#3B4556;margin-top:12px">填好資料、收信驗證，就能開始用。試用 14 天或 5 小時會議處理時數，先到者為準。</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:40px;padding:0 96px;margin-top:-28px;position:relative">
+    <div class="card" style="flex:1;padding:32px 36px;box-shadow:0 4px 12px rgb(20 33 61/.12)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 20px">
+        <div class="field"><label>組織名稱</label><div class="input"><span class="grow">Acme 股份有限公司</span></div></div>
+        <div class="field"><label>統一編號（選填）</label><div class="input ph"><span class="grow"></span></div><div class="hint">8 碼數字；同一個統編只能試用一次</div></div>
+        <div class="field"><label>聯絡人姓名</label><div class="input"><span class="grow">Amy Chen</span></div></div>
+        <div class="field"><label>Email</label><div class="input"><span class="grow">amy.chen@example.com</span></div><div class="hint">驗證信會寄到這裡，之後也用這個信箱登入</div></div>
+        <div class="field"><label>密碼</label><div class="input"><span class="grow">••••••••••</span><span class="eye">顯示</span></div></div>
+        <div class="field"><label>驗證碼</label><div style="display:flex;gap:10px"><div style="width:120px;height:48px;border-radius:8px;background:repeating-linear-gradient(45deg,#EEF2F7 0 6px,#E3E8EF 6px 12px);display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:4px;color:#3B4556">7 + 5</div><div class="input ph" style="flex:1">答案</div></div></div>
+      </div>
+      <div class="check" style="margin-top:18px"><span class="box"></span><span>我已閱讀並同意<span class="link">服務條款</span>與<span class="link">隱私權政策</span></span></div>
+      <div class="btn primary" style="margin-top:20px;width:260px">寄驗證信、開始試用</div>
+    </div>
+    <div style="width:340px;padding-top:44px">
+      <div style="font-weight:700;font-size:18px">試用期間可以</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:14px;font-size:15px">
+        <div style="display:flex;gap:12px;align-items:center"><img loading=lazy src="../_assets/docs/art-samples/icons/record.png" style="width:40px;height:40px">用手機或上傳檔案錄會議</div>
+        <div style="display:flex;gap:12px;align-items:center"><img loading=lazy src="../_assets/docs/art-samples/icons/minutes.png" style="width:40px;height:40px">AI 整理逐字稿與會議記錄</div>
+        <div style="display:flex;gap:12px;align-items:center"><img loading=lazy src="../_assets/docs/art-samples/icons/actions.png" style="width:40px;height:40px">決議變成追蹤事項、到期提醒</div>
+        <div style="display:flex;gap:12px;align-items:center"><img loading=lazy src="../_assets/docs/art-samples/icons/security.png" style="width:40px;height:40px">不用信用卡，資料只屬於你的組織</div>
+      </div>
+      <div class="card" style="margin-top:20px;padding:14px 16px;box-shadow:none;background:#E6F2FA;font-size:14px;color:#005A9E">只想先看看？<b>立即體驗</b>示範組織，不用註冊。</div>
+    </div>
+  </div>
+</div>
+</body></html>

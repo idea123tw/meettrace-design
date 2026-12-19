@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<style>
+body{margin:0} *{box-sizing:border-box}
+.scr{position:relative;overflow:hidden;background:#fff;color:#14213D;font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:1200px;margin:0 auto}
+.m .wrap{width:auto;margin:0 20px}
+.t .wrap{width:auto;margin:0 32px}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:14px;font-weight:700;color:#0078D4;letter-spacing:.04em}
+.h1{font-size:52px;line-height:1.22;font-weight:800;letter-spacing:.01em}
+.m .h1{font-size:32px;line-height:1.3}
+.h2{font-size:34px;line-height:1.3;font-weight:800;text-align:center}
+.m .h2{font-size:24px}
+.lead{font-size:19px;color:#3D4A5C;line-height:1.7}
+.m .lead{font-size:16px}
+.sec-lead{font-size:17px;color:#5B6472;text-align:center;margin-top:10px}
+.m .sec-lead{font-size:15px}
+.sec{padding:96px 0} .m .sec{padding:56px 0}
+.tint{background:#F5F8FC}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:10px;font-size:17px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.btn.primary{background:#0078D4;color:#fff;box-shadow:0 6px 16px -6px rgb(0 120 212/.55)}
+.btn.outline{background:#fff;border-color:#CBD5E1;color:#14213D}
+.btn.white{background:#fff;color:#005A9E}
+.btn.ghost-w{background:transparent;border-color:rgb(255 255 255/.7);color:#fff}
+.btn.sm{height:40px;padding:0 16px;font-size:15px;border-radius:8px}
+.m .btn{height:48px;font-size:16px;padding:0 20px}
+.note{font-size:14px;color:#5B6472}
+.card{background:#fff;border:1px solid #E3E8EF;border-radius:16px}
+.chip{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.chip.info{background:#E6F2FA;color:#005A9E} .chip.ok{background:#E3F5EC;color:#0B7A4B} .chip.soon{background:#FFF3D6;color:#8A5A00}
+.ic{width:56px;height:56px;flex:none} .ic.sm{width:40px;height:40px} .ic.lg{width:72px;height:72px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6}
+.tick:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#E3F5EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230B7A4B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px}
+/* 頁首 */
+.hdr{height:72px;border-bottom:1px solid #E3E8EF;background:rgb(255 255 255/.92)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:36px}
+.hdr .logo{height:34px}
+.nav{display:flex;gap:28px;font-size:16px;font-weight:600;color:#3D4A5C}
+.nav .on{color:#0078D4}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:600}
+.lang{display:flex;align-items:center;gap:6px;color:#3D4A5C;border:1px solid #E3E8EF;border-radius:8px;padding:6px 10px;font-size:14px}
+.m .hdr{height:60px} .m .hdr .logo{height:28px}
+.burger{width:40px;height:40px;border-radius:8px;border:1px solid #E3E8EF;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:#14213D;border-radius:1px}
+/* 截圖外框 */
+.shot{display:block;filter:drop-shadow(0 30px 40px rgb(14 31 56/.18))}
+/* 頁尾（SITE-04：照海光食堂官網的頁尾——品牌欄＋排緊的連結欄，最下面版權與語言） */
+.ftr{background:#0B1A30;color:#C9D3E1;padding:64px 0 0;font-size:15px}
+.ftr .top{display:flex;gap:56px;align-items:flex-start}
+.ftr .brandcol{width:280px;flex:none}
+.ftr .brandcol p{margin:12px 0 18px;line-height:1.7}
+.ftr .maker{display:flex;align-items:center;gap:10px;margin-top:22px;color:#9FB0C6;font-size:14px}
+.ftr .maker img{height:48px}
+.ftr .cols{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ftr h4{margin:0 0 12px;color:#fff;font-size:15px}
+.ftr .links{display:flex;flex-direction:column;gap:2px}
+.ftr .links span{display:flex;align-items:center;min-height:36px;color:#C9D3E1}
+.ftr .bottom{margin-top:44px;padding:20px 0 24px;border-top:1px solid #22385A;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#9FB0C6}
+.ftr .langs{display:flex;align-items:center;gap:6px;border:1px solid #3A5074;border-radius:999px;padding:6px 16px;color:#E6EDF6}
+.ftr .langs b{color:#fff}
+.t .ftr .top{flex-direction:column;gap:36px}
+.t .ftr .brandcol{width:auto;max-width:420px}
+.t .ftr .cols{width:100%}
+.m .ftr{padding-top:44px}
+.m .ftr .top{flex-direction:column;gap:32px}
+.m .ftr .brandcol{width:auto}
+.m .ftr .cols{width:100%;grid-template-columns:1fr 1fr;gap:24px 20px}
+.m .ftr .bottom{flex-direction:column;align-items:flex-start;margin-top:32px}
+.store{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:10px;background:#000;color:#fff;border:1px solid #3A4A60}
+.store .k{font-size:11px;line-height:1.1;opacity:.85} .store .v{font-size:18px;font-weight:700;line-height:1.15}
+.store svg{width:24px;height:24px}
+.qr{width:112px;height:112px;border-radius:12px;background:#fff;padding:10px;border:1px solid #E3E8EF}
+.qr svg{display:block;width:100%;height:100%}
+.tabs{display:flex;background:#EEF2F7;border-radius:12px;padding:4px;gap:4px}
+.tabs span{flex:1;text-align:center;height:44px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-weight:700;color:#5B6472;font-size:16px}
+.tabs .on{background:#fff;color:#14213D;box-shadow:0 1px 3px rgb(14 31 56/.12)}
+.soc{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid #CBD5E1;background:#fff;color:#14213D}
+.soc.apple{background:#000;color:#fff;border-color:#000} .soc.line{background:#06C755;color:#fff;border-color:#06C755}
+.soc svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:12px;color:#8A94A6;font-size:14px} .or:before,.or:after{content:"";flex:1;height:1px;background:#E3E8EF}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld .in{height:48px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 14px;color:#14213D}
+.fld .in.ph{color:#8A94A6}
+.fld .hint{font-size:13px;color:#5B6472;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3D4A5C} .chk i{flex:none;width:20px;height:20px;border:1.5px solid #94A3B8;border-radius:5px;margin-top:1px}
+.chk i.on{background:#0078D4;border-color:#0078D4}
+.phone{width:360px;border-radius:36px;border:10px solid #14213D;background:#fff;overflow:hidden;position:relative}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgb(14 31 56/.25);padding:22px 20px 26px}
+.cmp td,.cmp th{padding:14px 18px;border-bottom:1px solid #E3E8EF;text-align:left;font-size:16px}
+.cmp th{font-size:14px;color:#5B6472;font-weight:700;background:#F5F8FC}
+.cmp td:last-child,.cmp th:last-child{white-space:nowrap}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='../book/s_features_m.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<div class="scr m" style="width:390px;height:8409px"><div class="hdr"><div class="wrap" style="gap:12px"><img loading=lazy class="logo" src="../標誌/meettrace-logo-horizontal.svg"><div class="right" style="gap:10px"><div class="btn primary sm">免費開始用</div><div class="burger"><i></i><i></i><i></i></div></div></div></div><div style="background:linear-gradient(#F5F8FC,#fff)"><div class="wrap" style="padding:40px 0 28px;text-align:center"><div class="eyebrow">功能介紹</div><h1 class="h1" style="margin-top:10px;font-size:30px">從錄音到結案，一套就搞定</h1><p class="lead" style="margin:14px auto 0;max-width:720px">議跡把會議的每一步串起來：錄音、整理、確認、產出文件、指派、提醒、回報、結案，每一項都追得到、回得去。</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px"><span class="chip info" style="font-size:14px;padding:6px 14px">錄音與上傳</span><span class="chip info" style="font-size:14px;padding:6px 14px">逐字稿校正</span><span class="chip info" style="font-size:14px;padding:6px 14px">AI 會議記錄</span><span class="chip info" style="font-size:14px;padding:6px 14px">文件產出與分享</span><span class="chip info" style="font-size:14px;padding:6px 14px">追蹤事項與提醒</span><span class="chip info" style="font-size:14px;padding:6px 14px">主管總覽與報表</span><span class="chip info" style="font-size:14px;padding:6px 14px">組織管理</span><span class="chip info" style="font-size:14px;padding:6px 14px">權限與資料安全</span></div></div></div><div class="sec "><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/record.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">錄音與上傳</h2><p class="note" style="font-size:16px;margin-top:6px">會議怎麼開都收得進來；手機直接錄，或把現有的檔案丟上來。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">App 一鍵錄音，錄完自動上傳</div><div class="tick">錄音中切到別的 App、鎖螢幕都不中斷；可以標記重點</div><div class="tick">上傳錄音、影片、逐字稿、PDF、簡報；同一場好幾段錄音會接起來</div><div class="tick">錄音可以放在組織自己的 Google 雲端硬碟、OneDrive 或 SharePoint</div><div class="tick">錄音前提醒告知與會者</div><div class="tick">掃描文件、圖片也能辨識文字（OCR）</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:190px;"></div></div></div><div class="sec tint"><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/transcript.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">逐字稿校正</h2><p class="note" style="font-size:16px;margin-top:6px">聽錯的字、認錯的人，邊聽邊改，改一次就記住。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">播到哪句亮哪句，畫面自動跟著捲</div><div class="tick">點一句就改，可以換說話者、拆開、合併</div><div class="tick">AI 照與會者名單猜說話者，把握度高的直接帶入</div><div class="tick">改掉聽錯的詞時順手加進專有名詞詞庫，下次辨識就對</div><div class="tick">已有逐字稿的會議補傳錄音，直接對上、不重新辨識</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:190px;"></div></div></div><div class="sec "><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/minutes.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">AI 會議記錄</h2><p class="note" style="font-size:16px;margin-top:6px">AI 依你的會議範本整理草稿，你只要確認、修改。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">依會議類型的範本產生會議記錄草稿</div><div class="tick">討論意見與正式決議分開列，每一段都回得到錄音的時間點</div><div class="tick">決議與待辦變成建議事項：AI 先填好主責人與期限，沒講清楚的標「待確認」</div><div class="tick">逐項採用、修改或不採用，也可以一次全部採用</div><div class="tick">編修、審核、發布，每一版都留著；可以翻譯成其他語言</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:350px"></div></div></div><div class="sec tint"><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/documents.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">文件產出與分享</h2><p class="note" style="font-size:16px;margin-top:6px">錄完音，就依設定拿到自己要的那一組文件。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">一次產出會議記錄、摘要、待辦清單、簡報</div><div class="tick">Word、PowerPoint、Excel、PDF，套用公司自己的範本</div><div class="tick">AI 看範本決定每一格放什麼，範本不用另外加標記</div><div class="tick">草稿與正式版分開，確認後才發正式版</div><div class="tick">送到文件區、Email、Google Drive、OneDrive</div><div class="tick">開分享連結給外部的人：不用登入就能下載，有期限、可以撤銷、帶浮水印</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px"><img loading=lazy class="ic lg" src="../_assets/docs/art-samples/icons/doc_text.png"><b>Word</b></div><div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px"><img loading=lazy class="ic lg" src="../_assets/docs/art-samples/icons/doc_slides.png"><b>PowerPoint</b></div><div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px"><img loading=lazy class="ic lg" src="../_assets/docs/art-samples/icons/doc_sheet.png"><b>Excel</b></div><div class="card" style="padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px"><img loading=lazy class="ic lg" src="../_assets/docs/art-samples/icons/doc_pdf.png"><b>PDF</b></div></div></div></div></div><div class="sec "><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/actions.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">追蹤事項與提醒</h2><p class="note" style="font-size:16px;margin-top:6px">會議決定的事有人負責、有期限，做完才算數。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">AI 擷取決議與待辦，建議主責人與期限，逐項由你確認</div><div class="tick">一位主責人、可以有協辦人，期限一次指派</div><div class="tick">主責人在 App 回報進度、完成比例，附上佐證</div><div class="tick">到期前提醒、逾期通知，站內、Email、推播都收得到</div><div class="tick">延期申請與主管核准</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:350px"></div></div></div><div class="sec tint"><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/stats.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">主管總覽與報表</h2><p class="note" style="font-size:16px;margin-top:6px">誰在做什麼、哪些逾期，打開就知道。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">個人儀表板：我的待辦、即將到期、已逾期</div><div class="tick">各單位完成率、準時率、逾期件數</div><div class="tick">前次會議沒做完的事，下次會議自動列出</div><div class="tick">逾期太久自動通知上一層主管</div><div class="tick">跨部門總覽，匯出 Excel</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:350px"></div></div></div><div class="sec "><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/members.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">組織管理</h2><p class="note" style="font-size:16px;margin-top:6px">組織、成員、通知怎麼設定，管理員自己就處理得了。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">組織架構、外部人員用 Excel 匯入匯出</div><div class="tick">沒有 Email 的同事也能加入：直接建立帳號，或把邀請連結用 LINE 傳給他</div><div class="tick">忘記密碼在登入頁自己重設，管理員也能替成員寄重設連結</div><div class="tick">通知信可以用組織自己的信箱寄出</div><div class="tick">AI 點數可以每人各一份，或整個組織共用</div><div class="tick">每一頁都有「說明」，看不懂的名詞點一下就知道</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:350px"></div></div></div><div class="sec tint"><div class="wrap" style="display:flex;flex-direction:column;gap:0;align-items:center"><div style="flex:1;min-width:0"><img loading=lazy class="ic" src="../_assets/docs/art-samples/icons/security.png"><h2 style="font-size:24px;font-weight:800;margin-top:14px">權限與資料安全</h2><p class="note" style="font-size:16px;margin-top:6px">會議內容是組織最重要的資料，我們這樣保護它（右圖：會議資料的機密等級欄）。</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">每個組織的資料完全隔離</div><div class="tick">傳輸全程加密，敏感資料加密儲存</div><div class="tick">依角色控管權限，重要操作都留稽核紀錄</div><div class="tick">會議的可見範圍與機密等級決定誰看得到、能不能播錄音</div><div class="tick">只用承諾不以客戶資料訓練模型的 AI 服務</div><div class="tick">原始錄音的保存期限可以設定，到期自動刪除</div><div class="tick">不建立聲紋：說話者由人指定是誰</div></div></div><div style="flex:none;display:flex;justify-content:center;margin-top:24px"><img loading=lazy class="shot" src="../_略/截圖略.svg" style="width:350px"></div></div></div><div style="background:linear-gradient(120deg,#005A9E,#0078D4 60%,#1A8BE6);color:#fff;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:url(../_assets/docs/art-samples/hero/hero_wide_site_1920x1080.webp) 62% center/cover;opacity:.16;mix-blend-mode:screen"></div><div class="wrap" style="position:relative;padding:56px 0;text-align:center"><div class="h2" style="color:#fff">下一場會議，就交給議跡</div><p style="margin-top:12px;font-size:15px;color:#D6ECFB">不用信用卡・永久免費，AI 點數每 5 小時、每週重置</p><div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap"><div class="btn white">免費開始用</div><div class="btn ghost-w">先看示範組織</div></div></div></div><div class="ftr"><div class="wrap"><div class="top"><div class="brandcol"><img loading=lazy src="../標誌/meettrace-logo-horizontal-dark.svg" style="height:34px"><p>開會錄音，AI 整理成會議記錄與待辦，追蹤每件事到完成。</p><div class="btn primary sm">免費開始用</div><div class="maker"><span>出品</span><img loading=lazy src="../_assets/admin/company/idea123-zh-dark.svg" alt="創意123"></div></div><div class="cols"><div><h4>產品</h4><div class="links"><span>功能介紹</span><span>價格</span><span>下載 App</span><span>常見問題</span></div></div><div><h4>支援</h4><div class="links"><span>先看示範組織</span><span>免註冊試用</span><span>登入</span></div></div><div><h4>創意123</h4><div class="links"><span>公司官網</span><span>更多作品</span></div></div><div><h4>條款與聯絡</h4><div class="links"><span>服務條款</span><span>隱私權政策</span><span>刪除帳號</span><span>聯絡我們</span></div></div></div></div><div class="bottom"><span>© 2026 創意一二三有限公司・議跡</span><span class="langs">🌐 <b>繁體中文</b> · English · 简体中文</span></div></div></div></div>
+</body></html>

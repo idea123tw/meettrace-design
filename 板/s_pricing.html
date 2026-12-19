@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<style>
+body{margin:0} *{box-sizing:border-box}
+.scr{position:relative;overflow:hidden;background:#fff;color:#14213D;font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:1200px;margin:0 auto}
+.m .wrap{width:auto;margin:0 20px}
+.t .wrap{width:auto;margin:0 32px}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:14px;font-weight:700;color:#0078D4;letter-spacing:.04em}
+.h1{font-size:52px;line-height:1.22;font-weight:800;letter-spacing:.01em}
+.m .h1{font-size:32px;line-height:1.3}
+.h2{font-size:34px;line-height:1.3;font-weight:800;text-align:center}
+.m .h2{font-size:24px}
+.lead{font-size:19px;color:#3D4A5C;line-height:1.7}
+.m .lead{font-size:16px}
+.sec-lead{font-size:17px;color:#5B6472;text-align:center;margin-top:10px}
+.m .sec-lead{font-size:15px}
+.sec{padding:96px 0} .m .sec{padding:56px 0}
+.tint{background:#F5F8FC}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:10px;font-size:17px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.btn.primary{background:#0078D4;color:#fff;box-shadow:0 6px 16px -6px rgb(0 120 212/.55)}
+.btn.outline{background:#fff;border-color:#CBD5E1;color:#14213D}
+.btn.white{background:#fff;color:#005A9E}
+.btn.ghost-w{background:transparent;border-color:rgb(255 255 255/.7);color:#fff}
+.btn.sm{height:40px;padding:0 16px;font-size:15px;border-radius:8px}
+.m .btn{height:48px;font-size:16px;padding:0 20px}
+.note{font-size:14px;color:#5B6472}
+.card{background:#fff;border:1px solid #E3E8EF;border-radius:16px}
+.chip{display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.chip.info{background:#E6F2FA;color:#005A9E} .chip.ok{background:#E3F5EC;color:#0B7A4B} .chip.soon{background:#FFF3D6;color:#8A5A00}
+.ic{width:56px;height:56px;flex:none} .ic.sm{width:40px;height:40px} .ic.lg{width:72px;height:72px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.6}
+.tick:before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:#E3F5EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230B7A4B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px}
+/* 頁首 */
+.hdr{height:72px;border-bottom:1px solid #E3E8EF;background:rgb(255 255 255/.92)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:36px}
+.hdr .logo{height:34px}
+.nav{display:flex;gap:28px;font-size:16px;font-weight:600;color:#3D4A5C}
+.nav .on{color:#0078D4}
+.hdr .right{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px;font-weight:600}
+.lang{display:flex;align-items:center;gap:6px;color:#3D4A5C;border:1px solid #E3E8EF;border-radius:8px;padding:6px 10px;font-size:14px}
+.m .hdr{height:60px} .m .hdr .logo{height:28px}
+.burger{width:40px;height:40px;border-radius:8px;border:1px solid #E3E8EF;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:#14213D;border-radius:1px}
+/* 截圖外框 */
+.shot{display:block;filter:drop-shadow(0 30px 40px rgb(14 31 56/.18))}
+/* 頁尾（SITE-04：照海光食堂官網的頁尾——品牌欄＋排緊的連結欄，最下面版權與語言） */
+.ftr{background:#0B1A30;color:#C9D3E1;padding:64px 0 0;font-size:15px}
+.ftr .top{display:flex;gap:56px;align-items:flex-start}
+.ftr .brandcol{width:280px;flex:none}
+.ftr .brandcol p{margin:12px 0 18px;line-height:1.7}
+.ftr .maker{display:flex;align-items:center;gap:10px;margin-top:22px;color:#9FB0C6;font-size:14px}
+.ftr .maker img{height:48px}
+.ftr .cols{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ftr h4{margin:0 0 12px;color:#fff;font-size:15px}
+.ftr .links{display:flex;flex-direction:column;gap:2px}
+.ftr .links span{display:flex;align-items:center;min-height:36px;color:#C9D3E1}
+.ftr .bottom{margin-top:44px;padding:20px 0 24px;border-top:1px solid #22385A;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#9FB0C6}
+.ftr .langs{display:flex;align-items:center;gap:6px;border:1px solid #3A5074;border-radius:999px;padding:6px 16px;color:#E6EDF6}
+.ftr .langs b{color:#fff}
+.t .ftr .top{flex-direction:column;gap:36px}
+.t .ftr .brandcol{width:auto;max-width:420px}
+.t .ftr .cols{width:100%}
+.m .ftr{padding-top:44px}
+.m .ftr .top{flex-direction:column;gap:32px}
+.m .ftr .brandcol{width:auto}
+.m .ftr .cols{width:100%;grid-template-columns:1fr 1fr;gap:24px 20px}
+.m .ftr .bottom{flex-direction:column;align-items:flex-start;margin-top:32px}
+.store{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 18px;border-radius:10px;background:#000;color:#fff;border:1px solid #3A4A60}
+.store .k{font-size:11px;line-height:1.1;opacity:.85} .store .v{font-size:18px;font-weight:700;line-height:1.15}
+.store svg{width:24px;height:24px}
+.qr{width:112px;height:112px;border-radius:12px;background:#fff;padding:10px;border:1px solid #E3E8EF}
+.qr svg{display:block;width:100%;height:100%}
+.tabs{display:flex;background:#EEF2F7;border-radius:12px;padding:4px;gap:4px}
+.tabs span{flex:1;text-align:center;height:44px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-weight:700;color:#5B6472;font-size:16px}
+.tabs .on{background:#fff;color:#14213D;box-shadow:0 1px 3px rgb(14 31 56/.12)}
+.soc{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:10px;font-weight:700;font-size:16px;border:1px solid #CBD5E1;background:#fff;color:#14213D}
+.soc.apple{background:#000;color:#fff;border-color:#000} .soc.line{background:#06C755;color:#fff;border-color:#06C755}
+.soc svg{width:20px;height:20px}
+.or{display:flex;align-items:center;gap:12px;color:#8A94A6;font-size:14px} .or:before,.or:after{content:"";flex:1;height:1px;background:#E3E8EF}
+.fld label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.fld .in{height:48px;border:1px solid #CBD5E1;border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 14px;color:#14213D}
+.fld .in.ph{color:#8A94A6}
+.fld .hint{font-size:13px;color:#5B6472;margin-top:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3D4A5C} .chk i{flex:none;width:20px;height:20px;border:1.5px solid #94A3B8;border-radius:5px;margin-top:1px}
+.chk i.on{background:#0078D4;border-color:#0078D4}
+.phone{width:360px;border-radius:36px;border:10px solid #14213D;background:#fff;overflow:hidden;position:relative}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 30px rgb(14 31 56/.25);padding:22px 20px 26px}
+.cmp td,.cmp th{padding:14px 18px;border-bottom:1px solid #E3E8EF;text-align:left;font-size:16px}
+.cmp th{font-size:14px;color:#5B6472;font-weight:700;background:#F5F8FC}
+.cmp td:last-child,.cmp th:last-child{white-space:nowrap}
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='../book/s_pricing.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<div class="scr" style="width:1440px;height:2399px"><div class="hdr"><div class="wrap"><img loading=lazy class="logo" src="../標誌/meettrace-logo-horizontal.svg"><div class="nav"><span class="">功能介紹</span><span class="on">價格</span><span class="">下載 App</span><span class="">常見問題</span></div><div class="right"><div class="lang">🌐 繁體中文 ▾</div><span>登入</span><div class="btn primary sm">免費開始用</div></div></div></div><div style="background:linear-gradient(#F5F8FC,#fff)"><div class="wrap" style="padding:80px 0 24px;text-align:center"><div class="eyebrow">價格</div><h1 class="h1" style="margin-top:10px;font-size:46px">永久免費，需要更多再升級</h1><p class="lead" style="margin-top:12px">免費方案不到期、全部功能都能用，AI 點數每 5 小時、每週重置。付費方案給更多點數、更多帳號，即將推出。</p></div></div><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:32px 0 0;max-width:960px"><div class="card" style="padding:32px"><span class="chip ok">免費方案</span><div style="font-size:40px;font-weight:800;margin-top:14px">NT$ 0</div><p class="note">不到期、不限會議時數；AI 點數每 5 小時、每週重置</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">全部功能都能用</div><div class="tick">不用信用卡</div><div class="tick">邀請朋友再拿獎勵點數</div><div class="tick">同一個統編、同一個 Email 只能開一個免費組織</div></div><div class="btn primary" style="width:100%;margin-top:26px">免費開始用</div><p class="note" style="text-align:center;margin-top:10px">不想填資料？<span style="color:#0078D4;font-weight:700">先免註冊試用 30 分鐘</span></p></div><div class="card" style="padding:32px;border:2px solid #0078D4;position:relative"><span class="chip soon">即將推出</span><div style="font-size:40px;font-weight:800;margin-top:14px">付費方案</div><p class="note">更多點數、更多帳號・價格照平台價目表（後台改價這裡跟著變）</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:20px"><div class="tick">更多 AI 點數</div><div class="tick">更多帳號</div><div class="tick">加購儲存空間</div><div class="tick">全部功能</div></div><div class="btn outline" style="width:100%;margin-top:26px">聯絡我們</div></div></div><div class="wrap" style="max-width:960px;padding-top:64px"><h2 style="font-size:24px;font-weight:800">加值服務</h2><table class="cmp card" style="width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;overflow:hidden"><tr><th>項目</th><th style="text-align:right">價格</th></tr><tr><td><b>加購儲存空間</b><div class="note">錄音、文件放不下時加購，付款後馬上可以用</div></td><td style="text-align:right">洽詢</td></tr></table><p class="note" style="margin-top:10px">價格以新台幣計，開立電子發票。</p></div><div class="sec"><div class="wrap" style="max-width:960px"><h2 style="font-size:24px;font-weight:800">付款常見問題</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px"><div class="card" style="padding:20px 22px"><div style="font-weight:800;font-size:17px">可以用哪些方式付款？</div><p class="note" style="font-size:15px;margin-top:6px">信用卡、每月自動扣款、ATM 轉帳、超商代碼；付款在網頁版完成，App 裡不收款。</p></div><div class="card" style="padding:20px 22px"><div style="font-weight:800;font-size:17px">可以開統編嗎？</div><p class="note" style="font-size:15px;margin-top:6px">可以。填了統一編號開公司發票；沒有統編時，電子發票寄到你填的信箱。</p></div><div class="card" style="padding:20px 22px"><div style="font-weight:800;font-size:17px">AI 點數用完了怎麼辦？</div><p class="note" style="font-size:15px;margin-top:6px">等 5 小時或每週的額度重置就能繼續用；邀請朋友拿到的獎勵點數，會在額度用完時自動補上。需要更多點數，付費方案即將推出。</p></div><div class="card" style="padding:20px 22px"><div style="font-weight:800;font-size:17px">付費方案到期沒續約，資料會怎樣？</div><p class="note" style="font-size:15px;margin-top:6px">會議與記錄變成唯讀，30 天前先通知；90 天後經確認才刪除全部資料。免費方案不會到期。</p></div></div><p style="margin-top:18px;color:#0078D4;font-weight:700">更多問題 → 常見問題</p></div></div><div style="background:linear-gradient(120deg,#005A9E,#0078D4 60%,#1A8BE6);color:#fff;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:url(../_assets/docs/art-samples/hero/hero_wide_site_1920x1080.webp) right center/cover;opacity:.16;mix-blend-mode:screen"></div><div class="wrap" style="position:relative;padding:80px 0;text-align:center"><div class="h2" style="color:#fff">下一場會議，就交給議跡</div><p style="margin-top:12px;font-size:18px;color:#D6ECFB">不用信用卡・永久免費，AI 點數每 5 小時、每週重置</p><div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap"><div class="btn white">免費開始用</div><div class="btn ghost-w">先看示範組織</div></div></div></div><div class="ftr"><div class="wrap"><div class="top"><div class="brandcol"><img loading=lazy src="../標誌/meettrace-logo-horizontal-dark.svg" style="height:34px"><p>開會錄音，AI 整理成會議記錄與待辦，追蹤每件事到完成。</p><div class="btn primary sm">免費開始用</div><div class="maker"><span>出品</span><img loading=lazy src="../_assets/admin/company/idea123-zh-dark.svg" alt="創意123"></div></div><div class="cols"><div><h4>產品</h4><div class="links"><span>功能介紹</span><span>價格</span><span>下載 App</span><span>常見問題</span></div></div><div><h4>支援</h4><div class="links"><span>先看示範組織</span><span>免註冊試用</span><span>登入</span></div></div><div><h4>創意123</h4><div class="links"><span>公司官網</span><span>更多作品</span></div></div><div><h4>條款與聯絡</h4><div class="links"><span>服務條款</span><span>隱私權政策</span><span>刪除帳號</span><span>聯絡我們</span></div></div></div></div><div class="bottom"><span>© 2026 創意一二三有限公司・議跡</span><span class="langs">🌐 <b>繁體中文</b> · English · 简体中文</span></div></div></div></div>
+</body></html>

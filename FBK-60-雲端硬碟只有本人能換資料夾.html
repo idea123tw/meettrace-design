@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-60 雲端硬碟連結：只有連結的本人能換資料夾、OneDrive 改成只碰議跡自己的資料夾</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --primary: #0078d4; --info-soft: #e6f1fb; --warn: #b45309; --warn-soft: #fef3c7; --ok: #047857; --ok-soft: #d1fae5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 24px; display: flex; flex-direction: column; gap: 28px; }
+  .label { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 16px 20px; max-width: 1180px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; color: #374151; font-size: 13px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: #f3f4f6; color: #374151; }
+  .tag.ok { background: var(--ok-soft); color: var(--ok); } .tag.warn { background: var(--warn-soft); color: var(--warn); }
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; } .hint.warn { color: var(--warn); }
+  .ib { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #d1d5db; margin-right: 4px; color: #374151; }
+  .ib.off { opacity: .0; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 40px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-60-雲端硬碟只有本人能換資料夾.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="doc">
+  <h1>FBK-60 雲端硬碟連結收緊權限</h1>
+  <p>12/19 使用者：「如果我用我私人的帳號，有這個管理權限的人，也同時會看到我資料夾下的東西嗎？」<br>
+  改成：瀏覽、換資料夾（含 Google 的資料夾選擇器）只有連結的本人能做；其他管理員看得到連到哪、可以解除連結。
+  OneDrive 新連結只拿「議跡自己的資料夾」的權限，固定放在「OneDrive／應用程式／議跡」。後台「文件設定 → 雲端硬碟」、「錄音放哪裡」、App 的同一頁都照這樣。</p>
+</header>
+
+<section class="board">
+  <div>
+    <div class="label">① 另一位管理員看到的（不是自己連的）：沒有「換資料夾」鈕，寫清楚誰才能換</div>
+    <div class="card">
+      <table>
+        <tr><th>名稱</th><th>帳號</th><th>資料夾</th><th>狀態</th><th>操作</th></tr>
+        <tr>
+          <td>Google 雲端硬碟 <span class="tag">Google</span></td><td>amy@example.com</td>
+          <td>會議文件<div class="hint">只有王小美能換資料夾</div></td>
+          <td><span class="tag ok">可用</span></td>
+          <td><span class="ib off">📂</span><span class="ib">⋯</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">② 連結的本人：OneDrive 新連結（小權限）固定放議跡的資料夾，沒有「換資料夾」鈕</div>
+    <div class="card">
+      <table>
+        <tr><th>名稱</th><th>帳號</th><th>資料夾</th><th>狀態</th><th>操作</th></tr>
+        <tr>
+          <td>OneDrive <span class="tag">OneDrive</span></td><td>amy@example.com</td>
+          <td>OneDrive／應用程式／議跡<div class="hint">議跡只碰得到這個資料夾，不能換</div></td>
+          <td><span class="tag ok">可用</span></td>
+          <td><span class="ib off">📂</span><span class="ib">⋯</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="label">③ 連結的本人：以前的 OneDrive 連結（大權限）照常可用，提示換成小權限</div>
+    <div class="card">
+      <table>
+        <tr><th>名稱</th><th>帳號</th><th>資料夾</th><th>狀態</th><th>操作</th></tr>
+        <tr>
+          <td>OneDrive <span class="tag">OneDrive</span></td><td>amy@example.com</td>
+          <td>會議記錄</td>
+          <td><span class="tag ok">可用</span> <span class="tag warn">權限較大</span>
+            <div class="hint warn">議跡目前碰得到整個 OneDrive。按「換成小權限」重新連結後只碰議跡自己的資料夾；<br>之前放在其他資料夾的檔案議跡就讀不到了（檔案還在你的 OneDrive）。</div></td>
+          <td><span class="ib">📂</span><span class="ib">🛡</span><span class="ib">⋯</span></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  自審：① 不是本人只拿掉按鈕、不藏資料夾名稱（其他管理員要知道文件送去哪）；後端也擋（403），畫面只是不讓人按到錯誤。
+  ② 小權限的資料夾是 Microsoft 規定的位置（應用程式／&lt;應用程式名稱&gt;），議跡第一次要時會自己建，不用使用者選。
+  ③ 「換成小權限」只給本人（重新連結要用他的 Microsoft 帳號登入）；提示把副作用講清楚，不強迫換。SharePoint 不變（文件庫本來就是公司的）。
+  App 的雲端硬碟頁、錄音放哪裡頁同一套規則與文字。
+</div>
+</body>
+</html>
