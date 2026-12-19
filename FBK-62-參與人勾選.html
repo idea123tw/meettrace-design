@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-62 參與人改成勾選、一次儲存</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --primary: #0078d4; --info-soft: #e6f1fb; --ok: #15803d; --ok-soft: #dcfce7; --bad: #dc2626; --bad-soft: #fee2e2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 24px; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 8px; max-width: 800px; }
+  .modal { width: 800px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; font-size: 14px; }
+  .mh { background: var(--info-soft); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; } .mh h3 { margin: 0; font-size: 17px; }
+  .mb { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  h4 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .ai { border: 1px solid #bfdbfe; background: #f8fbff; border-radius: 10px; padding: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .chk { display: flex; gap: 8px; align-items: flex-start; }
+  .box { width: 18px; height: 18px; border: 1.5px solid #9ca3af; border-radius: 4px; flex-shrink: 0; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; color: #fff; }
+  .box.on { background: var(--primary); border-color: var(--primary); }
+  .box.off { opacity: .45; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--info-soft); color: var(--primary); }
+  .tag.n { background: #f3f4f6; color: #4b5563; } .tag.ok { background: var(--ok-soft); color: var(--ok); } .tag.bad { background: var(--bad-soft); color: var(--bad); }
+  .btn { height: 28px; display: inline-flex; align-items: center; gap: 4px; padding: 0 10px; border-radius: 8px; font-size: 13px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.p { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.dis { opacity: .45; }
+  .btn.lg { height: 34px; padding: 0 14px; }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; color: var(--muted); flex: 1; }
+  .sel { height: 28px; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 8px; display: inline-flex; align-items: center; font-size: 13px; }
+  .seg { display: inline-flex; border: 1px solid #d1d5db; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+  .seg span { padding: 4px 14px; font-size: 13px; } .seg .on { background: var(--info-soft); color: var(--primary); font-weight: 600; }
+  .strike b { text-decoration: line-through; color: var(--muted); }
+  .mf { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 40px; }
+  .phone { width: 360px; background: #fff; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; font-size: 14px; }
+  .phone .top { padding: 14px 18px; display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; }
+  .phone .body { padding: 0 18px 12px; }
+  .phone .bar { border-top: 1px solid var(--line); padding: 10px 18px 16px; }
+  .phone .bar .btns { display: flex; gap: 8px; margin-top: 8px; } .phone .bar .btns span { flex: 1; justify-content: center; height: 40px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; } .chips span { border: 1px solid #d1d5db; border-radius: 16px; padding: 4px 10px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-62 參與人改成「勾一勾、一次儲存」</h1>
+  <p>使用者 12/19：「這參與人的方式很不友善，不能一次勾一勾再存嗎？」<br>
+  FBK-61 的對話框每個動作立刻存（加一位打一次 API、改主席打一次、移除打一次），沒有反悔的機會，也看不出這次改了什麼。
+  改成業界常見的「左邊挑人、右邊名單」：左邊勾選、右邊看結果與改身分，底部寫出這次會新增、移除、改身分幾位，按「儲存」才一次送出。</p>
+</header>
+<section class="board">
+  <div>
+    <div class="label">① 後台對話框（modal-xl 800、左右兩欄）：左邊挑人（同事／外部人員切換、搜尋＋搜尋鈕、勾選；同事分頁多一列「勾選整個單位」），
+      右邊是存檔後的名單（新加的標「新增」、要移除的劃掉並可復原），底部列出異動、「儲存」才送出</div>
+    <div class="modal">
+      <div class="mh"><h3>參與人（6）</h3><span>✕</span></div>
+      <div class="mb">
+        <div class="ai">
+          <h4><span>✨ 從逐字稿找到的人 <span class="muted">（不花點數，勾了才加）</span></span><span class="btn">全部勾選</span></h4>
+          <div class="row"><div class="chk"><span class="box on">✓</span><div><b>王冠宇</b> <span class="tag n">外部</span> <span class="muted">客戶公司 · 業務經理</span><br><span class="muted">NotebookLM 猜是說話者 2 · 逐字稿提到 4 次：「…冠宇說下週會給報價…」</span></div></div></div>
+          <div class="row"><div class="chk"><span class="box"></span><div><b>曾建華</b> <span class="muted">資訊部 · 經理</span><br><span class="muted">逐字稿提到 3 次：「…曾經理你那邊進度如何…」</span></div></div></div>
+          <div class="muted">猜到但這個組織找不到：林顧問（說話者 3）。是外部人員的話，先到「外部人員」新增再加進來。</div>
+        </div>
+        <div class="split">
+          <div>
+            <h4>挑人</h4>
+            <div class="seg"><span class="on">同事</span><span>外部人員</span></div>
+            <div style="display:flex;gap:8px;margin-bottom:8px"><div class="in">🔍 打名字或職稱找同事</div><span class="btn lg">搜尋</span></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><div class="in">業務部 ▾</div><span class="btn lg">勾選這個單位</span></div>
+            <div class="muted" style="margin-bottom:8px"><span class="box" style="display:inline-flex;vertical-align:-4px"></span> 含下層單位　　→ 勾了業務部 3 位（1 位本來就在）</div>
+            <div class="row"><div class="chk"><span class="box on">✓</span><div><b>陳主任</b><br><span class="muted">總經理室 · 主任</span></div></div><span class="muted">主席</span></div>
+            <div class="row"><div class="chk"><span class="box on">✓</span><div><b>李小華</b><br><span class="muted">業務部 · 專員</span></div></div></div>
+            <div class="row"><div class="chk"><span class="box on">✓</span><div><b>張志明</b><br><span class="muted">業務部 · 主任</span></div></div></div>
+            <div class="row"><div class="chk"><span class="box"></span><div><b>黃美玲</b><br><span class="muted">資訊部 · 工程師</span></div></div></div>
+            <div style="text-align:center;margin-top:6px"><span class="btn">載入更多</span></div>
+          </div>
+          <div>
+            <h4><span>名單（6）</span></h4>
+            <div class="row"><div><b>陳主任</b></div><span><span class="sel">主席 ▾</span> <span class="btn dis" title="主席、記錄人不能移除">🗑</span></span></div>
+            <div class="row"><div><b>曾小芬</b></div><span><span class="sel">記錄人 ▾</span> <span class="btn dis">🗑</span></span></div>
+            <div class="row"><div><b>李小華</b> <span class="tag ok">新增</span></div><span><span class="sel">參與人 ▾</span> <span class="btn" style="color:#dc2626">🗑</span></span></div>
+            <div class="row"><div><b>張志明</b> <span class="tag ok">新增</span></div><span><span class="sel">參與人 ▾</span> <span class="btn" style="color:#dc2626">🗑</span></span></div>
+            <div class="row"><div><b>王冠宇</b> <span class="tag ok">新增</span> <span class="tag n">外部</span><br><span class="muted">客戶公司 · 業務經理</span></div><span class="btn" style="color:#dc2626">🗑</span></div>
+            <div class="row"><div><b>林經理</b> <span class="tag">身分改了</span></div><span><span class="sel">參與人 ▾</span> <span class="btn" style="color:#dc2626">🗑</span></span></div>
+            <div class="row strike"><div><b>吳建國</b> <span class="tag bad">將移除</span></div><span class="btn">↶ 復原</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mf"><span class="muted">將新增 3 位、移除 1 位、改身分 1 位</span><span><span class="btn lg">取消</span> <span class="btn p lg">儲存</span></span></div>
+    </div>
+  </div>
+  <div>
+    <div class="label">② 沒有變更：底部寫「還沒有變更」、儲存不能按、左邊按鈕叫「關閉」。<br>有變更時按叉叉或取消：先問「還沒儲存」（留在這裡／放棄變更）</div>
+    <div class="modal" style="width:520px">
+      <div class="mf" style="border-top:0"><span class="muted">還沒有變更</span><span><span class="btn lg">關閉</span> <span class="btn p lg dis">儲存</span></span></div>
+    </div>
+    <div class="label" style="margin-top:20px">③ 存好之後：有新加的人、看得到逐字稿 → 對話框留著，底部換成「依新名單重新判斷說話者（約 2 點）」；沒加人就直接關</div>
+    <div class="modal" style="width:520px">
+      <div class="mf" style="border-top:0"><span class="muted">名單變了，說話者可以依新名單重新判斷 · 約 2 點</span><span><span class="btn lg">依新名單重新判斷說話者</span> <span class="btn p lg">關閉</span></span></div>
+    </div>
+  </div>
+  <div>
+    <div class="label">④ App 參與人面板：一樣先改暫存，底部一列寫異動＋「儲存」（加同事、外部人員、整個單位、逐字稿找到的人都只改暫存）</div>
+    <div class="phone">
+      <div class="top"><span>參與人</span><span>✕</span></div>
+      <div class="body">
+        <div class="chips"><span>＋ 同事</span><span>＋ 整個單位</span><span>＋ 外部人員</span></div>
+        <div class="row"><div><b>陳主任</b><br><span class="muted">主席、記錄人在「編輯」換人</span></div><span class="tag">主席</span></div>
+        <div class="row"><div><b>曾小芬</b></div><span class="tag">記錄人</span></div>
+        <div class="row"><div><b>李小華</b> <span class="tag ok">新增</span></div><span><span class="tag n">參與人 ▾</span> ✕</span></div>
+        <div class="row"><div><b>王冠宇</b> <span class="tag ok">新增</span></div><span><span class="tag n">外部</span> ✕</span></div>
+        <div class="row strike"><div><b>吳建國</b> <span class="tag bad">將移除</span></div><span>↶</span></div>
+      </div>
+      <div class="bar"><span class="muted">將新增 2 位、移除 1 位</span><div class="btns"><span class="btn">取消</span><span class="btn p">儲存</span></div></div>
+    </div>
+  </div>
+</section>
+<div class="note">
+  <b>一次儲存</b>：新 API <code>PUT /meetings/{id}/participants</code> 帶整份名單（同事、外部人員、主席、記錄人），後端在同一個交易裡算差異：新增、移除、改身分，寫一筆稽核紀錄。
+  權限跟原本的參與人 API 一樣（<code>meeting:manage_participants</code>＋這場的 manage_participants）。原本單筆、批次、改身分、移除的 API 保留（其他地方還在用）。<br>
+  <b>規則照舊</b>：主席、記錄人只能是同事；記錄人一定要有；主席、記錄人不能直接移除（名單上的垃圾桶不能按，先把身分換給別人或改成參與人）；
+  設別人當主席或記錄人，原本那位自動變成參與人。新加的同事、外部人員要是啟用中的；原本就在名單上、後來停用的照樣留著。<br>
+  <b>單位</b>：選單位（可含下層）按「勾選這個單位」，就把裡面在職的人全部勾起來（只改暫存），存之前還能一個一個取消。<br>
+  <b>逐字稿找到的人</b>：改成勾選，勾了就進暫存名單；「全部勾選」一次勾完。<br>
+  <b>同時有人改</b>：存的時候拿畫面打開時看到的名單比對，打開之後別人加的人不會被這次的儲存移除。
+</div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-54 外部人員：先建公司、人選公司；人可以有手機與多支電話＋分機</title>
+<style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --bg: #f5f7fa; --primary: #0078d4; --info-soft: #e6f1fb; --danger: #dc2626; --ok: #15803d; --ok-soft: #dcfce7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 24px; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .frame { width: 1180px; background: var(--bg); border-radius: 10px; border: 1px solid #d1d5db; padding: 20px 24px; font-size: 14px; }
+  .ph { background: var(--info-soft); border-radius: 10px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .ph h2 { margin: 0; font-size: 22px; } .ph p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 8px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; white-space: nowrap; }
+  .btn.p { background: var(--primary); color: #fff; border-color: var(--primary); } .btn.s { height: 28px; padding: 0 10px; font-size: 13px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; } .tab { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; } .tab.on { background: var(--info-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .tab .n { display: inline-block; margin-left: 6px; font-size: 12px; background: #eef2f7; border-radius: 8px; padding: 0 6px; }
+  .filter { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .input { height: 34px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; padding: 0 10px; display: flex; align-items: center; color: var(--muted); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--info-soft); color: var(--primary); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .card { background: #fff; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 16px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 10px 14px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  td { padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  a { color: var(--primary); text-decoration: none; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--ok-soft); color: var(--ok); }
+  .badge.n { background: #f3f4f6; color: #4b5563; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .modal { width: 640px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.15); overflow: hidden; font-size: 14px; }
+  .mh { background: var(--info-soft); height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; } .mh h3 { margin: 0; font-size: 17px; }
+  .mb { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .fr { display: flex; gap: 12px; } .fg { display: flex; flex-direction: column; gap: 4px; flex: 1; } .fg label { font-size: 13px; font-weight: 600; }
+  .dd { border: 1px solid #d1d5db; border-radius: 8px; background: #fff; box-shadow: 0 6px 16px rgba(0,0,0,.1); margin-top: 2px; }
+  .dd div { padding: 6px 12px; border-bottom: 1px solid #f1f5f9; } .dd .on { background: var(--info-soft); } .dd small { display: block; color: var(--muted); }
+  .hint { background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; color: #374151; }
+  .ph-row { display: grid; grid-template-columns: 110px 1fr 90px 34px; gap: 8px; align-items: center; }
+  .mf { border-top: 1px solid var(--line); padding: 12px 20px; display: flex; justify-content: flex-end; gap: 8px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; font-size: 13px; color: #374151; max-width: 1180px; line-height: 1.7; margin: 0 40px 24px; }
+  .row { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .phone { width: 360px; background: #fff; border-radius: 28px; border: 8px solid #1f2937; padding: 16px; font-size: 14px; }
+  .pill { display: inline-block; border-radius: 999px; padding: 4px 12px; background: #eef2f7; margin-right: 4px; font-size: 13px; } .pill.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.15); font-weight: 600; }
+  .tile { border-bottom: 1px solid var(--line); padding: 10px 0; } .tile b { display: block; }
+  .field { border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="doc">
+  <h1>FBK-54 外部人員：先建公司、人選公司；人可以有手機與多支電話＋分機</h1>
+  <p>使用者 12/19：「建的時候每個人都要填公司及公司電話，這些是重複的，因此要先建公司才對，而客戶的資料是被選出來的，然後客戶裡會可以建手機跟額外的電話及分機」。
+  原本外部人員一筆一個人、公司是一格文字、電話只有一格：範例電子的四個人各打一次公司與總機。</p>
+</header>
+
+<section class="board">
+  <div class="label">① 外部人員頁：上面兩個頁籤「人員／公司」。人員的「公司」欄點了＝只看這家的人（篩選列出現小籤，按 × 取消）</div>
+  <div class="frame">
+    <div class="ph"><div><h2>外部人員</h2><p>共 4 位</p></div>
+      <div style="display:flex;gap:8px"><span class="btn">⟳ 重新整理</span><span class="btn">⇩ 匯出 Excel</span><span class="btn">⇧ 匯入</span><span class="btn p">＋ 新增</span></div></div>
+    <div class="tabs"><span class="tab on">人員<span class="n">4</span></span><span class="tab">公司<span class="n">2</span></span></div>
+    <div class="filter"><div class="input" style="width:320px">🔍 搜尋姓名、公司或完整 Email</div><span class="btn">🔍 搜尋</span><span class="chip">公司：範例電子電機 ✕</span><span class="muted">○ 含已停用</span></div>
+    <div class="card">
+      <table>
+        <tr><th>姓名 ⇅</th><th>公司 ⇅</th><th>職稱 ⇅</th><th>Email ⇅</th><th>電話 ⇅</th><th>狀態 ⇅</th><th>操作</th></tr>
+        <tr><td>林大華</td><td><a>範例電子電機</a></td><td>採購經理</td><td>lin@example.com</td><td>手機 0900-000-000<br><span class="muted">公司 0900-000-000 分機 305 · 另 1 支</span></td><td><span class="badge">使用中</span></td><td class="muted">✎ ⊘ 🗑</td></tr>
+        <tr><td>陳美玲</td><td><a>範例電子電機</a></td><td>工程師</td><td>—</td><td>公司 0900-000-000 分機 210</td><td><span class="badge">使用中</span></td><td class="muted">✎ ⊘ 🗑</td></tr>
+        <tr><td>王志明</td><td><a>範例電子電機</a></td><td>協理</td><td>wang@example.com</td><td>手機 0900-000-000</td><td><span class="badge">使用中</span></td><td class="muted">✎ ⊘ 🗑</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="row">
+    <div>
+      <div class="label">② 新增／編輯外部人員（modal-lg）：公司用「選一個」的搜尋框挑；找不到就最後一列「＋ 新增公司」，當場補總機、地址</div>
+      <div class="modal">
+        <div class="mh"><h3>新增外部人員</h3><span>✕</span></div>
+        <div class="mb">
+          <div class="fr"><div class="fg"><label>姓名 *</label><div class="input">林大華</div></div>
+            <div class="fg"><label>公司</label><div class="input">🔍 範例電子</div>
+              <div class="dd"><div class="on"><b>範例電子電機</b><small>總機 0900-000-000 · 台北市中山區…</small></div><div><b>範例電子工程顧問</b><small>總機 0900-000-000</small></div><div style="color:var(--primary)">＋ 新增公司「範例電子」</div></div>
+            </div></div>
+          <div class="hint">🏢 範例電子電機　總機 0900-000-000　台北市中山區民生東路… <span class="muted">（公司的資料在「公司」頁籤改，所有人一起變）</span></div>
+          <div class="fr"><div class="fg"><label>職稱</label><div class="input">採購經理</div></div><div class="fg"><label>Email</label><div class="input">lin@example.com</div></div></div>
+          <div class="fg"><label>電話</label>
+            <div class="ph-row"><div class="input">手機 ▾</div><div class="input">+886 ▾ 0900-000-000</div><div class="input" style="color:#d1d5db">—</div><span>✕</span></div>
+            <div class="ph-row"><div class="input">公司電話 ▾</div><div class="input" style="color:#9ca3af">+886 ▾ 空白＝公司總機</div><div class="input">分機 305</div><span>✕</span></div>
+            <div class="ph-row"><div class="input">其他 ▾</div><div class="input">+886 ▾ 0277001234</div><div class="input" style="color:#d1d5db">—</div><span>✕</span></div>
+            <div><span class="btn s">＋ 加一支電話</span> <span class="muted">分機只有「公司電話」有；號碼空白就是撥公司總機轉分機</span></div>
+          </div>
+          <div class="fr"><div class="fg"><label>收文件的語言</label><div class="input">正本（不翻譯） ▾</div></div><div class="fg"><label>備註</label><div class="input">…</div></div></div>
+        </div>
+        <div class="mf"><span class="btn">取消</span><span class="btn p">儲存</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">②-1 選了「＋ 新增公司「範例電子」」：搜尋框下面展開兩格，存檔時先建公司再存人</div>
+      <div class="modal" style="width:500px">
+        <div class="mb">
+          <div class="fg"><label>公司</label><div class="input" style="color:var(--ink)">＋ 新公司：範例電子 ✕</div></div>
+          <div class="hint">
+            <div class="fr"><div class="fg"><label>公司名稱 *</label><div class="input">範例電子</div></div><div class="fg"><label>總機</label><div class="input">+886 ▾ 0900-000-000</div></div></div>
+            <div class="fg" style="margin-top:8px"><label>地址</label><div class="input">台北市…</div></div>
+            <div class="muted" style="margin-top:6px">統編、網址、備註到「公司」頁籤補</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="row">
+    <div>
+      <div class="label">③ 「公司」頁籤：一家公司一列；「人數」點了跳回人員頁籤、只看這家</div>
+      <div class="frame" style="width:760px">
+        <div class="tabs"><span class="tab">人員<span class="n">4</span></span><span class="tab on">公司<span class="n">2</span></span></div>
+        <div class="filter"><div class="input" style="width:260px">🔍 搜尋公司名稱、統編</div><span class="btn">🔍 搜尋</span></div>
+        <div class="card"><table>
+          <tr><th>公司 ⇅</th><th>統編 ⇅</th><th>總機 ⇅</th><th>地址 ⇅</th><th>人數 ⇅</th><th>操作</th></tr>
+          <tr><td>範例電子電機</td><td>12345678</td><td>0900-000-000</td><td>台北市中山區…</td><td><a>3 位</a></td><td class="muted">✎ 🗑</td></tr>
+          <tr><td>宏遠科技</td><td>—</td><td>—</td><td>—</td><td><a>1 位</a></td><td class="muted">✎ 🗑</td></tr>
+        </table></div>
+      </div>
+    </div>
+    <div>
+      <div class="label">④ 新增／編輯公司（modal-lg）</div>
+      <div class="modal" style="width:560px">
+        <div class="mh"><h3>編輯「範例電子電機」</h3><span>✕</span></div>
+        <div class="mb">
+          <div class="fr"><div class="fg"><label>公司名稱 *</label><div class="input">範例電子電機</div></div><div class="fg" style="flex:0 0 140px"><label>統編</label><div class="input">12345678</div></div></div>
+          <div class="fr"><div class="fg"><label>總機</label><div class="input">+886 ▾ 0223456789</div></div><div class="fg"><label>網址</label><div class="input">https://…</div></div></div>
+          <div class="fg"><label>地址</label><div class="input">台北市中山區民生東路…</div></div>
+          <div class="fg"><label>備註</label><div class="input">…</div></div>
+        </div>
+        <div class="mf"><span class="btn">取消</span><span class="btn p">儲存</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <div class="row">
+    <div>
+      <div class="label">⑤ App：組織管理 → 成員與角色，多一個「外部公司」分頁（同一個選單權限）</div>
+      <div class="phone">
+        <div><span class="pill">成員</span><span class="pill">邀請</span><span class="pill">外部人員</span><span class="pill on">外部公司</span></div>
+        <p><span class="btn p s">＋ 新增</span></p>
+        <div class="field">搜尋公司名稱、統編</div>
+        <div class="tile"><b>範例電子電機</b><span class="muted">總機 0900-000-000 · 3 位</span></div>
+        <div class="tile"><b>宏遠科技</b><span class="muted">1 位</span></div>
+        <div class="muted">點一家：編輯；「3 位」：切到外部人員、只看這家</div>
+      </div>
+    </div>
+    <div>
+      <div class="label">⑥ App 外部人員表單：公司打字找，下面列對到的公司（點一下選）；打的名字沒有這家就存檔時自動建</div>
+      <div class="phone">
+        <div class="field" style="color:var(--ink)">姓名　林大華</div>
+        <div class="field" style="color:var(--ink)">公司　範例電子</div>
+        <div><span class="pill on">範例電子電機</span><span class="pill">範例電子工程顧問</span></div>
+        <div class="muted" style="margin:6px 0 8px">總機 0900-000-000 · 台北市中山區…</div>
+        <div class="field">職稱</div><div class="field">Email</div>
+        <div class="muted">電話</div>
+        <div class="field" style="color:var(--ink)">手機 ▾　0900-000-000　✕</div>
+        <div class="field" style="color:var(--ink)">公司電話 ▾　（空白＝總機）　分機 305　✕</div>
+        <div><span class="btn s">＋ 加一支電話</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="note">
+  <b>決定（業界常見做法，自審過）</b><br>
+  1. <b>公司是組織自己的一張表</b>（<code>external_companies</code>）：名稱（同一組織不能重複、不分大小寫）、統編、總機、地址、網址、備註。人用 <code>company_id</code> 指過去；
+     公司的總機、地址只存一份，人的畫面顯示公司的。<br>
+  2. <b>電話多筆、分三類</b>：手機／公司電話／其他；只有公司電話有分機，而且號碼可以空白＝「撥公司總機轉分機」（最常見：同公司的人只差分機）。最多 10 支。
+     整份加密存一欄（跟原本的電話一樣是個資），第一支同時寫回舊的「電話」欄。<br>
+  3. <b>向後相容</b>：舊欄位 <code>company</code>（文字）、<code>phone</code> 照寫；舊版 App 送公司名稱文字，後端照名稱找這家、找不到就建一家（同一套規則給匯入用）。
+     舊資料：遷移把同一組織公司名稱一樣的併成一家；同一家有兩位以上電話一樣＝那是總機，放到公司，那幾位改成「公司電話（總機）」；其他人的電話照舊，讀的時候 09 開頭算手機、其他算公司電話。<br>
+  4. <b>刪公司</b>：底下還有人（含停用的）就不能刪，先把人改到別家；公司改名，人的公司文字一起改。<br>
+  5. <b>匯入匯出</b>：欄位改成 姓名／公司／職稱／Email／手機／公司電話／分機／其他電話；公司名稱對到既有的就用那家、對不到就建一家。舊範本的「電話」欄當「其他電話」讀，舊檔照樣匯得進來。<br>
+  6. <b>權限</b>：沿用外部人員的（看：<code>org:read</code> 等；新增公司：<code>org:manage</code> 或 <code>meeting:manage_participants</code>，排會議時才能當場建；改、刪：<code>org:manage</code>）。
+</div>
+</body>
+</html>
