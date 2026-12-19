@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-63 看不到、不能按的功能要說為什麼</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:14px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:16px 20px; font-size:14px; width:760px; }
+  .hint { display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:8px; background:var(--info-soft); color:#0b4a7d; margin:0 0 12px; line-height:1.6; outline:2px dashed #f59e0b; outline-offset:2px; }
+  .hint .grow { flex:1; } .btn { height:28px; display:inline-flex; align-items:center; gap:6px; padding:0 10px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:13px; white-space:nowrap; color:var(--ink); }
+  .item { padding:10px 0; border-top:1px solid var(--line); } .muted { color:var(--muted); font-size:13px; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; } .tabs span { padding:4px 12px; border-radius:14px; border:1px solid var(--line); font-size:13px; } .tabs span.on { background:var(--info-soft); border-color:var(--primary); color:var(--primary); }
+  .phone { width:340px; background:#f3f4f6; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:18px 14px; font-size:14px; }
+  .pc { background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; } table.t { border-collapse:collapse; font-size:14px; background:#fff; } table.t td, table.t th { border:1px solid var(--line); padding:6px 10px; text-align:left; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-63-看不到的功能要說為什麼.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<header class="doc">
+  <h1>FBK-63 看不到、不能按的功能要說為什麼</h1>
+  <p>12/19 使用者：範例電子那場「沒有逐字稿、確認的內容前面沒有勾、不能下載，但另一場可以」。查了是身分不同：範例電子的記錄人是 harrison、主席是 ming，admin 只是建立者；範例工業那場 admin 是記錄人。</p>
+  <p>規則照規格 §13.4 不變，改的是<b>藏起來的地方要說一句為什麼</b>：誰能做、你在這場會議是什麼身分、要怎麼辦（黃色虛線框是新加的）。後台、App 同一句。</p>
+</header>
+
+<section class="board">
+  <h2>1. 建議事項：看得到清單、不能確認</h2>
+  <p class="why">前面沒有勾選框、沒有「採用／捨棄」時，清單上方一行說明。能改會議資料的人（建立者）多一顆「改記錄人或主席」，打開編輯會議資料。</p>
+  <div class="card">
+    <div class="tabs"><span>來源</span><span class="on">建議事項 3</span><span>會議記錄</span><span>文件</span></div>
+    <div class="hint"><span class="grow">只有記錄人 harrison、主席 ming 能確認建議事項。你在這場會議是建立者。</span><span class="btn">改記錄人或主席</span></div>
+    <div class="item">決議：下週一前把報價單寄給範例電子 <div class="muted">AI 建議 · 待確認</div></div>
+    <div class="item">待辦：harrison 整理機台規格 <div class="muted">AI 建議 · 待確認</div></div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>2. 來源：逐字稿頁籤沒出現、播放與下載鈕沒出現</h2>
+  <p class="why">逐字稿頁籤照鐵則不出現（沒權限的頁籤不顯示），改在來源頁上方說。播放、下載不在每一列說，整張表下面一行講一次。</p>
+  <div class="card">
+    <div class="tabs"><span class="on">來源 2</span><span>建議事項</span><span>會議記錄</span></div>
+    <div class="hint"><span class="grow">逐字稿已經產生（1,312 段），只給主席、記錄人、審核人、參與人看。你在這場會議是建立者，所以沒有逐字稿頁籤。</span></div>
+    <div class="item">範例電子 1215 會議.m4a <div class="muted">錄音 · 2:11:04 · 完成</div></div>
+    <p class="muted" style="outline:2px dashed #f59e0b; outline-offset:2px; padding:4px 6px">你在這場會議是建立者：不能播放、下載錄音。播放給主席、記錄人、審核人、參與人；下載給主席、記錄人，主辦單位主管在發布後可以下載，其他人要請主席個別授權。</p>
+  </div>
+</section>
+
+<section class="board">
+  <h2>3. 會議記錄、文件</h2>
+  <p class="why">原本已經有一句「只有記錄人、主席與審核人可以修改、送審」，補上「你是什麼身分」。文件下載原本寫「有些文件你看得到但沒有下載權限」，一樣補身分。</p>
+  <div class="row">
+    <div class="card" style="width:560px">
+      <div class="hint"><span class="grow">只有記錄人、主席與審核人可以修改、送審。你在這場會議是參與人。</span></div>
+      <div class="muted">（會議記錄內容，唯讀）</div>
+    </div>
+    <div class="phone">
+      <div class="pc"><b>建議事項</b><div class="hint" style="margin-top:8px"><span class="grow">只有記錄人 harrison、主席 ming 能確認建議事項。你在這場會議是建立者。</span></div><span class="btn">改記錄人或主席</span></div>
+      <div class="pc"><b>來源</b><div class="hint" style="margin-top:8px"><span class="grow">逐字稿已經產生（1,312 段），只給主席、記錄人、審核人、參與人看。你在這場會議是建立者。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="board">
+  <h2>4. 身分怎麼寫</h2>
+  <table class="t">
+    <tr><th>關係</th><th>寫成</th></tr>
+    <tr><td>主席、記錄人</td><td>主席或記錄人（這兩個身分什麼都能做，通常不會看到這些說明）</td></tr>
+    <tr><td>指定審核人</td><td>審核人</td></tr>
+    <tr><td>建立者</td><td>建立者</td></tr>
+    <tr><td>參與人</td><td>參與人</td></tr>
+    <tr><td>個別授權</td><td>被個別授權的人</td></tr>
+    <tr><td>主辦單位主管、代理主管</td><td>主辦單位主管</td></tr>
+    <tr><td>其他看得到的人</td><td>看得到這場會議的人</td></tr>
+  </table>
+  <ol class="rules">
+    <li>身分照規格 §13.4 由強到弱取第一個（同時是建立者又是參與人，寫建立者）。後端在會議詳細多給 <code>my_relation</code>。</li>
+    <li>逐字稿段數後端多給 <code>transcript_segments</code>（只有數字，看不到內容）；沒有逐字稿就不說。</li>
+    <li>身分有權限、但帳號的角色沒有（例如一般成員沒有下載）：改寫「你的帳號角色沒有○○的權限，請組織管理員調整」。</li>
+    <li>已發布、已封存的會議本來就不能確認、修改，沿用原本的說明，不加身分那句。</li>
+  </ol>
+</section>
+</body></html>
