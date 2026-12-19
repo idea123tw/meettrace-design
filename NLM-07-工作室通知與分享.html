@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜NLM-07 工作室做好通知、分享給沒有帳號的人</title><style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --info-soft:#e6f1fb; --warn:#b45309; --warn-soft:#fff7e6; --ok:#15803d; --ok-soft:#e8f6ee; --danger:#b91c1c; }
+  * { box-sizing:border-box; } body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; }
+  header.doc { padding:28px 40px 8px; } header.doc h1 { margin:0 0 6px; font-size:24px; } header.doc p, header.doc li { color:var(--muted); max-width:1100px; line-height:1.6; margin:4px 0; }
+  section.board { padding:12px 40px 28px; } section.board > h2 { font-size:18px; margin:18px 0 4px; } .why { color:var(--muted); margin:0 0 14px; max-width:1100px; line-height:1.6; font-size:14px; }
+  .row { display:flex; gap:32px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(15,23,42,.08); padding:16px 20px; font-size:14px; }
+  .card h3 { margin:0 0 10px; font-size:15px; display:flex; gap:8px; align-items:center; justify-content:space-between; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; font-size:12.5px; color:var(--muted); padding:8px 10px; background:#fafbfc; border-bottom:1px solid var(--line); }
+  td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:middle; font-size:13.5px; } td .sub { display:block; color:var(--muted); font-size:12px; margin-top:2px; }
+  .ico { display:inline-flex; width:26px; height:26px; border-radius:8px; align-items:center; justify-content:center; margin-right:6px; font-size:13px; }
+  .a1{background:#ede9fe}.a2{background:#ffe4e6}.a3{background:#fef3c7}.a4{background:#dcfce7}.a6{background:#fce7f3}
+  .ib { display:inline-flex; width:28px; height:28px; border-radius:6px; align-items:center; justify-content:center; color:#6b7280; font-size:14px; } .ib.on { background:var(--info-soft); color:var(--primary); } .ib.red { color:var(--danger); }
+  .modal { width:500px; background:#fff; border-radius:12px; box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-bottom:1px solid var(--line); background:#f3f8fd; border-radius:12px 12px 0 0; } .mh h3 { margin:0; font-size:16px; }
+  .mb { padding:14px 20px; line-height:1.7; }
+  .btn { height:34px; display:inline-flex; align-items:center; gap:6px; padding:0 14px; border-radius:6px; border:1px solid #d1d5db; background:#fff; font-size:14px; white-space:nowrap; } .btn.primary { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { height:28px; font-size:13px; padding:0 10px; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:var(--info-soft); color:var(--primary); } .tag.warn { background:var(--warn-soft); color:var(--warn); } .tag.ok { background:var(--ok-soft); color:var(--ok); } .tag.grey { background:#eef2f7; color:#475569; }
+  .alert { display:flex; gap:8px; padding:10px 12px; border-radius:8px; background:var(--info-soft); color:#0b4f8a; border:1px solid #bcd9f2; margin:8px 0 12px; line-height:1.6; } .alert.warn { background:var(--warn-soft); color:#7c4a03; border-color:#f5d9a8; }
+  .made { border:1px solid var(--ok); border-radius:8px; padding:10px 12px; margin:8px 0 12px; } .url { display:flex; gap:8px; } .url .in { flex:1; height:34px; border:1px solid #d1d5db; border-radius:6px; padding:0 8px; display:flex; align-items:center; font-family:monospace; font-size:12px; color:#374151; overflow:hidden; white-space:nowrap; }
+  .seg { display:inline-flex; border:1px solid #d1d5db; border-radius:6px; overflow:hidden; } .seg span { padding:5px 12px; font-size:13px; } .seg span.on { background:var(--info-soft); color:var(--primary); }
+  .link-row { display:flex; gap:10px; align-items:center; padding:8px 0; border-top:1px solid var(--line); } .link-row .t { flex:1; } .link-row .sub { color:var(--muted); font-size:12.5px; }
+  .sw { display:inline-block; width:34px; height:18px; border-radius:9px; background:#cbd5e1; position:relative; vertical-align:middle; } .sw::after { content:""; position:absolute; width:14px; height:14px; border-radius:50%; background:#fff; top:2px; left:2px; } .sw.on { background:var(--primary); } .sw.on::after { left:18px; }
+  .phone { width:340px; background:#fff; border-radius:24px; box-shadow:0 12px 32px rgba(15,23,42,.18); padding:18px 16px; font-size:14px; }
+  .phone h4 { margin:4px 0 12px; } .big { font-size:17px; font-weight:600; margin:8px 0 4px; } .muted { color:var(--muted); font-size:13px; }
+  .push { width:340px; background:rgba(255,255,255,.95); border-radius:16px; box-shadow:0 6px 18px rgba(15,23,42,.15); padding:12px 14px; font-size:13px; }
+  .push b { display:block; font-size:13.5px; margin-bottom:2px; } .push .app { color:var(--muted); font-size:11.5px; margin-bottom:4px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; line-height:1.6; }
+  .wm { width:360px; height:202px; border-radius:8px; background:linear-gradient(135deg,#fef3c7,#e0f2fe); position:relative; overflow:hidden; border:1px solid var(--line); }
+  .wm .t { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transform:rotate(-24deg); font-size:22px; color:rgba(31,41,55,.16); font-weight:700; letter-spacing:2px; }
+  .wm .b { position:absolute; left:0; right:0; bottom:0; background:rgba(31,41,55,.72); color:#fff; font-size:11px; padding:4px 8px; }
+  .wm .c { position:absolute; left:14px; top:14px; font-size:15px; font-weight:700; color:#1f2937; }
+  ol.rules { max-width:1100px; line-height:1.8; font-size:14px; }
+  code { background:#f3f4f6; padding:0 4px; border-radius:4px; font-size:12.5px; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/NLM-07-工作室通知與分享.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<header class="doc">
+  <h1>NLM-07 工作室做好通知、分享給沒有帳號的人</h1>
+  <p>工作室的產出要幾分鐘到十幾分鐘：做好、失敗都要通知<b>產的那個人</b>（站內＋推播），點了直接開那一份。</p>
+  <p>語音摘要、影片摘要、簡報、資訊圖表可以開<b>分享連結</b>給沒有帳號的人（客戶、沒到場的外部夥伴）：跟文件分享（FBK-14、FBK-43）同一套——有期限、可撤銷、只存雜湊；
+     簡報（PDF）、資訊圖表（PNG）打開時印上「AI 產生・未經確認」浮水印，語音、影片不能印，就在開啟頁明顯標示。組織可以在「AI 設定 › 工作室」整個關掉。</p>
+  <ul>
+    <li>心智圖、測驗、學習卡、報告、資料表不開放分享：是畫面上互動的內容或給內部讀的文字，外部的人要看請另外整理（ticket 只開放四種）</li>
+    <li>「內部機密」「限指定人員」的會議不能分享（同 §8A.5）；自己下載不了這份的人不能替別人開</li>
+  </ul>
+</header>
+
+<section class="board">
+  <h2>1. 通知：做好、失敗只發給產的人</h2>
+  <p class="why">事件 <code>studio.completed</code>、<code>studio.failed</code>（會議分類，站內＋推播，不寄 Email：工作室是自己按的，等著看結果，信件只會洗信箱）。
+     收件人只有 <code>requested_by</code>（重產的話是按重產的人）；主席、記錄人不收。同一份同一個結果只發一次（工作重試不重發）。<br>
+     點了：App 與網頁版開 <code>/staff/meetings/&lt;會議&gt;/studio/&lt;那一份&gt;</code>（NLM-06 的內容頁，失敗也看得到原因與「重產」）；Angular 後台開會議頁的「工作室」頁籤並直接打開那一份（<code>?tab=studio&amp;output=&lt;id&gt;</code>）。</p>
+  <div class="row">
+    <div class="push"><div class="app">議跡 · 剛剛</div><b>「12 月營運週會」的語音摘要做好了</b>AI 產生、未經確認，分享前請先聽過。點了直接播放。</div>
+    <div class="push"><div class="app">議跡 · 剛剛</div><b>「12 月營運週會」的簡報沒有做出來</b>NotebookLM 的帳號都登入過期了。沒有扣點，可以到工作室重產。</div>
+  </div>
+
+  <h2>2. 後台：會議 → 工作室 → 清單多一顆「分享」</h2>
+  <p class="why">只在四種、已完成、有檔案的那一列出現（<code>pi-share-alt</code>，跟文件頁同一顆）。有有效連結的，狀態下面多一行「1 個分享連結有效」。
+     組織關掉分享、機密會議：按鈕不出現（已經開出去的連結也同時失效，對方打開會看到「連結打不開」）。</p>
+  <div class="row">
+    <div class="card" style="width:1100px">
+      <h3>這場做過的（3）</h3>
+      <table>
+        <thead><tr><th>種類</th><th>內容</th><th>誰產的</th><th>狀態</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><span class="ico a1">🎧</span>語音摘要<br><span class="tag warn">AI 產生、未經確認</span></td><td>深入探討・預設長度・繁體中文<span class="sub">會議記錄第 3 版＋逐字稿</span></td><td>王小明<span class="sub">12/19 14:20</span></td><td><span class="tag ok">完成</span><span class="sub">扣 80 點・12.3 MB・1 個分享連結有效</span></td><td><span class="ib">👁</span><span class="ib">⬇</span><span class="ib on" title="分享">↗</span><span class="ib">⟳</span><span class="ib red">🗑</span></td></tr>
+          <tr><td><span class="ico a6">📊</span>資訊圖表<br><span class="tag warn">AI 產生、未經確認</span></td><td>橫式・標準<span class="sub">會議記錄第 3 版</span></td><td>王小明<span class="sub">12/19 14:02</span></td><td><span class="tag ok">完成</span><span class="sub">扣 20 點・1.8 MB</span></td><td><span class="ib">👁</span><span class="ib">⬇</span><span class="ib" title="分享">↗</span><span class="ib">⟳</span><span class="ib red">🗑</span></td></tr>
+          <tr><td><span class="ico a4">🌳</span>心智圖<br><span class="tag warn">AI 產生、未經確認</span></td><td>繁體中文<span class="sub">會議記錄第 3 版</span></td><td>陳美玲<span class="sub">12/19 13:40</span></td><td><span class="tag ok">完成</span><span class="sub">扣 10 點</span></td><td><span class="ib">👁</span><span class="ib">⟳</span></td></tr>
+        </tbody>
+      </table>
+      <div class="note">心智圖沒有「分享」：只有語音摘要、影片摘要、簡報、資訊圖表能分享。</div>
+    </div>
+  </div>
+
+  <h2>3. 分享對話框（同文件分享的版面，多一行 AI 提醒）</h2>
+  <p class="why">藍色提醒固定出現：對方拿到的是 AI 產生、沒人確認過的內容；簡報、資訊圖表會印浮水印，語音、影片在開啟頁標示。其餘跟文件的分享對話框一樣：選期限 → 產生連結（網址只出現這一次）→ 複製；下面列開過的、有效的可以撤銷（先確認）。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><h3>分享連結</h3><span>✕</span></div>
+      <div class="mb">
+        <div>拿到連結的人不用登入，就能播放和下載這場會議的「語音摘要」。看不到會議的其他內容。</div>
+        <div class="alert">✨ 這是 AI 產生、還沒有人確認過的內容。對方的開啟頁會標「AI 產生、未經確認」；簡報與資訊圖表另外印上浮水印。</div>
+        <div><b>多久有效</b></div>
+        <div style="margin:6px 0 12px; display:flex; gap:8px; align-items:center"><span class="seg"><span>1 天</span><span class="on">7 天</span><span>30 天</span><span>自訂</span></span><span class="btn primary">產生連結</span></div>
+        <div class="made"><div>連結做好了：這個網址只會出現這一次，請現在複製。</div><div class="url" style="margin-top:6px"><span class="in">https://app.example/studio-share?token=Xk3…</span><span class="btn">⧉ 複製</span></div></div>
+        <div><b>開過的連結</b></div>
+        <div class="link-row"><span class="tag ok">有效</span><div class="t">到 12/26 14:20 有效<div class="sub">王小明開的 · 打開 3 次、播放或下載 2 次</div></div><span class="btn sm">撤銷</span></div>
+        <div class="link-row"><span class="tag grey">已撤銷</span><div class="t">到 12/20 09:00 有效<div class="sub">王小明開的 · 打開 1 次、播放或下載 0 次</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>4. 後台：AI 設定 › 工作室，多一個開關</h2>
+  <p class="why">放在「開工作室」下面，工作室關掉時這個開關一起灰掉（工作室關了連結也打不開）。關掉的後果寫在說明裡：不能再開新的、已經開出去的立刻打不開；再打開時沒過期的會恢復（同文件分享的參數）。</p>
+  <div class="row">
+    <div class="card" style="width:640px">
+      <h3>工作室</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0"><div><b>開工作室</b><div class="muted">會議頁可以用 NotebookLM 做語音摘要、簡報、心智圖…</div></div><span class="sw on"></span></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-top:1px solid var(--line)"><div><b>允許分享給外部</b><div class="muted">語音摘要、影片摘要、簡報、資訊圖表可以開分享連結給沒有帳號的人（有期限、可撤銷，標「AI 產生」）。關掉後不能再開，已經開出去的也立刻打不開。</div></div><span class="sw on"></span></div>
+    </div>
+  </div>
+
+  <h2>5. App：內容頁、清單的「⋯」多一個「分享」</h2>
+  <p class="why">跟文件分頁的分享面板同一個版面（底部面板）：期限選擇、產生連結、複製、交給系統分享、列出開過的與撤銷；上面同樣一行 AI 提醒。通知、推播點了直接開內容頁（NLM-06 已經有這個路由）。
+     組織的設定頁（組織管理 › AI › 工作室）也加同一個開關。</p>
+  <div class="row">
+    <div class="phone">
+      <h4>語音摘要　　　　　　　　　⋯</h4>
+      <div class="muted" style="text-align:right">下載<br><b>分享</b><br>重產<br>刪除</div>
+      <div class="alert" style="margin-top:8px">✨ AI 產生、未經人確認</div>
+      <div class="muted">▶ 00:00 ━━━━━━○──── 08:42</div>
+    </div>
+    <div class="phone">
+      <h4>分享連結</h4>
+      <div class="muted">拿到連結的人不用登入，就能播放和下載「語音摘要」。</div>
+      <div class="alert">✨ AI 產生、還沒有人確認過；開啟頁會標示。</div>
+      <div class="muted">多久有效：1 天 · <b>7 天</b> · 30 天 · 自訂</div>
+      <div style="margin-top:10px"><span class="btn primary">產生連結</span></div>
+      <div class="made" style="margin-top:10px">https://app.example/studio-share?token=Xk3…<div style="margin-top:6px"><span class="btn sm">複製</span> <span class="btn sm">傳送</span></div></div>
+    </div>
+  </div>
+
+  <h2>6. 對方打開連結的頁面（網頁版 <code>/studio-share?token=…</code>）</h2>
+  <p class="why">跟文件分享的開啟頁一樣：上方組織名稱、中間一張卡、下面寫到期。看不到會議其他內容。卡片上一律有橘色「AI 產生、未經確認」標籤與一句說明。
+     語音、影片、簡報（PDF）、資訊圖表（PNG）瀏覽器都能直接開：「播放」「看」在新分頁開、「下載」存檔。過期、撤銷、打不開沿用文件分享的三種畫面。</p>
+  <div class="row">
+    <div class="phone">
+      <div class="muted">示範科技</div>
+      <h4>有人分享了一份 AI 摘要給你</h4>
+      <span class="tag warn">AI 產生、未經確認</span>
+      <div class="big">語音摘要</div>
+      <div class="muted">12 月營運週會-語音摘要.m4a · 12.3 MB</div>
+      <div class="muted" style="margin-top:8px">由 AI 依會議記錄自動產生，沒有經過人工確認，內容以正式的會議記錄為準。</div>
+      <div style="margin-top:14px; display:flex; gap:8px"><span class="btn primary">▶ 播放</span><span class="btn">⬇ 下載</span></div>
+      <div class="note">連結有效到 12/26 14:20 · 議跡</div>
+    </div>
+    <div>
+      <div class="wm"><div class="c">12 月營運週會 重點整理</div><div class="t">AI 產生・未經確認</div><div class="b">AI 產生・未經確認 ｜ AI-generated, not reviewed</div></div>
+      <div class="note" style="width:360px">簡報、資訊圖表透過連結打開時才印（斜的淡字＋下緣一條）；站內看的、自己下載的不印。<br>產生失敗（檔案壞掉）就不給，回「連結打不開」：不印就不放出去。</div>
+    </div>
+  </div>
+
+  <h2>規則</h2>
+  <ol class="rules">
+    <li>能開連結：有 <code>studio:share</code>（新權限，預設角色跟 <code>studio:read</code> 一樣都有）、自己<b>下載得了</b>這一份（同 NLM-03 的下載規則）、四種之一且已完成、會議是「一般」、組織開著工作室與分享（參數 <code>studio_share_enabled</code>，租戶級，預設開）。</li>
+    <li>看得到清單、能撤銷：能開的人、能刪這一份的人（自己產的、主席、記錄人、主辦單位主管）看全部；其他人只看自己開的。</li>
+    <li>連結 24 bytes 亂數、只存 SHA-256；1～90 天（預設 7）或自訂日期；每次打開都重驗：沒過期、沒撤銷、產出還在、會議還在且是一般、組織開著工作室與分享。過期、撤銷 410（沿用 <code>DOC_SHARE_EXPIRED</code>／<code>REVOKED</code>），其他一律 404 <code>DOC_SHARE_UNAVAILABLE</code>。</li>
+    <li>打開、播放或下載都寫稽核（操作人空、記 IP）；開、撤銷也寫。產出被刪掉，連結就打不開。</li>
+    <li>新錯誤碼：<code>STUDIO_SHARE_DISABLED</code>（組織關掉）、<code>STUDIO_SHARE_CONFIDENTIAL</code>（機密會議）、<code>STUDIO_SHARE_NOT_ALLOWED</code>（這一種不能分享、還沒做好）。</li>
+  </ol>
+  <p class="why">自審：通知只給產的人（主席不會被別人的試做洗版）、點了就到那一份；分享的三個地方（對話框、開啟頁、檔案本身）都講「AI 產生」，影音沒辦法印字就靠開啟頁；按鈕、提醒、對話框都沿用文件分享的元件，沒有新元件。開關放在既有的工作室設定裡，跟「開工作室」相依。</p>
+</section>
+</body></html>
