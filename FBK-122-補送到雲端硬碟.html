@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>FBK-122 已經在議跡空間的檔案補送到雲端硬碟</title>
+<style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .page { width: 760px; }
+  .card { background:#fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .strip { display:flex; gap:8px; margin-bottom: 12px; }
+  .chip { background:#fff; border-radius: 10px; padding: 4px 10px; font-size: 13px; }
+  .chip b { margin-left: 6px; }
+  .alert { display:flex; gap:8px; align-items:flex-start; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  .alert.info { background:#eef6fd; border-color:#bcdcf7; }
+  .alert .txt { flex: 1; }
+  .alert .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; white-space: nowrap; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .icon { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color: var(--muted); border: 1px solid transparent; }
+  .icon.hl { border-color: var(--primary); color: var(--primary); }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align:left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background:#e7f6ec; color:#15803d; }
+  .modal { width: 420px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .mb { padding: 20px; text-align:center; }
+  .mb h3 { margin: 8px 0 4px; font-size: 16px; }
+  .mb p { margin: 0 0 8px; color: var(--muted); font-size: 13px; text-align: left; }
+  .mb ul { text-align:left; font-size: 13px; margin: 0 0 8px; padding-left: 20px; color: var(--muted); }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; }
+  .art { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg,#9fd3ff,#0078D4); margin: 0 auto; }
+  .phone { width: 340px; background:#fff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+  .phone .bar { font-weight: 600; margin-bottom: 12px; }
+  .notice { background:#fff7e6; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
+  .notice .tonal { margin-top: 8px; display:inline-block; background:#e3effb; color: var(--primary); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+  .mcard { border:1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  .menu { border:1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); width: 200px; font-size: 13px; margin: 6px 0 0 auto; background:#fff; }
+  .menu div { padding: 8px 12px; } .menu .on { background:#eef6fd; color: var(--primary); }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+  .review li { margin: 4px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-122-補送到雲端硬碟.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<div class="wrap">
+  <h1>FBK-122　已經在議跡空間的檔案，補送到組織的雲端硬碟</h1>
+  <p class="lead">組織連好雲端硬碟之後，錄音每小時會自動搬一批（一次 20 個）。但這幾種會一直留在議跡空間：搬失敗 3 次後不再重試的、逐字稿檔與會議文件檔（以前只搬錄音、影片），以及選好文件資料夾「之前」就產生的正式文件。這次在原本的兩頁各加一個入口，按一次就把這些送過去。</p>
+
+  <h2>1. 後台「錄音放哪裡」：議跡空間還有要搬的</h2>
+  <div class="row">
+    <div class="page">
+      <p class="cap">放在組織的 Google 雲端硬碟時才出現；跟原本「不在現在用的硬碟上，搬過來」同一種提示條</p>
+      <div class="strip"><span class="chip">議跡空間<b>1.2 GB · 15 個</b></span><span class="chip">組織的雲端硬碟<b>3.4 GB · 40 個</b></span><span class="chip">成員自己的<b>0 · 0 個</b></span></div>
+      <div class="alert">
+        <span>⚠</span>
+        <div class="txt">議跡空間還有 12 個會議檔案（錄音、影片 8 個，逐字稿與文件檔 4 個，共 1.1 GB）要放到 Google 雲端硬碟。每小時會自動搬一批，也可以現在全部搬。
+          <div class="sub">其中 2 個之前搬失敗、已經停止自動重試；按「現在全部搬」會再試一次。</div>
+          <div class="sub">另外 3 個照規定留在議跡空間：限指定人員 2 個、保留中 1 個。</div>
+        </div>
+        <button class="btn btn-sm">現在全部搬</button>
+      </div>
+      <div class="alert info"><span>⟳</span><div class="txt">正在搬 12 個錄音到現在用的雲端硬碟…</div></div>
+      <div class="card"><h3>放在哪裡</h3><div style="color:#6b7280;font-size:13px">（連結清單，不變）</div></div>
+    </div>
+    <div>
+      <p class="cap">按「現在全部搬」先確認（不是危險動作，搬錯了可以從雲端硬碟搬回來）</p>
+      <div class="modal">
+        <div class="mb"><div class="art"></div>
+          <h3>現在全部搬</h3>
+          <p>把議跡空間的 12 個會議檔案搬到 Google 雲端硬碟？</p>
+          <p>搬過去核對好大小，議跡空間那份才刪掉；播放、下載照常，改從雲端硬碟讀。一次最多 500 個，搬不完的之後每小時會接著搬。</p>
+        </div>
+        <div class="mf"><button class="btn">取消</button><button class="btn btn-primary">現在全部搬</button></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>2. 後台「文件設定 › 雲端硬碟」：補送以前的文件</h2>
+  <div class="row">
+    <div class="page">
+      <p class="cap">每個連結的「⋯」選單多一項「補送以前的文件」（跟編輯、解除連結放一起，FBK-20 的規則）；授權失效、還沒選資料夾的不出現</p>
+      <div class="card">
+        <h3>雲端硬碟</h3>
+        <table>
+          <thead><tr><th>位置</th><th>帳號</th><th>資料夾</th><th>狀態</th><th>操作</th></tr></thead>
+          <tbody><tr><td><b>Google 雲端硬碟</b></td><td>文件管理員的帳號</td><td>議跡文件</td><td><span class="tag">可以用</span></td>
+            <td><span class="icon">📂</span><span class="icon hl">⋯</span><div class="menu"><div>編輯</div><div class="on">⇪ 補送以前的文件</div><div style="color:#dc2626">⊘ 解除連結</div></div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p class="cap">先算好有幾份，再確認</p>
+      <div class="modal">
+        <div class="mb"><div class="art"></div>
+          <h3>補送以前的文件</h3>
+          <p>把 34 份正式文件送到「Google 雲端硬碟／議跡文件」？</p>
+          <ul>
+            <li>每一種文件只送最新的一版，照這個連結的子資料夾規則放</li>
+            <li>已經送到這裡的 12 份不重送</li>
+            <li>照機密等級不送：內部機密 3 份、限指定人員 2 份</li>
+          </ul>
+          <p>在背景一份一份送，送出結果在每份文件的產生紀錄看得到。</p>
+        </div>
+        <div class="mf"><button class="btn">取消</button><button class="btn btn-primary">補送</button></div>
+      </div>
+      <p class="cap" style="margin-top:12px">沒有要補的：直接跳提示「這個資料夾已經有全部的正式文件」，不開確認框</p>
+    </div>
+  </div>
+
+  <h2>3. App「組織管理」：同樣兩個入口</h2>
+  <div class="row">
+    <div class="phone">
+      <div class="bar">錄音放哪裡</div>
+      <div class="notice">議跡空間還有 12 個會議檔案（1.1 GB）要放到 Google 雲端硬碟，每小時會自動搬一批。<div style="color:#6b7280;font-size:12px;margin-top:4px">之前搬失敗的 2 個也會再試一次；照規定留在議跡空間的 3 個不搬。</div><span class="tonal">現在全部搬</span></div>
+    </div>
+    <div class="phone">
+      <div class="bar">文件的雲端硬碟</div>
+      <div class="mcard"><b>Google 雲端硬碟</b> · 可以用<br><span style="color:#6b7280">資料夾：議跡文件</span>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;font-size:13px"><span class="tonal" style="background:#fff;border:1px solid #e5e7eb;border-radius:999px;padding:4px 12px">換資料夾</span><span style="color:#0078D4;font-weight:600;padding:4px 6px;background:#eef6fd;border-radius:999px">補送以前的文件</span><span style="color:#0078D4;padding:4px 6px">設定</span><span style="color:#0078D4;padding:4px 6px">解除連結</span></div>
+      </div>
+      <p class="cap" style="margin-top:8px">App 的連結卡片本來就是一排按鈕（沒有「⋯」），多一顆「補送以前的文件」；確認框同後台</p>
+    </div>
+  </div>
+
+  <div class="review">
+    <b>自己看過的地方</b>
+    <ul>
+      <li>錄音和逐字稿檔是「搬」（議跡空間那份刪掉、播放下載改從雲端讀），跟現在的自動搬一樣；文件是「再送一份過去」（正本照樣在議跡的文件區），跟發布時送出一樣，所以分在兩頁，不硬湊成一顆按鈕</li>
+      <li>「現在全部搬」只是把每小時一批的排程提早、一次排完，規則照舊：限指定人員、內部機密（沒開）、保留中、有人選了「放議跡」的都不搬，並寫出各幾個</li>
+      <li>放成員自己雲端硬碟的錄音不在這裡處理（每個人自己的設定）；這裡只算要放組織雲端的</li>
+      <li>文件只送每種最新一版，舊版不送；已經送成功或被規則略過的不重送</li>
+      <li>確認框不是紅色（不是刪除）；做完跳提示「已排入 N 個」，頁面上的「正在搬」提示條會跟著出現</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

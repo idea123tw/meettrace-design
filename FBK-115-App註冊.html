@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-115 App 自己的註冊流程</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6779; --line:#dfe5ee; --tint:#eaf3fc; --ok:#067647; --bad:#b42318; --warn:#fff4e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:15px; margin:22px 32px 4px; } p.why { font-size:12.5px; color:var(--soft); margin:0 32px 10px; line-height:1.55; max-width:1320px; }
+  .row { display:flex; gap:22px; margin:0 32px 18px; align-items:flex-start; flex-wrap:wrap; }
+  .lbl { font-size:12px; color:var(--soft); margin:0 0 6px; }
+  .phone { width:360px; height:760px; background:#f7f9fc; border:10px solid #1f2937; border-radius:38px; overflow:hidden; display:flex; flex-direction:column; position:relative; }
+  .status { height:26px; font-size:11px; display:flex; justify-content:space-between; padding:6px 18px 0; color:#111; }
+  .bar { height:52px; display:flex; align-items:center; gap:10px; padding:0 12px; font-weight:700; font-size:17px; }
+  .bar .back { width:32px; height:32px; display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .scroll { flex:1; overflow:hidden; padding:4px 18px 18px; }
+  .art { height:110px; border-radius:18px; background:radial-gradient(ellipse at 50% 60%,#cfe3f7,#eef5fc 70%); display:flex; align-items:center; justify-content:center; color:#5a7aa0; font-size:12px; margin-bottom:12px; }
+  h3 { margin:0 0 4px; font-size:20px; } .lead { margin:0 0 14px; color:var(--soft); font-size:13px; line-height:1.55; }
+  .social { display:flex; flex-direction:column; gap:8px; }
+  .sbtn { height:44px; border:1px solid var(--line); border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:600; }
+  .divider { display:flex; align-items:center; gap:10px; color:var(--soft); font-size:12px; margin:14px 0; } .divider::before,.divider::after { content:""; flex:1; border-top:1px solid var(--line); }
+  .f { margin-bottom:12px; } .f label { display:block; font-size:13px; font-weight:600; margin-bottom:5px; }
+  .in { height:46px; border:1px solid var(--line); border-radius:12px; background:#fff; padding:0 12px; display:flex; align-items:center; font-size:14px; color:#9aa3af; }
+  .in.v { color:var(--ink); } .in.err { border-color:var(--bad); } .in .eye { margin-left:auto; color:var(--soft); }
+  .hint { font-size:12px; color:var(--soft); margin-top:4px; line-height:1.5; } .hint.bad { color:var(--bad); }
+  .rules { display:grid; grid-template-columns:1fr 1fr; gap:2px 10px; font-size:12px; margin-top:6px; color:var(--soft); }
+  .rules .ok { color:var(--ok); } .rules .ok::before { content:"✓ "; } .rules .no::before { content:"○ "; }
+  .chk { display:flex; gap:10px; font-size:13px; line-height:1.5; align-items:flex-start; } .box { width:20px; height:20px; border:2px solid #9aa3af; border-radius:5px; flex:none; margin-top:1px; }
+  .box.on { background:var(--brand); border-color:var(--brand); }
+  a.l { color:var(--brand); text-decoration:none; }
+  .more { font-size:13px; color:var(--brand); margin:10px 0; }
+  .btn { height:48px; border-radius:14px; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; margin-top:12px; }
+  .btn.o { background:#fff; color:var(--brand); border:1px solid var(--brand); } .btn.t { background:none; color:var(--brand); }
+  .banner { background:var(--tint); border-radius:12px; padding:10px 12px; font-size:12.5px; line-height:1.5; margin-bottom:12px; }
+  .cap { display:flex; gap:8px; } .capimg { width:120px; height:46px; border-radius:10px; background:repeating-linear-gradient(45deg,#e5e7eb,#e5e7eb 6px,#f3f4f6 6px,#f3f4f6 12px); display:flex; align-items:center; justify-content:center; font-family:monospace; letter-spacing:4px; color:#374151; }
+  .sheet { position:absolute; inset:auto 0 0 0; height:78%; background:#fff; border-radius:22px 22px 0 0; box-shadow:0 -10px 30px rgba(0,0,0,.18); padding:12px 18px; display:flex; flex-direction:column; }
+  .grab { width:40px; height:5px; border-radius:3px; background:#d1d5db; margin:0 auto 10px; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; } .tab { flex:1; text-align:center; padding:8px; border-radius:10px; background:#f3f4f6; font-size:13px; } .tab.on { background:var(--tint); color:var(--brand); font-weight:700; }
+  .doc { flex:1; border:1px solid var(--line); border-radius:12px; padding:10px; font-size:12px; color:var(--soft); line-height:1.7; overflow:hidden; }
+  .dim { position:absolute; inset:0; background:rgba(0,0,0,.35); }
+  .center { text-align:center; } .big { font-size:54px; margin:40px 0 10px; }
+  .note { margin:0 32px 28px; font-size:13px; line-height:1.75; background:#fff; border-radius:10px; padding:14px 18px; max-width:1320px; }
+  .note b { color:var(--brand); }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-115-App註冊.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-115　App 自己的註冊流程（不要導到官網）</h1>
+  <p>App 登入頁的「免費註冊」原本開官網的 /register 網頁。改成在 App 裡註冊：欄位、規則、錯誤說法、後端（<code>POST /public/register</code>）都跟官網一樣；
+  送出後在 App 裡「請收信」，驗證完回 App 登入。網頁版（/app/）登入頁也改用這一頁。</p>
+</header>
+
+<h2 class="sec">1. 註冊頁（一頁就填完）</h2>
+<p class="why">照官網 FBK-95 的「一個人的工作區」：只問名字、Email、密碼；工作區名稱自動叫「王小明的工作區」，公司資料之後再補。上面先給「用 Google／Apple／LINE 繼續」（最快），下面是 Email。密碼規則邊打邊打勾。邀請碼平常收起來；從邀請連結進來的直接帶入並顯示橫幅。</p>
+<div class="row">
+  <div>
+    <p class="lbl">① 剛打開</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>免費註冊</div>
+      <div class="scroll">
+        <div class="art">（註冊插圖 signup，跟官網同一張）</div>
+        <h3>建立你的工作區</h3>
+        <p class="lead">免費開始，送 AI 點數試用；之後再邀同事加入。</p>
+        <div class="social">
+          <div class="sbtn">G　用 Google 繼續</div>
+          <div class="sbtn"> 用 Apple 繼續</div>
+          <div class="sbtn" style="color:#06c755">LINE　用 LINE 繼續</div>
+        </div>
+        <div class="divider">或用 Email 註冊</div>
+        <div class="f"><label>你的名字</label><div class="in">王小明</div><div class="hint">你的工作區會叫「王小明的工作區」</div></div>
+        <div class="f"><label>Email</label><div class="in">name@example.com</div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">② 往下捲：密碼、邀請碼、條款、送出</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>免費註冊</div>
+      <div class="scroll">
+        <div class="f"><label>Email</label><div class="in v">ming@example.com</div></div>
+        <div class="f"><label>密碼</label><div class="in v">••••••••<span class="eye">👁</span></div>
+          <div class="rules"><span class="ok">8～128 個字</span><span class="ok">小寫英文</span><span class="no">大寫英文</span><span class="ok">數字</span></div></div>
+        <div class="more">＋ 有邀請碼？</div>
+        <div class="chk"><span class="box"></span><span>我已閱讀並同意 <a class="l">服務條款</a> 與 <a class="l">隱私權政策</a></span></div>
+        <div class="btn">免費註冊</div>
+        <div class="hint center" style="margin-top:10px">已經有帳號？<a class="l">登入</a></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">③ 從邀請連結進來、送出被擋（欄位標錯、要驗證碼）</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>免費註冊</div>
+      <div class="scroll">
+        <div class="banner">🎁 陳＊明邀請你加入：註冊後你們各多拿 200 點。<a class="l">移除</a></div>
+        <div class="f"><label>Email</label><div class="in v err">demo@example.com</div><div class="hint bad">不能用拋棄式信箱，請換一個常用的 Email</div></div>
+        <div class="f"><label>密碼</label><div class="in v">••••••••••<span class="eye">👁</span></div>
+          <div class="rules"><span class="ok">8～128 個字</span><span class="ok">小寫英文</span><span class="ok">大寫英文</span><span class="ok">數字</span></div></div>
+        <div class="f"><label>驗證碼</label><div class="cap"><div class="capimg">7K3P</div><div class="in" style="flex:1">輸入圖上的字</div></div><div class="hint">失敗太多次才會出現；看不清楚點圖換一張</div></div>
+        <div class="chk"><span class="box on"></span><span>我已閱讀並同意 <a class="l">服務條款</a> 與 <a class="l">隱私權政策</a></span></div>
+        <div class="btn">免費註冊</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">2. 同意條款、請收信、不開放註冊</h2>
+<p class="why">條款照 TRY-17：點勾選框或連結從下面拉出來，兩份都捲到底才能按「同意」，同意了才幫他勾。送出成功換成「請收信」：寄到哪、幾小時內有效、打開郵件 App、沒收到重寄（60 秒後才能再按）、回登入。平台關了註冊一打開就說，不讓人填完才被擋。</p>
+<div class="row">
+  <div>
+    <p class="lbl">④ 條款（底部拉出）</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>免費註冊</div>
+      <div class="scroll"><div class="f"><label>你的名字</label><div class="in v">王小明</div></div></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <div class="tabs"><div class="tab on">服務條款 ✓</div><div class="tab">隱私權政策</div></div>
+        <div class="doc">第一條　服務內容……<br>第二條　帳號……<br>……<br>（捲到底才算看過；兩份都看過才能同意）</div>
+        <div class="btn" style="opacity:.45">兩份都看完才能同意</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">⑤ 請收信</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>請收信</div>
+      <div class="scroll center">
+        <div class="big">✉️</div>
+        <h3>驗證信寄出了</h3>
+        <p class="lead">寄到 <b>ming@example.com</b><br>請在 24 小時內點信裡的連結完成註冊；<br>完成後回到這裡登入。</p>
+        <div class="btn">打開郵件 App</div>
+        <div class="btn o">沒收到？重寄（52 秒）</div>
+        <div class="btn t">回登入</div>
+        <p class="hint">找不到信：看看垃圾郵件匣、促銷內容。Email 打錯了按左上角回去改。</p>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">⑥ 平台現在不開放註冊</p>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="bar"><span class="back">←</span>免費註冊</div>
+      <div class="scroll center">
+        <div class="big">🔒</div>
+        <h3>現在暫停開放註冊</h3>
+        <p class="lead">有需要請來信聯絡，我們會盡快幫你開通。</p>
+        <div class="btn o">寫信聯絡</div>
+        <div class="btn t">先看示範組織</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <b>自審</b>：一頁填完（名字、Email、密碼三格＋同意），比官網少一步；手機 46～48 高的輸入框與按鈕、鍵盤類型（Email 鍵盤、密碼不自動校正）、
+  送出時按鈕轉圈不能重按。錯誤照錯誤碼標在欄位下面（拋棄式信箱、已試用過、密碼太弱、驗證碼、次數上限、名字沒填、條款沒勾），
+  其他一律一句白話＋重試。驗證碼只有後端要求時才出現。社群登入沿用 App 原本的那一套（沒帳號的建工作區，TRY-16）。
+  驗證信裡的連結照舊開官網的驗證頁，驗證完回 App 登入就好（帳號已建好）。8 種語言，文字跟官網註冊頁同一套說法。
+  網頁版（/app/）登入頁的「免費註冊」也進這一頁。
+</div>
+</body>
+</html>

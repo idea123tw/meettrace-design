@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>FBK-119 後台的追蹤事項詳細</title>
+<style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); background:#fff; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .note { color: var(--muted); margin: 0 0 16px; }
+  .stage { background: var(--bg); border-radius: 16px; padding: 24px; position: relative; }
+  .page { background:#fff; border-radius: 10px; padding: 16px; opacity: .45; }
+  .page table { width:100%; border-collapse: collapse; font-size: 13px; }
+  .page th, .page td { text-align:left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .page th { color: var(--muted); font-weight: 600; }
+  .link { color: var(--primary); text-decoration: underline; cursor: pointer; }
+  .modal { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); width: 800px; background:#fff; border-radius: 16px;
+           box-shadow: 0 20px 60px rgba(0,0,0,.25); overflow: hidden; }
+  .mh { background:#eef6fd; padding: 16px 20px; display:flex; align-items:center; gap: 12px; min-height: 60px; }
+  .mh h3 { margin:0; font-size: 17px; flex:1; }
+  .mh .code { font-family: Consolas, monospace; color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 8px; }
+  .x { border:0; background:none; font-size: 18px; color: var(--muted); }
+  .mb { padding: 16px 20px; max-height: 520px; overflow: auto; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px 16px; margin-bottom: 16px; }
+  .k { color: var(--muted); font-size: 12px; }
+  .v { font-weight: 600; }
+  .tag { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .info { background:#e8f2fc; color:#0b5cad; } .danger { background:#fdecec; color:#b42318; } .ok { background:#e7f6ec; color:#17803d; } .neutral{background:#f1f2f4;color:#4b5563;}
+  .bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .bar i { display:block; height:100%; width:60%; background: var(--primary); }
+  .desc { background:#fafafa; border:1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; }
+  h4 { font-size: 14px; margin: 16px 0 8px; }
+  .people span { display:inline-flex; align-items:center; gap:6px; margin: 0 12px 6px 0; }
+  .av { width: 22px; height: 22px; border-radius: 50%; background:#c7e0f7; color:#0b5cad; font-size: 11px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; }
+  .tl { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--border); }
+  .tl li { position: relative; padding: 0 0 14px 16px; }
+  .tl li::before { content:""; position:absolute; left:-6px; top:6px; width:10px; height:10px; border-radius:50%; background: var(--primary); }
+  .tl .meta { color: var(--muted); font-size: 12px; }
+  .chip { display:inline-flex; gap:6px; align-items:center; border:1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-size: 12px; margin-top: 4px; color: var(--primary); }
+  .mf { border-top: 1px solid var(--border); padding: 12px 20px; display:flex; justify-content:flex-end; gap: 8px; }
+  .btn { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border); background:#fff; font: inherit; }
+  .btn-primary { background: var(--primary); color:#fff; border-color: var(--primary); }
+  .review { margin-top: 640px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+  .review li { margin: 4px 0; }
+  .home { display:inline-block; margin-bottom: 16px; color: var(--primary); }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-119-後台追蹤事項詳細.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<div class="wrap">
+  <h1>FBK-119　後台的追蹤事項詳細（不連到網頁版）</h1>
+  <p class="lead">追蹤事項總覽、升級看板、會議的建議事項點任務名稱，原本開新分頁到網頁版（Flutter）的任務頁。改成後台自己的「追蹤事項詳細」對話框，API 用同一組（`GET /actions/{id}`、`/timeline`）。</p>
+
+  <h2>1. 點任務名稱 → 詳細對話框（modal-xl，800 寬）</h2>
+  <p class="note">只看：內容、狀態、主責人、期限、進度、成員、來源會議、時間軸（回報、留言、狀態變化、附件）。要回報、確認、改派這些操作照舊在原本的地方（升級看板的「處理」、App、網頁版的我的任務）。</p>
+  <div class="stage">
+    <div class="page">
+      <table>
+        <tr><th>追蹤事項</th><th>狀態</th><th>主責人</th><th>期限</th><th>進度</th></tr>
+        <tr><td><span class="link">Q4 預算分配確認</span><br><small>AI-202612-0031 · 12 月營運會議</small></td><td>處理中</td><td>王小明</td><td>2026-12-18</td><td>60%</td></tr>
+        <tr><td><span class="link">新人教育訓練排程</span></td><td>尚未開始</td><td>陳美玲</td><td>2026-12-25</td><td>0%</td></tr>
+      </table>
+    </div>
+    <div class="modal">
+      <div class="mh"><h3>Q4 預算分配確認<span class="code">AI-202612-0031</span></h3><button class="x">✕</button></div>
+      <div class="mb">
+        <div class="grid">
+          <div><div class="k">狀態</div><div class="v"><span class="tag info">處理中</span></div></div>
+          <div><div class="k">主責人</div><div class="v"><span class="av">王</span> 王小明</div></div>
+          <div><div class="k">期限</div><div class="v">2026-12-18 <span class="tag danger">逾期 2 天</span></div></div>
+          <div><div class="k">進度</div><div class="v">60%</div><div class="bar"><i></i></div></div>
+          <div><div class="k">優先</div><div class="v">高</div></div>
+          <div><div class="k">主責單位</div><div class="v">財務部</div></div>
+          <div><div class="k">來源會議</div><div class="v"><span class="link">MT-0123 12 月營運會議 ↗</span></div></div>
+          <div><div class="k">建立</div><div class="v">2026-12-05</div></div>
+        </div>
+        <div class="desc">確認 Q4 各部門預算分配，針對超支的兩個專案提出調整方案，下次會議前送出。</div>
+        <h4>成員</h4>
+        <div class="people"><span><span class="av">林</span>林志豪　確認人</span><span><span class="av">張</span>張雅婷　協辦</span><span><span class="av">李</span>李建國　關注</span></div>
+        <h4>時間軸</h4>
+        <ul class="tl">
+          <li><div><b>王小明</b> 回報進度 <span class="tag neutral">30% → 60%</span></div><div>兩個專案的調整方案已經寫好，等財務長看。</div><span class="chip">📎 調整方案_v2.xlsx</span><div class="meta">12/16 14:20</div></li>
+          <li><div><b>林志豪</b> 留言</div><div>@王小明 超支的部分請附上原因。</div><div class="meta">12/12 09:05</div></li>
+          <li><div><b>王小明</b> 狀態 <span class="tag neutral">尚未開始 → 處理中</span></div><div class="meta">12/06 10:00</div></li>
+        </ul>
+      </div>
+      <div class="mf"><button class="btn">關閉</button></div>
+    </div>
+    <div class="review">
+      <b>自審</b>
+      <ul>
+        <li>對話框 800 寬、只有內容區一層捲動；1366×768 打開看得到上面八格與內容說明</li>
+        <li>欄位格子四欄（≤720 兩欄）；狀態、逾期用全域的語意色標籤；人名用 <code>app-name-tag</code></li>
+        <li>附件：點了跟後端要 5 分鐘的網址再開（後台本來就在瀏覽器裡，新分頁開檔案）；過了保存期限的灰掉不能點</li>
+        <li>來源會議連到後台的會議資料管理（新分頁、<code>app-link</code>）；看不到的會議只顯示名稱</li>
+        <li>看不到這件（404）：對話框裡說「找不到這件追蹤事項，可能已刪除或你沒有權限」</li>
+        <li>三個入口：總覽的標題、升級看板的標題、會議建議事項的「任務」連結；都不再開網頁版</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</body>
+</html>

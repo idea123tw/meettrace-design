@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>FBK-120 後台的會議錄音</title>
+<style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .modal { width: 500px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .modal.lg { width: 640px; }
+  .mh { background:#eef6fd; padding: 14px 20px; display:flex; align-items:center; min-height: 60px; }
+  .mh h3 { margin:0; font-size: 16px; flex:1; }
+  .x { color: var(--muted); }
+  .mb { padding: 16px 20px; }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; align-items:center; }
+  .left { margin-right:auto; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .btn-danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .btn-link { border:0; background:none; color:var(--primary); padding:0; height:auto; }
+  .clock { font: 600 40px/1 Consolas, monospace; text-align:center; margin: 8px 0 4px; }
+  .state { text-align:center; color: var(--muted); font-size: 13px; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background: var(--danger); margin-right:6px; animation: b 1s infinite; }
+  @keyframes b { 50% { opacity:.2; } }
+  .level { display:flex; gap:3px; height: 28px; align-items:flex-end; justify-content:center; margin: 12px 0; }
+  .level i { width:6px; background: var(--primary); border-radius:2px; }
+  .facts { display:grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13px; background:#fafafa; border:1px solid var(--border); border-radius:10px; padding: 8px 12px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin:0; }
+  .alert { display:flex; gap:8px; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  .alert.info { background:#eef6fd; border-color:#bcdcf7; }
+  select { height:34px; border:1px solid var(--border); border-radius:8px; padding: 0 8px; font:inherit; width:100%; }
+  label { font-size: 13px; color: var(--muted); display:block; margin-bottom: 4px; }
+  .bar { height:6px; background:var(--border); border-radius:3px; overflow:hidden; margin-top: 8px; } .bar i { display:block; height:100%; background:var(--primary); }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-120-後台錄音.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<div class="wrap">
+  <h1>FBK-120　後台的會議錄音（不連到網頁版）</h1>
+  <p class="lead">上傳對話框左下角原本是「用網頁版錄音 ↗」（開新分頁到 Flutter 網頁版）。改成「錄音」按鈕，在後台自己的對話框錄：瀏覽器麥克風、暫停、計時，每 60 秒一段邊錄邊傳（跟 App 同一套分段上傳 API），停止後合併成這場會議的一個錄音來源。</p>
+
+  <h2>1. 入口：上傳對話框左下角</h2>
+  <div class="row">
+    <div>
+      <p class="cap">已告知與會者錄音</p>
+      <div class="modal lg"><div class="mh"><h3>上傳來源</h3><span class="x">✕</span></div>
+        <div class="mb" style="color:#6b7280">（選檔區、格式與上限，不變）</div>
+        <div class="mf"><button class="btn left">🎙 錄音</button><button class="btn">關閉</button></div></div>
+    </div>
+    <div>
+      <p class="cap">還沒告知：按鈕停用，上方的提醒照舊</p>
+      <div class="modal lg"><div class="mh"><h3>上傳來源</h3><span class="x">✕</span></div>
+        <div class="mb"><div class="alert">⚠ 這場還沒確認已告知與會者錄音，錄音、影片傳不上去。<button class="btn" style="height:28px">我已告知與會者</button></div></div>
+        <div class="mf"><button class="btn left" disabled style="opacity:.5">🎙 錄音</button><button class="btn">關閉</button></div></div>
+    </div>
+  </div>
+
+  <h2>2. 錄音對話框（預設寬 500）</h2>
+  <div class="row">
+    <div>
+      <p class="cap">① 開始前：選麥克風、看音量</p>
+      <div class="modal"><div class="mh"><h3>錄音：12 月營運會議</h3><span class="x">✕</span></div>
+        <div class="mb">
+          <label>麥克風</label><select><option>預設 - 麥克風陣列 (Realtek)</option></select>
+          <div class="level"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:40%"></i></div>
+          <div class="state">對著麥克風說話，看得到音量就可以開始</div>
+          <div class="alert info" style="margin-top:12px">ℹ 錄音中請不要關掉這個分頁；每分鐘自動上傳一段，網路斷了會自己補傳。最長 180 分鐘。</div>
+        </div>
+        <div class="mf"><button class="btn">取消</button><button class="btn btn-primary">🎙 開始錄音</button></div></div>
+    </div>
+    <div>
+      <p class="cap">② 錄音中</p>
+      <div class="modal"><div class="mh"><h3>錄音：12 月營運會議</h3><span class="x">✕</span></div>
+        <div class="mb">
+          <div class="clock">00:12:34</div>
+          <div class="state"><span class="dot"></span>錄音中</div>
+          <div class="level"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:50%"></i><i style="height:25%"></i><i style="height:40%"></i></div>
+          <dl class="facts"><dt>已上傳</dt><dd>12 段（第 13 段錄音中）</dd><dt>開始</dt><dd>14:02</dd></dl>
+        </div>
+        <div class="mf"><button class="btn left btn-link" style="color:#dc2626">捨棄</button><button class="btn">⏸ 暫停</button><button class="btn btn-primary">⏹ 停止並上傳</button></div></div>
+    </div>
+    <div>
+      <p class="cap">③ 停止後：傳完剩下的、合併</p>
+      <div class="modal"><div class="mh"><h3>錄音：12 月營運會議</h3><span class="x">✕</span></div>
+        <div class="mb">
+          <div class="clock">00:47:10</div>
+          <div class="state">正在上傳最後幾段…（45 / 48）</div>
+          <div class="bar"><i style="width:93%"></i></div>
+          <div class="alert" style="margin-top:12px">⚠ 網路不通，10 秒後重試（錄好的內容還在這個分頁裡，不要關掉）</div>
+        </div>
+        <div class="mf"><button class="btn" disabled style="opacity:.5">處理中…</button></div></div>
+    </div>
+  </div>
+
+  <div class="review">
+    <b>自審</b>
+    <ul>
+      <li>對話框 500 寬、三種狀態都一屏看得完；只有叉叉、取消、捨棄、停止這些按鈕會關，錄音中按叉叉先問「要停止並上傳／捨棄／繼續錄」</li>
+      <li>「捨棄」是危險動作：先確認（紅色），確定才作廢伺服器上已收到的段（<code>DELETE /uploads/{id}</code>）</li>
+      <li>錄音中換頁、關分頁：照全站的「還沒存」守門問；不讓螢幕自己關（Wake Lock，瀏覽器不支援就算了）</li>
+      <li>每段是完整的音檔（每 60 秒停掉錄音器再開新的），伺服器每段都檢查檔頭再用 ffmpeg 接起來；格式照瀏覽器：Chrome、Edge 是 webm，Safari 是 m4a</li>
+      <li>最長時間照 <code>/uploads/limits</code> 的 <code>max_duration_minutes</code>，到了自動停止並上傳</li>
+      <li>完成後關對話框、跳成功提示，來源清單自己重新整理（跟上傳檔案一樣）；伺服器會開始轉逐字稿</li>
+      <li>麥克風被拒絕、找不到麥克風：對話框裡說清楚怎麼在瀏覽器開權限，不跳到別的地方</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

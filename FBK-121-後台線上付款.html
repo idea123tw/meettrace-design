@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>FBK-121 後台的線上付款</title>
+<style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .card { background:#fff; border-radius: 12px; padding: 16px 20px; width: 640px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .modal { width: 640px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .modal.sm { width: 500px; }
+  .mh { background:#eef6fd; padding: 14px 20px; display:flex; align-items:center; min-height: 60px; }
+  .mh h3 { margin:0; font-size: 16px; flex:1; }
+  .mb { padding: 16px 20px; }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .grid { display:flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .f { display:flex; flex-direction:column; gap: 6px; }
+  .f label { font-size: 13px; }
+  .f input, .f select { height:34px; border:1px solid var(--border); border-radius:8px; padding:0 10px; font:inherit; }
+  .hint { font-size: 12px; color: var(--muted); }
+  h4 { margin: 12px 0 8px; font-size: 14px; }
+  .quote { background:#fafafa; border:1px solid var(--border); border-radius:10px; padding: 10px 12px; font-size: 13px; }
+  .quote .total { font-size: 16px; font-weight: 700; margin-top: 6px; }
+  .tag { display:inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .ok { background:#e7f6ec; color:#17803d; } .warn { background:#fff4e5; color:#92400e; }
+  .alert { display:flex; gap:8px; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  dl { display:grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; font-size: 13px; }
+  dt { color: var(--muted); } dd { margin: 0; }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-121-後台線上付款.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<div class="wrap">
+  <h1>FBK-121　後台的線上付款（不連到網頁版）</h1>
+  <p class="lead">方案與用量原本寫「線上付款請到網頁版」＋連結。改成後台自己的「升級並付款」「加購時數」：選好、試算、送去金流商付款頁（金流商是第三方，付款頁本來就在它那邊），付完金流商把瀏覽器帶回後台的方案與用量，自動打開付款結果。</p>
+
+  <h2>1. 方案卡上的付款列（有付款權限才出現）</h2>
+  <div class="row">
+    <div class="card">
+      <h3>目前方案：標準版 <span class="tag ok">付費中</span></h3>
+      <div class="hint">（期間、每帳號月費、內含時數，不變）</div>
+      <p style="margin:12px 0 4px">💳 線上付款：信用卡、ATM、超商代碼。加購時數每小時 NT$200，用到 2026-12-31。</p>
+      <div style="display:flex;gap:8px"><button class="btn btn-primary">升級並付款</button><button class="btn">加購時數</button></div>
+    </div>
+  </div>
+
+  <h2>2. 結帳對話框（modal-lg 640）</h2>
+  <div class="row">
+    <div>
+      <p class="cap">升級並付款</p>
+      <div class="modal"><div class="mh"><h3>升級並付款</h3>✕</div>
+        <div class="mb">
+          <div class="alert">⚠ 測試環境：模擬付款，不會真的扣款</div>
+          <div class="grid">
+            <div class="f" style="flex:1"><label>方案</label><select><option>專業版 · 每帳號 NT$500／月 · 內含 20 小時</option></select></div>
+            <div class="f" style="width:8em"><label>帳號數</label><input value="12"></div>
+            <div class="f"><label>付款方式</label><select><option>信用卡</option></select></div>
+          </div>
+          <h4>發票資訊</h4>
+          <div class="grid">
+            <div class="f" style="flex:1"><label>抬頭</label><input value="示範股份有限公司"></div>
+            <div class="f" style="width:10em"><label>統一編號</label><input value=""></div>
+            <div class="f" style="flex:1"><label>通知信箱</label><input value="billing@example.com"></div>
+          </div>
+          <div class="hint" style="margin-bottom:12px">沒有統編時電子發票寄到通知信箱（存會員載具）</div>
+          <div class="quote">專業版 × 12：NT$6,000<div class="total">應付 NT$6,000</div></div>
+        </div>
+        <div class="mf"><button class="btn">取消</button><button class="btn btn-primary">前往付款</button></div></div>
+    </div>
+    <div>
+      <p class="cap">付完回到後台：付款結果（自動打開）</p>
+      <div class="modal sm"><div class="mh"><h3>付款結果</h3>✕</div>
+        <div class="mb">
+          <p style="margin:0 0 12px"><span class="tag ok">已付款</span>　方案已經開通</p>
+          <dl>
+            <dt>訂單編號</dt><dd>MT2026122000012</dd>
+            <dt>金額</dt><dd>NT$6,000</dd>
+            <dt>內容</dt><dd>專業版 × 12</dd>
+            <dt>付款方式</dt><dd>信用卡</dd>
+            <dt>付款時間</dt><dd>2026-12-20 15:02</dd>
+            <dt>電子發票</dt><dd>AB12345678</dd>
+          </dl>
+        </div>
+        <div class="mf"><button class="btn">下載收據</button><button class="btn btn-primary">關閉</button></div></div>
+      <p class="cap" style="margin-top:16px">ATM／超商：待繳費</p>
+      <div class="modal sm"><div class="mh"><h3>付款結果</h3>✕</div>
+        <div class="mb">
+          <p style="margin:0 0 12px"><span class="tag warn">待付款</span>　繳費完成後系統自動開通</p>
+          <dl><dt>銀行代碼</dt><dd>812</dd><dt>帳號</dt><dd>9103 5228 1234 56</dd><dt>繳費期限</dt><dd>2026-12-23 23:59</dd></dl>
+        </div>
+        <div class="mf"><button class="btn btn-primary">關閉</button></div></div>
+    </div>
+  </div>
+
+  <div class="review">
+    <b>自審</b>
+    <ul>
+      <li>結帳對話框 640 寬、短欄位並排（`.form-row`），1366×768 不用捲；試算照改的內容自動重算（停 0.3 秒才算）</li>
+      <li>付款方式只列金流商有開的；加購時數只能單次付款（不列每月自動扣款）；選每月自動扣款多一行說明</li>
+      <li>統編 8 碼、沒有統編時通知信箱必填；發票資訊有改才存（`PUT /platform-billing/account`）</li>
+      <li>「前往付款」開訂單時帶 <code>return_to: admin</code>，金流商付完導回 <code>/admin/app/settings/plan-usage?order=…</code>，不再到網頁版</li>
+      <li>付款結果：還在確認（金流商的通知晚幾秒到）時每 3 秒再問一次、最多 30 秒；關掉時把網址的 <code>?order=</code> 拿掉、重新讀方案</li>
+      <li>沒有付款權限：整列不出現（照舊的申請升級還在）</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

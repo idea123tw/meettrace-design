@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-114 後台：讓手機 App 登入</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2937; --soft:#6b7280; --line:#e5e7eb; --tint:#eff6ff; --warn:#fff7ed; --warn-ink:#9a3412; --ok:#059669; --bg:#f3f4f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e5e7eb; }
+  header.top { padding:24px 32px 4px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1200px; }
+  h2.sec { font-size:15px; margin:22px 32px 4px; } p.why { font-size:12.5px; color:var(--soft); margin:0 32px 10px; line-height:1.55; max-width:1200px; }
+  .row { display:flex; gap:24px; margin:0 32px 24px; align-items:flex-start; flex-wrap:wrap; }
+  /* 頂欄與個人選單 */
+  .shell { width:560px; background:var(--bg); border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; }
+  .topbar { height:56px; background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:flex-end; padding:0 16px; gap:10px; }
+  .avatar { width:32px; height:32px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .menu { margin:6px 16px 16px auto; width:260px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.08); font-size:14px; }
+  .menu .head { padding:12px 14px; } .menu .head b { display:block; } .menu .head span { color:var(--soft); font-size:12px; }
+  .menu hr { border:0; border-top:1px solid var(--line); margin:0; }
+  .menu .item { padding:9px 14px; display:flex; gap:10px; align-items:center; }
+  .menu .item.new { background:var(--tint); color:var(--primary); font-weight:600; }
+  .menu .item small { margin-left:auto; color:var(--soft); font-weight:400; font-size:11px; }
+  /* 對話框 */
+  .modal { width:640px; background:#fff; border-radius:14px; box-shadow:0 12px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .mh { min-height:60px; background:#eaf3fc; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+  .mh h3 { margin:0; font-size:17px; display:flex; gap:10px; align-items:center; }
+  .mh h3::before { content:""; width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#60a5fa,#2563eb); }
+  .x { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--soft); }
+  .mb { padding:16px 20px; }
+  .mf { padding:12px 20px; border-top:1px solid var(--line); display:flex; justify-content:flex-end; gap:8px; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid #d1d5db; background:#fff; font-size:14px; display:inline-flex; align-items:center; }
+  .btn.primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .split { display:flex; gap:20px; align-items:center; }
+  .qr { width:200px; height:200px; border:1px solid var(--line); border-radius:10px; padding:8px; flex:none;
+        background:
+          linear-gradient(90deg,#111 10px,transparent 10px) 0 0/20px 20px,
+          linear-gradient(#111 10px,transparent 10px) 0 0/20px 20px; background-color:#fff; background-clip:content-box; opacity:.85; position:relative; }
+  .qr.expired::after { content:"已過期・按一下更新"; position:absolute; inset:0; background:rgba(255,255,255,.93); display:flex; align-items:center; justify-content:center; color:var(--primary); font-weight:600; border-radius:10px; }
+  ol { margin:0; padding-left:20px; font-size:14px; line-height:2; } .hint { font-size:12px; color:var(--soft); margin-top:6px; }
+  .facts { border:1px solid var(--line); border-radius:10px; font-size:14px; }
+  .facts div { display:flex; padding:9px 14px; border-bottom:1px solid var(--line); } .facts div:last-child { border-bottom:0; }
+  .facts span { width:72px; color:var(--soft); flex:none; }
+  .warn { background:var(--warn); color:var(--warn-ink); border-radius:8px; padding:10px 14px; font-size:13.5px; margin-top:12px; }
+  .center { text-align:center; } .big { font-size:40px; color:var(--ok); }
+  .lbl { font-size:12px; color:var(--soft); margin:0 0 6px; }
+  .note { margin:0 32px 28px; font-size:13px; line-height:1.7; background:#fff; border-radius:10px; padding:14px 18px; max-width:1200px; }
+  .note b { color:var(--primary); }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-114-後台讓手機App登入.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-114　後台右上角加「讓手機 App 登入」</h1>
+  <p>使用者在 App 登入頁看到「掃描 QR Code 登入」，但後台找不到給手機掃的 QR Code（只做在網頁版的「我的帳號」）。
+  後台右上角的個人選單加一項，跳出對話框；流程、文字、後端都跟網頁版一樣（FBK-96）。</p>
+</header>
+
+<h2 class="sec">1. 入口：右上角個人選單</h2>
+<p class="why">放在「個人資料」下面：跟帳號有關的放一起。項目右邊小字說明用途，免得跟登入頁那張（反方向）搞混。</p>
+<div class="row">
+  <div class="shell">
+    <div class="topbar"><span style="font-size:13px;color:var(--soft)">王小明</span><div class="avatar">王</div></div>
+    <div class="menu">
+      <div class="head"><b>王小明</b><span>示範組織・組織管理員</span></div>
+      <hr>
+      <div class="item">👤 個人資料</div>
+      <div class="item new">📱 讓手機 App 登入<small>手機掃 QR Code</small></div>
+      <div class="item">🏠 登入後的首頁</div>
+      <hr>
+      <div class="item">↪ 登出</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">2. 對話框（640 寬，modal-lg）三種狀態</h2>
+<p class="why">左邊 QR Code、右邊三步驟；手機掃了換成手機的資料由電腦按確認（掃的人看不到這邊的帳號，偷拍 QR Code 也換不到登入）。60 秒過期蓋一層「按一下更新」。</p>
+<div class="row">
+  <div>
+    <p class="lbl">① 等手機掃</p>
+    <div class="modal">
+      <div class="mh"><h3>讓手機 App 登入</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="split">
+          <div class="qr"></div>
+          <div>
+            <ol><li>手機打開議跡 App</li><li>登入頁按「掃描 QR Code 登入」</li><li>對準這裡，回到電腦按確認</li></ol>
+            <p class="hint">QR Code 60 秒有效，過期按一下就換新的。</p>
+          </div>
+        </div>
+      </div>
+      <div class="mf"><span class="btn">關閉</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">② 手機掃了：看過再確認</p>
+    <div class="modal">
+      <div class="mh"><h3>讓手機 App 登入</h3><span class="x">✕</span></div>
+      <div class="mb">
+        <div class="center" style="font-weight:700;font-size:16px">要讓這支手機登入嗎？</div>
+        <div class="center hint" style="margin-bottom:12px">登入後就是你的帳號：王小明</div>
+        <div class="facts">
+          <div><span>裝置</span>iPhone 15・議跡 App 1.0.0</div>
+          <div><span>位置</span>台灣 台北市・IP 1.2.3.4</div>
+          <div><span>時間</span>12/20 16:42</div>
+        </div>
+        <div class="warn">不是你手上的手機就按「不是我」。</div>
+      </div>
+      <div class="mf"><span class="btn">不是我</span><span class="btn primary">確認登入</span></div>
+    </div>
+  </div>
+  <div>
+    <p class="lbl">③ 完成（或拒絕、過期、不能用）</p>
+    <div class="modal" style="width:420px">
+      <div class="mh"><h3>讓手機 App 登入</h3><span class="x">✕</span></div>
+      <div class="mb center"><div class="big">✓</div><div>手機已登入</div></div>
+      <div class="mf"><span class="btn">關閉</span></div>
+    </div>
+    <div class="modal" style="width:420px;margin-top:12px">
+      <div class="mh"><h3>讓手機 App 登入</h3><span class="x">✕</span></div>
+      <div class="mb center"><div style="font-size:14px">開了雙因素驗證的帳號不能用 QR Code 登入，請在手機上用帳號密碼加驗證碼登入。</div></div>
+      <div class="mf"><span class="btn">關閉</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <b>自審</b>：對話框照後台鐵則（標題列淡藍、右上叉叉、只用按鈕關、不點遮罩關）；寬度 640 放得下 QR 與三步驟，1366×768 不用捲；
+  QR 圖用後端給的 PNG（跟登入頁那張一樣，不另外裝產生 QR 的套件）；每 2 秒問一次手機掃了沒，對話框關掉就停；
+  錯誤（代理登入中、雙因素、Redis 不能用）照錯誤碼說白話；文字跟網頁版用同一套說法、8 種語言。
+</div>
+</body>
+</html>
