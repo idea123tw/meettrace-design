@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-87 工作室自訂指示預先帶入客觀中立的提示詞</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --info:#0369a1; --isoft:#e0f2fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:16px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1180px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:640px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:#f5f9ff; border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; line-height:1.6; } .mf { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-size:12.5px; background:#fff; white-space:nowrap; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .lbl { font-size:13px; font-weight:600; margin:10px 0 4px; display:flex; justify-content:space-between; }
+  .lbl a { font-weight:400; color:var(--primary); font-size:12.5px; }
+  .in { border:1px solid #cbd5e1; border-radius:6px; padding:5px 10px; background:#fff; display:inline-block; min-width:140px; font-size:13px; }
+  .ta { border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; font-size:13px; line-height:1.6; min-height:64px; background:#fff; }
+  .hint { color:var(--muted); font-size:12.5px; margin-top:4px; }
+  .warn { background:var(--wsoft); color:var(--warn); border-radius:6px; padding:6px 10px; font-size:12.5px; margin-top:6px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; font-size:13.5px; width:1000px; }
+  table { border-collapse:collapse; width:100%; } th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); }
+  th { font-size:13px; color:#374151; background:#f9fafb; }
+  .tag { font-size:12px; border-radius:999px; padding:1px 8px; background:#f3f4f6; color:#4b5563; } .tag.i { background:var(--isoft); color:var(--info); }
+  .detail td { background:#fafcff; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1000px; margin-top:14px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-87-工作室預設提示詞.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-87 工作室「自訂指示」先帶入客觀中立的提示詞</h1>
+  <p>12/19 範例電子的語音摘要聽起來在批評、對我方公司不好聽：送給 NotebookLM 的固定指示沒要求中立，對談風格會自己加評論。產生視窗的「自訂指示」預先填好這一種的提示詞（共同原則＋這一種的重點），使用者看得到、可以改或清掉；平台方可以改每一種的預設（500 字內）。規格 §8A.8。</p>
+</header>
+
+<section>
+  <h2 class="s">1. 會議 › 工作室 › 點「語音摘要」</h2>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><span>做一份語音摘要</span><span>✕</span></div>
+      <div class="mb">
+        <div style="display:flex; gap:12px">
+          <div><div class="lbl">風格</div><span class="in">評論 ▾</span></div>
+          <div><div class="lbl">長度</div><span class="in">預設 ▾</span></div>
+          <div><div class="lbl">語言</div><span class="in">繁體中文 ▾</span></div>
+        </div>
+        <div class="warn">「評論」「辯論」會由主持人加入評論或正反意見，不適合當會議摘要給客戶或主管聽。要客觀的請選「簡短」或「深入探討」。</div>
+        <div class="lbl"><span>自訂指示</span><a>還原預設</a></div>
+        <div class="ta">客觀中立陳述會議重點，不評論、不批評、不偏向任何一方，也不要替與會者或任何公司下評語。<br>說給沒空看記錄的人聽：依序講決議、待辦（主責人、期限）、待確認事項，語氣平實。</div>
+        <div class="hint">已經先填好客觀中立的提示詞，可以改或清掉；最多 500 字，會議記錄寫的為準。</div>
+        <div class="lbl">來源</div>
+        <div>☑ 會議記錄（草稿第 3 版）　☑ 逐字稿</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">產生（約 80 點）</span></div>
+    </div>
+    <div class="note" style="max-width:420px; margin-top:0">
+      <b>規則</b><br>
+      · 打開就帶這一種的提示詞；改過才出現「還原預設」。<br>
+      · 清空送出＝這次不帶（後端照收空字串）；沒送這個欄位（舊版 App）＝用預設。<br>
+      · 重產照上次用的指示（原本就是）。<br>
+      · 選「評論」「辯論」才出現黃色提醒；預設風格是「簡短」。<br>
+      · 固定指示裡的「已發布的會議記錄」改成「目前最新的一版（可能還是草稿）」（D45）。
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">2. 平台管理 › AI 服務 › 工作室：每一種的預設提示詞</h2>
+  <div class="card">
+    <table>
+      <tr><th>種類</th><th>開放</th><th>成本</th><th>點數</th><th>預設選項</th><th>提示詞</th><th>近 30 天</th></tr>
+      <tr><td>語音摘要</td><td>開</td><td>高</td><td>80</td><td>簡短 · 預設</td><td><span class="tag i">已改</span> ✎</td><td>12／1／960</td></tr>
+      <tr class="detail"><td colspan="7">
+        <div class="lbl"><span>語音摘要的預設提示詞</span><a>還原預設</a></div>
+        <div class="ta">客觀中立陳述會議重點，不評論、不批評、不偏向任何一方。<br>說給沒空看記錄的人聽：先講決議，再講待辦（主責人、期限）。</div>
+        <div class="hint">產生視窗的「自訂指示」會先帶這段；128／500 字。存檔後新產生的才用。</div>
+      </td></tr>
+      <tr><td>影片摘要</td><td>關</td><td>高</td><td>80</td><td>說明 · 自動</td><td><span class="tag">預設</span> ✎</td><td>0／0／0</td></tr>
+      <tr><td>心智圖</td><td>開</td><td>低</td><td>10</td><td>—</td><td><span class="tag">預設</span> ✎</td><td>8／0／80</td></tr>
+    </table>
+  </div>
+</section>
+</body>
+</html>

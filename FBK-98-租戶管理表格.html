@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-98 平台租戶管理：表格不要橫向捲軸</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2937; --soft:#6b7280; --line:#e5e7eb; --tint:#eaf3fc; --bg:#f3f5f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; font-size:14px; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:#5b6779; font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:15px; margin:22px 32px 4px; } p.why { font-size:12.5px; color:#5b6779; margin:0 32px 10px; line-height:1.55; max-width:1320px; }
+  .screen { width:1366px; margin:0 32px 12px; border:1px solid #c9d1db; border-radius:10px; overflow:visible; background:var(--bg); display:flex; }
+  .side { width:232px; background:#fff; border-right:1px solid var(--line); padding:16px 10px; flex:none; }
+  .side .it { height:36px; display:flex; align-items:center; padding:0 12px; border-radius:8px; font-size:14px; }
+  .side .it.on { background:var(--tint); color:var(--primary); font-weight:700; }
+  .main { flex:1; padding:24px; min-width:0; position:relative; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:13px; color:var(--soft); font-weight:600; padding:10px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  td { padding:8px 14px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .org { display:flex; gap:10px; align-items:center; min-width:0; }
+  .av { width:32px; height:32px; border-radius:8px; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .nm { font-weight:600; } .sub { font-size:12px; color:var(--soft); line-height:1.5; }
+  .code { font-family:Consolas,monospace; font-size:12px; color:var(--soft); }
+  .mail { max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; }
+  .ok { background:#dcfce7; color:#15803d; } .warn { background:#fef3c7; color:#b45309; } .info { background:#e0f2fe; color:#0369a1; } .neutral { background:#f3f4f6; color:#4b5563; }
+  .acts { display:flex; gap:4px; justify-content:flex-end; }
+  .ib { width:28px; height:28px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; color:#6b7280; border:1px solid transparent; font-size:15px; }
+  .ib.on { background:var(--tint); border-color:#9cc3e8; color:var(--primary); }
+  .menu { position:absolute; width:200px; background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgb(15 23 42 / .14); padding:4px; font-size:13.5px; }
+  .menu div { height:36px; display:flex; align-items:center; gap:8px; padding:0 12px; border-radius:6px; }
+  .menu div.hl { background:var(--tint); } .menu div.danger { color:#dc2626; } .menu div.dis { opacity:.5; }
+  .menu hr { border:0; border-top:1px solid var(--line); margin:4px 0; }
+  .menu i { width:16px; text-align:center; font-style:normal; color:#6b7280; } .menu .danger i { color:#dc2626; }
+  .note { margin:0 32px 8px; font-size:12.5px; color:#5b6779; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-98-租戶管理表格.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-98 平台租戶管理：表格不要橫向捲軸，操作收進「更多」</h1>
+  <p>現在（1366 寬）：12 欄＋每列最多 13 個操作圖示，公司名稱被擠成一行四個字、操作欄超出畫面要橫向捲。
+     改成：操作只留「代理登入」「編輯」，其餘收進「⋯ 更多」（每項圖示＋文字，危險的放最下面、紅字）；代碼、聯絡方式併進「組織」欄，角色數併進「帳號」欄，
+     12 欄變 8 欄，1366 寬不出現橫向捲軸、公司名稱一行放得下。</p>
+</header>
+
+<h2 class="sec">1366 × 768：改完的樣子（「更多」打開）</h2>
+<p class="why">組織欄：頭像、名稱（簡稱）、第二行代碼 · 負責人、第三行聯絡方式（太長截斷，滑過看全文）。排序：組織（名稱）、類型、狀態、帳號、方案、本月用量、到期。</p>
+<div class="screen">
+  <div class="side"><div class="it">租戶與方案</div><div class="it on">租戶管理</div><div class="it">收款與訂單</div><div class="it">授權總覽</div></div>
+  <div class="main">
+    <div class="card">
+      <table>
+        <thead><tr><th>組織 ↑↓</th><th>類型 ↑↓</th><th>狀態 ↑↓</th><th>帳號 ↑↓</th><th>方案 ↑↓</th><th>本月用量 ↑↓</th><th>合約到期 ↑↓</th><th style="text-align:right">操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><div class="org"><div class="av" style="background:#ec4899">耐</div><div><div class="nm">範例工業螺絲工業股份有限公司 <span class="sub">（範例工業）</span></div>
+              <div class="sub"><span class="code">24536806</span> · 負責人：陳怡安</div><div class="sub mail">☎ 0900-000-000 · ✉ service.contact0@example.com</div></div></div></td>
+            <td><span class="badge neutral">企業</span></td><td><span class="badge ok">啟用中</span></td>
+            <td>8 <span class="sub">/ 20</span><div class="sub">角色 5</div></td>
+            <td><span class="badge neutral">不限</span><div class="sub">團隊方案（年繳）</div></td>
+            <td>1234 分鐘<div class="sub">上限 3000</div></td><td>2027/03/31</td>
+            <td><div class="acts"><span class="ib">⇥</span><span class="ib">✎</span><span class="ib on">⋯</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="org"><div class="av" style="background:#3b82f6">華</div><div><div class="nm">範例電子電機股份有限公司 <span class="sub">（範例電子）</span></div>
+              <div class="sub"><span class="code">83192784</span> · 負責人：陳怡安</div><div class="sub mail">✉ service.contact1@example.com</div></div></div></td>
+            <td><span class="badge neutral">企業</span></td><td><span class="badge ok">啟用中</span></td>
+            <td>9 <span class="sub">/ 20</span><div class="sub">角色 5</div></td>
+            <td><span class="badge neutral">不限</span><div class="sub">團隊方案（年繳）</div></td>
+            <td>1234 分鐘<div class="sub">上限 3000</div></td><td class="sub">永久</td>
+            <td><div class="acts"><span class="ib">⇥</span><span class="ib">✎</span><span class="ib">⋯</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="org"><div class="av" style="background:#10b981">王</div><div><div class="nm">王小明的工作區</div>
+              <div class="sub"><span class="code">p7k2m9q4</span></div><div class="sub mail">☎ 0900-000-000 · ✉ service.contact2@example.com</div></div></div></td>
+            <td><span class="badge neutral">個人</span></td><td><span class="badge ok">啟用中</span></td>
+            <td>10 <span class="sub">/ 20</span><div class="sub">角色 5</div></td>
+            <td><span class="badge info">試用中</span><div class="sub">剩 12 天</div></td>
+            <td>1234 分鐘</td><td>2027/03/31</td>
+            <td><div class="acts"><span class="ib">⇥</span><span class="ib">✎</span><span class="ib">⋯</span></div></td>
+          </tr>
+          <tr>
+            <td><div class="org"><div class="av" style="background:#8b5cf6">議</div><div><div class="nm">議跡平台 <span class="badge info">平台</span></div>
+              <div class="sub"><span class="code">host</span></div></div></div></td>
+            <td><span class="badge neutral">企業</span></td><td><span class="badge ok">啟用中</span></td>
+            <td>17<div class="sub">角色 5</div></td><td class="sub">—</td><td class="sub">—</td><td class="sub">永久</td>
+            <td><div class="acts"><span class="ib">✎</span><span class="ib">⋯</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="menu" style="right:30px; top:92px;">
+      <div class="hl"><i>▥</i>用量統計</div>
+      <div><i>⚙</i>參數設定</div>
+      <div><i>▦</i>模組開關</div>
+      <div><i>✓</i>授權</div>
+      <div><i>▣</i>變更方案</div>
+      <div><i>☰</i>選單</div>
+      <hr>
+      <div><i>⚿</i>重設擁有者密碼</div>
+      <div><i>⇄</i>轉移擁有者</div>
+      <div><i>⏸</i>暫停</div>
+      <div class="danger dis"><i>🗑</i>刪除（還有使用者，不能刪）</div>
+    </div>
+  </div>
+</div>
+<p class="note">平台自己（host）沒有代理登入、授權、方案、選單、擁有者、暫停、刪除，選單只剩用量統計、參數設定、模組開關。</p>
+
+<h2 class="sec">其他平台頁面一起看</h2>
+<p class="why">收款與訂單：11 欄，開單、付款兩欄的「日期（星期）時間」一行寫完各約 180px，加上明細欄 260px，1366 寬會橫向捲、組織名稱一行兩三個字。
+   改成日期一行、時間下一行（每欄省約 80px），明細欄最寬 180px（滑過看全文），組織欄至少 10 個字寬；1366 不捲。
+   授權總覽：7 欄、每列 1 個操作；系統公告、租戶備份：7 欄以內、每列 4～5 個圖示（約 160px），照算不會超過 1366，這次不動（沒有用實際資料量）。</p>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-90 「議跡空間」講清楚</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --bg:#f3f5f8; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e9edf2; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1200px; }
+  .board { display:grid; grid-template-columns: 660px 360px; gap:24px; padding:18px 32px 12px; }
+  h2 { font-size:15px; margin:0 0 4px; } .why { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:visible; margin-bottom:18px; position:relative; }
+  .card-head { padding:12px 16px; font-weight:600; font-size:14px; border-bottom:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#f8fafc; color:var(--muted); font-weight:600; padding:8px 12px; }
+  td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  .q { display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%; border:1px solid #94a3b8; color:#64748b; font-size:10px; margin-left:3px; }
+  .note { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .hint { font-size:12px; color:var(--muted); padding:10px 16px; border-top:1px solid var(--line); background:#fbfcfd; border-radius:0 0 12px 12px; }
+  .hint a { color:var(--primary); text-decoration:none; }
+  .bubble { position:absolute; left:278px; top:62px; width:270px; background:#1f2933; color:#fff; font-size:12px; line-height:1.55; padding:9px 11px; border-radius:8px; box-shadow:0 6px 16px rgb(0 0 0 / .2); z-index:2; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:2px; border-radius:6px; }
+  .phone { background:#fff; border:1px solid var(--line); border-radius:22px; padding:14px; }
+  .src { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:13px; }
+  .src b { display:block; } .src .meta { font-size:11.5px; color:var(--muted); }
+  .line { display:flex; gap:6px; font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .foot { font-size:11.5px; color:var(--muted); line-height:1.6; padding:4px 2px; }
+  .foot a { color:var(--primary); }
+  .host { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:13px; }
+  .code { font-family:Consolas,monospace; background:#f1f5f9; padding:1px 6px; border-radius:4px; }
+  ul { margin:0 32px 28px; font-size:13px; color:var(--muted); } li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-90-議跡空間說明.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-90　「放在：議跡空間」講清楚，指得到去哪裡改</h1>
+  <p>12/19 使用者以為「議跡空間」是自己的 NAS。改法：①「議跡空間」旁加小問號，說明是議跡系統的儲存空間、不在你們的雲端硬碟；
+  ②表格下面一行「想放到自己的雲端硬碟？」：有權限的人是連結（錄音 → 錄音放哪裡；文件 → 文件設定的輸出組合），沒權限的寫請組織管理員去哪裡設；
+  ③組織已經連了雲端硬碟、這一份卻留在議跡空間的，列上寫原因。黃色虛線是新增的地方。</p>
+</header>
+<div class="board">
+  <div>
+    <h2>後台・會議的來源</h2>
+    <p class="why">組織有連雲端硬碟時，留在議跡空間的錄音寫原因；沒連的不寫（下面那一行就夠）。</p>
+    <div class="card">
+      <div class="card-head">來源</div>
+      <table>
+        <tr><th>類別</th><th>檔案</th><th>放在</th><th>狀態</th></tr>
+        <tr><td>錄音</td><td>董事會_1218.m4a</td><td>Google 雲端硬碟（範例電子電機）↗</td><td>可以用</td></tr>
+        <tr><td>錄音</td><td>補充說明.m4a</td><td><span class="mark">議跡空間<span class="q">?</span></span><div class="note mark">有人選了留在議跡空間，不會自動搬</div></td><td>可以用</td></tr>
+        <tr><td>文件</td><td>簡報.pdf</td><td>議跡空間<span class="q">?</span></td><td>可以用</td></tr>
+      </table>
+      <div class="hint mark">「議跡空間」是議跡系統的儲存空間，不在你們的雲端硬碟。<a>想放到自己的雲端硬碟？到「錄音放哪裡」設定 ↗</a></div>
+      <div class="bubble">議跡空間是議跡系統的儲存空間（由議跡保管、跟著方案的儲存額度），不在你們的雲端硬碟或公司的 NAS。</div>
+    </div>
+    <h2>後台・會議的文件</h2>
+    <p class="why">草稿、另外產的、輸出組合沒勾雲端硬碟的，各寫原因；限指定人員的會議沒送，照舊寫「沒有送：…」。</p>
+    <div class="card">
+      <div class="card-head">文件</div>
+      <table>
+        <tr><th>文件種類</th><th>格式</th><th>版本</th><th>放在</th></tr>
+        <tr><td>會議記錄</td><td>DOCX</td><td>v3</td><td>議跡空間<span class="q">?</span><div class="note">Google 雲端硬碟：會議記錄 ↗</div></td></tr>
+        <tr><td>會議記錄（草稿）</td><td>PDF</td><td>v4</td><td>議跡空間<span class="q">?</span><div class="note mark">草稿只放議跡空間，發布後的正式版才送</div></td></tr>
+        <tr><td>英文版</td><td>PDF</td><td>v3</td><td>議跡空間<span class="q">?</span><div class="note mark">另外產的只放議跡空間</div></td></tr>
+        <tr><td>簽到表</td><td>PDF</td><td>v3</td><td>議跡空間<span class="q">?</span><div class="note mark">輸出組合沒有設定送到雲端硬碟</div></td></tr>
+      </table>
+      <div class="hint mark">「議跡空間」是議跡系統的儲存空間，不在你們的雲端硬碟。<a>想送到自己的雲端硬碟？到「文件設定 → 輸出組合」設定 ↗</a></div>
+    </div>
+    <p class="why">沒有權限的人：「想放到自己的雲端硬碟，請組織管理員到「錄音放哪裡」設定。」（純文字，不是連結）</p>
+  </div>
+  <div>
+    <h2>App・來源分頁</h2>
+    <p class="why">錄音卡片：留在議跡空間的寫原因；清單最下面一行說明議跡空間。</p>
+    <div class="phone">
+      <div class="src"><b>董事會_1218.m4a</b><span class="meta">錄音 · 1:12:30 · 54 MB</span><div class="line">☁ 放在範例電子電機的雲端硬碟</div></div>
+      <div class="src mark"><b>補充說明.m4a</b><span class="meta">錄音 · 8:02 · 6 MB</span><div class="line">🗄 放在議跡空間：有人選了留在議跡空間，不會自動搬</div></div>
+      <div class="foot mark">「議跡空間」是議跡系統的儲存空間，不在你們的雲端硬碟。想放到自己的雲端硬碟，請組織管理員到「錄音放哪裡」設定。</div>
+    </div>
+    <div style="height:18px"></div>
+    <h2>平台後台・檔案儲存維運（只有平台方）</h2>
+    <p class="why">本來就寫實際放在哪（本機路徑、SFTP 主機、物件儲存）；加一句對照組織看到的名稱。</p>
+    <div class="host">
+      <b>容量</b><div class="foot">儲存後端：<span class="code">local:/app/storage</span></div>
+      <div class="foot mark">組織的畫面上叫「議跡空間」的就是這裡。</div>
+    </div>
+  </div>
+</div>
+<ul>
+  <li>留在議跡空間的原因（錄音）：限指定人員的會議／內部機密沒開放放組織的雲端硬碟／臨時組織／有人選了留在議跡空間。</li>
+  <li>留在議跡空間的原因（文件）：草稿／另外產的（含其他語言版、臨時多產）／輸出組合沒有設定送到雲端硬碟。</li>
+  <li>原因只在組織有連雲端硬碟時寫；沒連的組織每一列都是議跡空間，寫一次在表格下面就好。</li>
+</ul>
+</body>
+</html>

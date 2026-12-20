@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-82 逐字稿時間校正</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --ok:#047857; --oksoft:#ecfdf5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; font-size:14px; width:640px; overflow:hidden; }
+  .head { display:flex; gap:8px; align-items:center; padding:14px 16px 8px; } .head h3 { margin:0; font-size:16px; flex:1; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-size:12px; background:#fff; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .warn { background:var(--wsoft); color:var(--warn); margin:0 16px 8px; border-radius:6px; padding:9px 12px; font-size:13px; line-height:1.6; display:flex; gap:10px; align-items:flex-start; }
+  .warn .btn { margin-left:auto; white-space:nowrap; }
+  .ok { background:var(--oksoft); color:var(--ok); margin:0 16px 8px; border-radius:6px; padding:8px 12px; font-size:13px; }
+  .line { display:grid; grid-template-columns:56px 70px 1fr; gap:8px; padding:8px 16px; border-top:1px solid var(--line); }
+  .line.on { background:var(--soft); } .t { color:var(--primary); } .sp { color:var(--muted); }
+  .modal { width:480px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .modal .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; }
+  .modal .mb { padding:14px 18px; } .modal .mf { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .opt { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:10px; } .opt.on { border-color:var(--primary); background:var(--soft); }
+  .opt b { display:block; margin-bottom:4px; } .sub { color:var(--muted); font-size:12px; line-height:1.6; }
+  .in { border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; background:#fff; display:inline-block; min-width:220px; margin-top:6px; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:16px 0; font-size:14px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1100px; margin-top:12px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-82-逐字稿時間校正.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-82 逐字稿跟錄音對不上：說清楚時間是估的，並能校正</h1>
+  <p>原因：這份逐字稿是 NotebookLM 辨識的。它不給每句的時間，系統把錄音長度照字數分給每一段，所以中間有停頓、講得快慢不一時就會偏（範例電子 0:42 說的「他的主管是信義經理」被放在 0:28）。
+  修法：①畫面說明「時間是估的」；②<b>照同一場會議有時間的逐字稿檔（SRT、VTT）對齊</b>：兩份講的是同一段話，相同的字當錨點對回去（範例電子實測對上 67% 的字，0:42、32:16、1:38:03 都對上，不到一秒算完）；③或整體位移 N 秒。只改時間、不改字。</p>
+</header>
+<section>
+  <h2 class="s">1. 後台：會議資料 › 逐字稿</h2>
+  <div class="row">
+    <div class="card">
+      <div class="head"><h3>逐字稿</h3><span class="btn">說話者對應</span><span class="btn">編輯</span></div>
+      <div class="warn"><span>⚠</span><span>這份逐字稿是 Google NotebookLM 辨識的，它不給每句的時間，時間是照字數估的，播放時反白的句子可能差幾秒到幾十秒。</span><span class="btn p">校正時間</span></div>
+      <div class="line"><span class="t">0:00</span><span class="sp">說話者 1</span><span>的注狀圖裡面它就會選不到它，對不對？</span></div>
+      <div class="line on"><span class="t">0:28</span><span class="sp">說話者 2</span><span>他的主管信經理。</span></div>
+      <div class="line"><span class="t">0:30</span><span class="sp">說話者 1</span><span>對啊，然後他下是誰？是哪一個課長？</span></div>
+    </div>
+    <div class="modal">
+      <div class="mh"><span>校正逐字稿時間</span><span>✕</span></div>
+      <div class="mb">
+        <div class="opt on"><b>◉ 照有時間的逐字稿檔對齊（建議）</b>
+          <div class="sub">兩份講的是同一場會議，相同的字當錨點對回去；字不完全一樣也可以。只改時間，不改字。</div>
+          <span class="in">範例電子_20261215_逐字稿.srt ▾</span></div>
+        <div class="opt"><b>○ 整體位移</b>
+          <div class="sub">全部往後（正數）或往前（負數）移幾秒：錄音前面多錄了一段時用。</div>
+          <span class="in">+ 0 秒</span></div>
+        <div class="sub">來源：20261215-094016.m4a（2:11:24）</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">校正</span></div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <div class="card">
+      <div class="head"><h3>逐字稿</h3></div>
+      <div class="ok">✓ 已照「範例電子_20261215_逐字稿.srt」校正時間：1,312 段中 1,290 段有變，對上 67% 的字。</div>
+      <div class="line"><span class="t">0:00</span><span class="sp">說話者 1</span><span>的注狀圖裡面它就會選不到它，對不對？</span></div>
+      <div class="line on"><span class="t">0:42</span><span class="sp">說話者 2</span><span>他的主管信經理。</span></div>
+    </div>
+    <div class="card" style="width:420px;padding:14px 16px">
+      <b>沒有逐字稿檔時</b>
+      <p style="margin-top:6px">「照逐字稿檔對齊」反灰，下面一行：「上傳一份有時間的逐字稿檔（SRT、VTT）就能照它對齊；或改用整體位移。」</p>
+      <b>對不上時</b>
+      <p style="margin-top:6px">「兩份逐字稿對不起來（相同的字太少），時間沒有改。」不會亂改。</p>
+      <b>誰能按</b>
+      <p style="margin-top:6px">能改逐字稿的人（記錄人、主席、審核人等）；發布後也可以（只改時間、不是內容），封存的不行。修改紀錄記一筆。</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="s">2. App：會議 › 逐字稿</h2>
+  <div class="row">
+    <div class="phone">
+      <div class="warn" style="margin:0 12px 8px"><span>⚠</span><span>時間是照字數估的（Google NotebookLM 不給每句的時間），播放時可能對不上。可以在後台「逐字稿」按「校正時間」。</span></div>
+      <div class="line" style="grid-template-columns:48px 1fr"><span class="t">0:28</span><span>他的主管信經理。</span></div>
+    </div>
+  </div>
+  <div class="note">App 只說明、不放校正工具（要選檔案、看結果，在大螢幕做）。校正後兩邊的時間一起變，提示消失；之後重新辨識又會是估的，提示會再出現。</div>
+</section>
+</body>
+</html>

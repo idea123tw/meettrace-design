@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-103 發布前先列出會通知誰、送到哪裡</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --ok:#047857; --oksoft:#ecfdf5; --info:#0369a1; --isoft:#e0f2fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:16px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1180px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:640px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:#f5f9ff; border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; line-height:1.7; } .mf { padding:12px 18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:5px 12px; font-size:13px; background:#fff; white-space:nowrap; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .lbl { font-size:13px; font-weight:600; margin:12px 0 4px; display:flex; justify-content:space-between; }
+  .lbl small { font-weight:400; color:var(--muted); }
+  .note { border-radius:6px; padding:8px 12px; font-size:13px; margin:6px 0; }
+  .note.w { background:var(--wsoft); color:var(--warn); } .note.i { background:var(--isoft); color:var(--info); } .note.ok { background:var(--oksoft); color:var(--ok); }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td { border-bottom:1px solid var(--line); padding:6px 4px; vertical-align:top; }
+  td.c { width:28px; } td.ch { width:120px; color:var(--muted); font-size:12px; }
+  .box { display:inline-block; width:15px; height:15px; border:1.5px solid #64748b; border-radius:3px; vertical-align:-2px; }
+  .box.on { background:var(--primary); border-color:var(--primary); position:relative; }
+  .box.on::after { content:"✓"; color:#fff; font-size:11px; position:absolute; left:2px; top:-2px; }
+  .off td:not(.c) { color:#9ca3af; text-decoration:line-through; }
+  .tag { font-size:11.5px; border-radius:10px; padding:1px 8px; background:#f1f5f9; color:#475569; margin-right:4px; white-space:nowrap; }
+  .tag.ext { background:#fef3c7; color:#92400e; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .phone { width:390px; background:#fff; border-radius:22px; box-shadow:0 18px 40px rgba(0,0,0,.18); overflow:hidden; font-size:14px; }
+  .sheet-h { padding:14px 16px 6px; font-weight:600; font-size:16px; } .sheet-b { padding:0 16px 12px; }
+  .tile { display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .tile .t { flex:1; } .tile .s { color:var(--muted); font-size:12.5px; }
+  .full { display:block; text-align:center; margin-top:10px; padding:10px; }
+  ol { color:var(--muted); font-size:14px; line-height:1.7; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-103-發布前確認收件人.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-103 發布前先列出會通知誰、送到哪裡</h1>
+  <p>使用者 12/20：「發布的時候，可以預期讓我知道會給誰嗎？畫面我可以勾那些不要。」發布確認框多一段「這次發布會通知」：每個人會收到什麼、從哪些管道；文件送到哪些位置；外部出席人寫明不會收到通知。每一列都可以勾掉。</p>
+</header>
+
+<section>
+  <h2 class="s">後台：發布確認框（寬螢幕）</h2>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><span>發布會議記錄</span><span>✕</span></div>
+      <div class="mb">
+        發布後成為正式記錄，參與人都看得到。
+        <div class="note w">還有 2 則徵詢意見沒處理（不擋發布）</div>
+
+        <div class="lbl">這次發布會通知 <small>取消勾選＝這次不通知這個人（任務照樣指派）</small></div>
+        <table>
+          <tr><td class="c"><span class="box on"></span></td><td><b>曾小明</b> <span class="muted">ming@…</span><br><span class="tag">會議記錄已發布</span><span class="tag">正式版文件已產生</span></td><td class="ch">站內、推播、Email</td></tr>
+          <tr><td class="c"><span class="box on"></span></td><td><b>Harrison</b><br><span class="tag">會議記錄已發布</span><span class="tag">指派 13 件任務（併成一則）</span></td><td class="ch">站內、推播、Email</td></tr>
+          <tr class="off"><td class="c"><span class="box"></span></td><td><b>Tony</b><br><span class="tag">會議記錄已發布</span></td><td class="ch">站內、Email</td></tr>
+        </table>
+
+        <div class="lbl">文件會送到 <small>文件區一定有</small></div>
+        <table>
+          <tr><td class="c"><span class="box on"></span></td><td>Email：<b>張經理</b> chang@example.com <span class="tag ext">外部</span><br><span class="muted">會議記錄（外部版）PDF</span></td><td class="ch">輸出組合的 Email</td></tr>
+          <tr><td class="c"><span class="box on"></span></td><td>Google 雲端硬碟：會議記錄 / 2026</td><td class="ch">會議記錄 DOCX</td></tr>
+        </table>
+
+        <div class="lbl">不會收到通知</div>
+        <div class="muted">外部出席人 6 位（範例電子 張經理、王副理…）：沒有帳號，不會收到站內、推播或 Email；要寄文件給他們請在輸出組合的 Email 勾「外部參與人」。</div>
+        <div class="note i">這個組織的信是「測試模式」：不會真的寄出（站內與推播照常）。</div>
+      </div>
+      <div class="mf"><span class="muted">通知 2 人、不通知 1 人；文件送 2 個位置</span><span><span class="btn">取消</span> <span class="btn p">發布</span></span></div>
+    </div>
+
+    <div>
+      <h2 class="s">App：發布面板（手機）</h2>
+      <div class="phone">
+        <div class="sheet-h">發布會議記錄</div>
+        <div class="sheet-b">
+          <div class="muted">發布後成為正式記錄，參與人都看得到。</div>
+          <div class="lbl">這次發布會通知</div>
+          <div class="tile"><span class="box on"></span><div class="t">曾小明<div class="s">會議記錄已發布、正式版文件 · 站內、推播、Email</div></div></div>
+          <div class="tile"><span class="box on"></span><div class="t">Harrison<div class="s">會議記錄已發布、13 件任務 · 站內、推播、Email</div></div></div>
+          <div class="tile off"><span class="box"></span><div class="t" style="color:#9ca3af">Tony<div class="s">這次不通知</div></div></div>
+          <div class="lbl">文件會送到</div>
+          <div class="tile"><span class="box on"></span><div class="t">張經理（外部）<div class="s">Email chang@example.com</div></div></div>
+          <div class="tile"><span class="box on"></span><div class="t">Google 雲端硬碟<div class="s">會議記錄 / 2026</div></div></div>
+          <div class="muted" style="margin-top:8px">外部出席人 6 位不會收到通知。</div>
+          <span class="btn p full">發布（通知 2 人）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">規則</h2>
+  <ol>
+    <li>打開發布確認就先算一次（新 API 預覽，不送出）；算不出來不擋發布，寫「名單讀不到，照預設通知」。</li>
+    <li>每個人：會議記錄已發布（內部參與人，發布的人自己不收）、這次發布補建的任務幾件（主責、協辦）、正式版文件已產生（記錄人與 Email 對象裡的內部使用者）、正式版用 Email 寄給他；管道照他自己的通知偏好。</li>
+    <li>勾掉的人：這次發布的站內、推播、Email 都不發（含正式版文件的 Email）；任務照樣指派、在他的清單看得到；發布的稽核記下勾掉了誰。</li>
+    <li>文件位置：外部 Email 收件人一人一列、雲端硬碟一個位置一列；勾掉的這次不送，送出紀錄寫「發布時選了不送」。機密規則本來就不送的不列。</li>
+    <li>同一批指派給同一個人兩件以上，併成一則「指派 N 件任務給你」，點了到這場會議的追蹤事項；一件的照舊。採用建議事項（「全部採用」）時也一樣。</li>
+    <li>寄信模式：組織不在真寄名單時寫「不會真的寄出」，在名單裡不寫。</li>
+  </ol>
+</section>
+</body>
+</html>

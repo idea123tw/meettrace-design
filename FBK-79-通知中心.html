@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-79 通知中心</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --ok:#047857; --oksoft:#ecfdf5; --info:#175cd3; --isoft:#eff8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .side { width:232px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 0; font-size:14px; }
+  .side .g { color:var(--muted); font-size:12px; padding:10px 16px 4px; } .side .i { padding:8px 16px; display:flex; gap:10px; align-items:center; }
+  .side .i.on { background:var(--soft); color:var(--primary); font-weight:600; border-radius:6px; margin:0 8px; padding:8px; } .side .new { font-size:11px; background:var(--primary); color:#fff; border-radius:10px; padding:0 6px; margin-left:auto; }
+  .bell { width:380px; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 12px 32px rgba(0,0,0,.14); font-size:14px; }
+  .bell .h { display:flex; justify-content:space-between; padding:14px 16px; border-bottom:1px solid var(--line); font-weight:600; } .bell .h a { color:var(--primary); font-weight:400; font-size:13px; }
+  .bell .n { padding:10px 16px; border-bottom:1px solid var(--line); } .bell .n b { display:block; } .bell .n small { color:var(--muted); } .bell .n.u { background:#f8fbff; } .bell .f { text-align:center; padding:12px; color:var(--primary); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--primary); margin-right:6px; }
+  .badge-n { background:#d92d20; color:#fff; border-radius:10px; font-size:11px; padding:0 6px; }
+  .page { width:1100px; font-size:14px; }
+  .strip { display:flex; gap:8px; margin-bottom:12px; } .st { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 14px; } .st b { margin-left:8px; }
+  .filters { display:flex; gap:8px; margin-bottom:8px; } .sel { background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:6px 12px; min-width:140px; }
+  .hint { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; } th { text-align:left; color:var(--muted); font-weight:500; font-size:13px; background:#f9fafb; } th, td { padding:9px 12px; border-top:1px solid var(--line); }
+  tr.u td { font-weight:600; } .tag { background:#f3f4f6; border-radius:4px; padding:2px 8px; font-size:12px; font-weight:400; }
+  .bd { border-radius:10px; padding:2px 8px; font-size:12px; font-weight:400; } .bd.w { background:var(--wsoft); color:var(--warn); } .bd.o { background:var(--oksoft); color:var(--ok); } .bd.i { background:var(--isoft); color:var(--info); }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1100px; margin-top:12px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-79-通知中心.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-79 通知中心：鈴鐺、選單、收件匣一致</h1>
+  <p>回報：鈴鐺顯示 3 則未讀，下拉卻說「沒有通知」；左邊選單找不到通知中心。原因是未讀數把 Email 的寄送紀錄也算進去，下拉只列站內通知。
+  做法照常見的收件匣：<b>鈴鐺與未讀只算站內通知</b>；Email、簡訊、LINE 是「寄出去了」的紀錄，顯示「已寄出／失敗」，不算未讀。平台方的通知（升級申請、AI 帳號登入過期、方案到期）改成站內＋Email 各一則。</p>
+</header>
+
+<section>
+  <h2 class="s">1. 選單：「我的」底下多一個「通知中心」</h2>
+  <p>組織放在「我的」（個人待辦之後）；平台方放在「平台總覽」（AI 品質監看之後）。每個角色都看得到（看的是自己的通知）。</p>
+  <div class="row">
+    <div class="side">
+      <div class="g">我的</div>
+      <div class="i">☑ 個人待辦</div>
+      <div class="i on">🔔 通知中心 <span class="new">新</span></div>
+      <div class="i">📣 系統公告</div>
+      <div class="i">📘 需求與回報</div>
+    </div>
+    <div class="side">
+      <div class="g">平台總覽</div>
+      <div class="i">📈 平台儀表板</div>
+      <div class="i">🎯 AI 品質監看</div>
+      <div class="i on">🔔 通知中心 <span class="new">新</span></div>
+    </div>
+    <div class="bell">
+      <div class="h"><span>通知 <span class="badge-n">2</span></span><a>全部標記已讀</a></div>
+      <div class="n u"><span class="dot"></span><b>升級申請：範例公司</b><small>2026/12/17 09:00 ・ 請到平台後台「升級申請」處理</small></div>
+      <div class="n u"><span class="dot"></span><b>AI 服務帳號的登入過期了</b><small>2026/12/19 16:23 ・ 到平台預設 › AI 服務商重新登入</small></div>
+      <div class="n"><b>方案快到期：2 家</b><small>2026/12/08 21:56</small></div>
+      <div class="f">查看全部通知</div>
+    </div>
+  </div>
+  <p style="margin-top:8px">鈴鐺上的數字＝下拉裡還沒讀的站內通知，兩邊一定一樣（App 的徽章也是同一個數字）。</p>
+</section>
+
+<section>
+  <h2 class="s">2. 通知中心頁：預設看站內通知；要看寄給你的信再選 Email</h2>
+  <div class="page">
+    <div class="strip"><span class="st">通知總數<b>3</b></span><span class="st">未讀<b>2</b></span><span class="st">已讀<b>1</b></span></div>
+    <div class="filters"><span class="sel">全部狀態 ▾</span><span class="sel">站內通知 ▾</span></div>
+    <p class="hint">這裡列的是站內通知；寄到你信箱的 Email 只是寄送紀錄，在「通道」選 Email 才看得到，不算未讀。</p>
+    <div class="card">
+      <table>
+        <tr><th>時間</th><th>通道</th><th>標題</th><th>內容</th><th>狀態</th><th>操作</th></tr>
+        <tr class="u"><td>2026/12/19 16:23</td><td><span class="tag">站內</span></td><td>AI 服務帳號的登入過期了</td><td style="font-weight:400">Google NotebookLM 帳號要重新登入…</td><td><span class="bd w">未讀</span></td><td>✓ 👁 🗑</td></tr>
+        <tr class="u"><td>2026/12/17 09:00</td><td><span class="tag">站內</span></td><td>升級申請：範例公司</td><td style="font-weight:400">希望方案：標準版，帳號數 10…</td><td><span class="bd w">未讀</span></td><td>✓ 👁 🗑</td></tr>
+        <tr><td>2026/12/08 21:56</td><td><span class="tag">站內</span></td><td>方案快到期：2 家</td><td>範例公司 2027/01/07 到期…</td><td><span class="bd o">已讀</span></td><td>👁 🗑</td></tr>
+      </table>
+    </div>
+    <p style="margin-top:16px">通道改選 Email 時：</p>
+    <div class="card">
+      <table>
+        <tr><th>時間</th><th>通道</th><th>標題</th><th>內容</th><th>狀態</th><th>操作</th></tr>
+        <tr><td>2026/12/19 16:23</td><td><span class="tag">Email</span></td><td>AI 服務帳號的登入過期了 摘要｜議跡 平台</td><td>…</td><td><span class="bd i">已發送</span></td><td>👁 🗑</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="note">自審：① 鈴鐺數字與下拉一致 ② 選單兩邊都找得到 ③ Email 列不再顯示「未讀」、沒有「標記已讀」鈕 ④ 提示只在預設（站內通知）時出現，一行就好，不加卡片。</div>
+</section>
+</body>
+</html>

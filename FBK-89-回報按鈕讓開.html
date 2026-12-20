@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-89 問題回報按鈕不要蓋住表格</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --bg:#f3f5f8; --danger:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e9edf2; }
+  header.top { padding:24px 32px 6px; }
+  header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1150px; }
+  .board { display:flex; gap:28px; padding:18px 32px 28px; flex-wrap:wrap; }
+  .col { width:520px; }
+  .col h2 { font-size:15px; margin:0 0 4px; } .col p { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; min-height:40px; }
+  .screen { position:relative; height:330px; background:var(--bg); border:1px solid #cfd6df; border-radius:10px; overflow:hidden; }
+  .page { padding:16px 16px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#f8fafc; color:var(--muted); font-weight:600; padding:8px 12px; }
+  td { padding:8px 12px; border-top:1px solid var(--line); }
+  td.act { text-align:right; white-space:nowrap; }
+  .ib { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; color:#64748b; font-size:13px; }
+  .ib.del { color:var(--danger); }
+  .footer { position:absolute; left:0; right:0; bottom:0; height:24px; background:#fff; border-top:1px solid var(--line); font-size:10.5px; color:var(--muted); display:flex; align-items:center; padding:0 12px; }
+  .fab { position:absolute; right:18px; bottom:42px; width:44px; height:44px; border-radius:50%; background:var(--primary); color:#fff; display:grid; place-items:center; font-size:18px; box-shadow:0 4px 12px rgb(0 0 0 / .2); transition:transform .15s; }
+  .fab.small { transform:scale(.6); opacity:.65; }
+  .spacer { height:62px; outline:2px dashed #f59e0b; outline-offset:-2px; margin:0 -16px; display:grid; place-items:center; font-size:11px; color:#b45309; }
+  .bad { outline:2px solid var(--danger); outline-offset:2px; border-radius:6px; }
+  .tag { font-size:11px; padding:1px 7px; border-radius:99px; background:#e0f2fe; color:#075985; }
+  ul { margin:4px 32px 28px; font-size:13px; color:var(--muted); } li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-89-回報按鈕讓開.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-89　右下角「問題回報」按鈕不要蓋住表格最右邊的按鈕</h1>
+  <p>12/19 回報：工作室「這場做過的」最後一列的刪除鈕被浮動按鈕蓋住，按不到。全站最後一列右邊有按鈕的表格都會。
+  做法照常見的浮動按鈕慣例：<b>內容區底部多留浮動按鈕的高度</b>（捲到底時最後一列在按鈕上面）、<b>捲動時按鈕縮小變淡，停下來恢復</b>（捲到一半經過的列也看得到）。分頁列本來就有讓開右邊，不用改。</p>
+</header>
+<div class="board">
+  <div class="col">
+    <h2>現在：捲到底，最後一列的刪除鈕被蓋住</h2>
+    <p>內容區底部只留 24px，最後一列剛好落在按鈕底下。</p>
+    <div class="screen">
+      <div class="page"><div class="card"><table>
+        <tr><th>產出</th><th>狀態</th><th>做好時間</th><th></th></tr>
+        <tr><td>簡報</td><td><span class="tag">做好了</span></td><td>12/19 10:20</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>心智圖</td><td><span class="tag">做好了</span></td><td>12/19 10:12</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>報告</td><td><span class="tag">做好了</span></td><td>12/19 10:05</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>資訊圖表</td><td><span class="tag">做好了</span></td><td>12/19 09:58</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>測驗</td><td><span class="tag">做好了</span></td><td>12/19 09:50</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>語音摘要</td><td><span class="tag">做好了</span></td><td>12/19 09:41</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del bad">🗑</span></td></tr>
+      </table></div></div>
+      <div class="fab">💬</div>
+      <div class="footer">議跡 v2026.12.19</div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>改後：底部讓出按鈕的高度；捲動時縮小</h2>
+    <p>黃框是多留的空間（按鈕 48px＋離邊 20px，窄螢幕 40＋12）。正在捲的時候按鈕縮成六成、變淡，停 0.6 秒恢復。</p>
+    <div class="screen">
+      <div class="page"><div class="card"><table>
+        <tr><th>產出</th><th>狀態</th><th>做好時間</th><th></th></tr>
+        <tr><td>心智圖</td><td><span class="tag">做好了</span></td><td>12/19 10:12</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>報告</td><td><span class="tag">做好了</span></td><td>12/19 10:05</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>資訊圖表</td><td><span class="tag">做好了</span></td><td>12/19 09:58</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>測驗</td><td><span class="tag">做好了</span></td><td>12/19 09:50</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>語音摘要</td><td><span class="tag">做好了</span></td><td>12/19 09:41</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+      </table></div>
+      <div class="spacer">內容區底部多留 68px（浮動按鈕的位置）</div></div>
+      <div class="fab">💬</div>
+      <div class="footer">議跡 v2026.12.19</div>
+    </div>
+    <div style="height:10px"></div>
+    <div class="screen" style="height:120px">
+      <div class="page"><div class="card"><table>
+        <tr><td>報告</td><td><span class="tag">做好了</span></td><td>12/19 10:05</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+        <tr><td>資訊圖表</td><td><span class="tag">做好了</span></td><td>12/19 09:58</td><td class="act"><span class="ib">⤓</span><span class="ib">↗</span><span class="ib del">🗑</span></td></tr>
+      </table></div></div>
+      <div class="fab small" style="bottom:30px">💬</div>
+      <div class="footer">捲動中：按鈕縮小變淡，底下的按鈕看得到</div>
+    </div>
+  </div>
+</div>
+<ul>
+  <li>留白寫在主版面的內容區（`.content` 的下內距），全站每一頁一起生效；不用每頁各自處理。</li>
+  <li>系統設定「減少動態效果」的人：一樣縮小，但不做動畫。</li>
+  <li>App 沒有浮動的回報按鈕（回報在「我的」裡），不用改。</li>
+</ul>
+</body>
+</html>

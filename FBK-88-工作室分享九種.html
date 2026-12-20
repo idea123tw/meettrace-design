@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-88 工作室九種產出都能分享</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --bg:#f4f6f9; --warn:#b45309; --warn-bg:#fff4e0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#eef1f5; }
+  header.top { padding:24px 32px 8px; }
+  header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1100px; }
+  .board { display:flex; gap:28px; padding:20px 32px 32px; flex-wrap:wrap; align-items:flex-start; }
+  .col { width:340px; }
+  .col h2 { font-size:15px; margin:0 0 8px; }
+  .col .why { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; min-height:58px; }
+  .phone { background:#fff; border-radius:22px; border:1px solid var(--line); overflow:hidden; box-shadow:0 6px 20px rgba(15,23,42,.08); }
+  .bar { display:flex; gap:10px; align-items:center; padding:12px 14px; border-bottom:1px solid var(--line); }
+  .org { width:34px; height:34px; border-radius:10px; background:#253041; color:#fff; display:grid; place-items:center; font-weight:700; }
+  .bar b { display:block; font-size:14px; } .bar span { font-size:11.5px; color:var(--muted); }
+  .body { padding:14px; background:var(--bg); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 14px; text-align:center; }
+  .art { width:58px; height:58px; margin:0 auto 8px; border-radius:16px; background:linear-gradient(135deg,#dbeafe,#bfdbfe); display:grid; place-items:center; font-size:28px; }
+  .chip { display:inline-block; background:var(--warn-bg); color:var(--warn); font-size:11.5px; border-radius:99px; padding:2px 10px; font-weight:600; }
+  .card h3 { margin:8px 0 2px; font-size:15px; }
+  .card .meta, .card .note { font-size:11.5px; color:var(--muted); margin:2px 0; }
+  .btn { display:block; text-align:center; border-radius:99px; padding:9px; font-size:13.5px; margin-top:10px; }
+  .btn.fill { background:var(--primary); color:#fff; } .btn.line { border:1px solid #c5ced9; color:var(--primary); background:#fff; }
+  .seg { display:flex; justify-content:center; margin:12px 0 4px; }
+  .seg span { border:1px solid #c5ced9; padding:5px 12px; font-size:12px; } .seg span:first-child { border-radius:99px 0 0 99px; background:#dbeafe; } .seg span:last-child { border-radius:0 99px 99px 0; border-left:0; }
+  .map { background:#fff; border:1px solid var(--line); border-radius:12px; height:210px; margin-top:8px; }
+  .q { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:12px; text-align:left; font-size:13px; }
+  .q .n { color:var(--muted); font-size:11.5px; } .opt { border:1px solid var(--line); border-radius:10px; padding:7px 10px; margin-top:6px; }
+  .opt.ok { border-color:#16a34a; background:#ecfdf3; } .opt.bad { border-color:#dc2626; background:#fef2f2; }
+  .row { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px; font-size:12.5px; text-align:left; }
+  .row div { display:flex; gap:8px; } .row div b { color:var(--muted); font-weight:500; min-width:56px; }
+  .foot { text-align:center; font-size:11px; color:var(--muted); margin-top:14px; line-height:1.6; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:3px; border-radius:12px; }
+  .legend { margin:4px 32px 28px; font-size:13px; color:var(--muted); }
+  .legend li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-88-工作室分享九種.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-88　工作室九種產出都能開分享連結（公開頁）</h1>
+  <p>開分享連結的對話框不變；能開的從四種變九種。拿到連結的人打開的頁面：上面那張卡照舊（AI 產生・未經確認、種類、檔名），
+  <b>有內容的（心智圖、測驗、學習卡、資料表）直接畫在卡片下面</b>，跟站內看到的是同一個元件；<b>有檔案的才有「看／播放」「下載」</b>。黃色虛線是這次新增的地方。</p>
+</header>
+<div class="board">
+  <div class="col">
+    <h2>心智圖：沒有檔案，直接畫</h2>
+    <p class="why">沒有「看」「下載」按鈕（沒有檔案）。圖形／清單切換、展開收合跟站內一樣；網頁版沒有「分享圖片」。</p>
+    <div class="phone">
+      <div class="bar"><div class="org">華</div><div><b>範例電子電機</b><span>分享了一份 AI 摘要給您</span></div></div>
+      <div class="body">
+        <div class="card"><div class="art">🧠</div><span class="chip">✦ AI 產生・未經確認</span><h3>心智圖</h3><p class="note">由 AI 依會議記錄自動產生，沒有經過人工確認，內容以正式的會議記錄為準。</p></div>
+        <div class="mark">
+          <div class="seg"><span>圖形</span><span>清單</span></div>
+          <div class="map">
+            <svg width="100%" height="210" viewBox="0 0 310 210">
+              <g fill="none" stroke-width="2"><path d="M110 105 C130 105 130 45 150 45" stroke="#2563eb"/><path d="M110 105 C130 105 130 105 150 105" stroke="#16a34a"/><path d="M110 105 C130 105 130 165 150 165" stroke="#d97706"/></g>
+              <rect x="14" y="88" width="96" height="34" rx="9" fill="#1e3a5f"/><text x="62" y="110" fill="#fff" font-size="12" text-anchor="middle">週會 12/18</text>
+              <rect x="150" y="30" width="120" height="30" rx="8" fill="#dbeafe"/><text x="210" y="50" font-size="11.5" text-anchor="middle">交期調整</text>
+              <rect x="150" y="90" width="120" height="30" rx="8" fill="#dcfce7"/><text x="210" y="110" font-size="11.5" text-anchor="middle">品質異常追蹤</text>
+              <rect x="150" y="150" width="120" height="30" rx="8" fill="#fef3c7"/><text x="210" y="170" font-size="11.5" text-anchor="middle">下次會議</text>
+            </svg>
+          </div>
+          <a class="btn line">符合畫面</a>
+        </div>
+        <p class="foot">這個連結到 12/27 14:20 有效<br>只看得到這一份 AI 摘要。由 議跡 提供</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>測驗、學習卡：可以作答、翻面</h2>
+    <p class="why">一樣沒有檔案。測驗選了就對答案；學習卡點一下翻面、左右換張。作答只在對方的瀏覽器裡，不回傳、不記錄。</p>
+    <div class="phone">
+      <div class="bar"><div class="org">華</div><div><b>範例電子電機</b><span>分享了一份 AI 摘要給您</span></div></div>
+      <div class="body">
+        <div class="card"><div class="art">📝</div><span class="chip">✦ AI 產生・未經確認</span><h3>測驗</h3><p class="note">由 AI 依會議記錄自動產生，沒有經過人工確認，內容以正式的會議記錄為準。</p></div>
+        <div class="mark">
+          <div class="q"><div class="n">第 1 題／共 8 題</div><b>新交期訂在哪一天？</b>
+            <div class="opt bad">1/10（你選的）</div><div class="opt ok">1/15 ✓</div><div class="opt">1/20</div></div>
+          <div class="q"><div class="n">第 2 題／共 8 題</div><b>品質異常由誰追蹤？</b><div class="opt">品保課</div><div class="opt">生管課</div></div>
+        </div>
+        <p class="foot">這個連結到 12/27 14:20 有效<br>只看得到這一份 AI 摘要。由 議跡 提供</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <h2>資料表、報告：有檔案也有內容</h2>
+    <p class="why">資料表畫在頁面上，另有「下載」（CSV）；報告有「看」「下載」（Markdown）。透過連結拿到的檔案最前面多一行「AI 產生・未經確認」。</p>
+    <div class="phone">
+      <div class="bar"><div class="org">華</div><div><b>範例電子電機</b><span>分享了一份 AI 摘要給您</span></div></div>
+      <div class="body">
+        <div class="card"><div class="art">📊</div><span class="chip">✦ AI 產生・未經確認</span><h3>資料表</h3><p class="meta">資料表.csv · 2 KB</p><p class="note">由 AI 依會議記錄自動產生，沒有經過人工確認，內容以正式的會議記錄為準。</p></div>
+        <a class="btn line mark">⤓ 下載</a>
+        <div class="mark">
+          <div class="row"><div><b>事項</b>交期調整</div><div><b>負責人</b>王經理</div><div><b>期限</b>1/15</div></div>
+          <div class="row"><div><b>事項</b>品質異常追蹤</div><div><b>負責人</b>品保課</div><div><b>期限</b>12/30</div></div>
+        </div>
+        <p class="foot">這個連結到 12/27 14:20 有效<br>只看得到這一份 AI 摘要。由 議跡 提供</p>
+      </div>
+    </div>
+  </div>
+</div>
+<ul class="legend">
+  <li>語音、影片、簡報、資訊圖表：跟原本一樣（看／播放＋下載）。報告：看＋下載。資料表：下載＋表格（CSV 在瀏覽器裡「看」沒有意義，不給）。</li>
+  <li>後台、App 的「分享」選單：做好、有檔案或內容的九種都出現；還沒做好的照舊不出現（後端擋 409）。</li>
+  <li>文件區（草稿、正式版、其他語言版）本來就都能分享，這張不用改。</li>
+</ul>
+</body>
+</html>

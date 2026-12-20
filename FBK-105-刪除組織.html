@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-105 刪除組織</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --danger:#b91c1c; --dsoft:#fef2f2; --warn:#b45309; --wsoft:#fff7ed; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:16px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1180px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:520px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .mh { padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:var(--dsoft); color:var(--danger); border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; line-height:1.7; } .mf { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:5px 12px; font-size:13px; background:#fff; }
+  .btn.d { background:var(--danger); color:#fff; border-color:var(--danger); } .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .in { border:1px solid #cbd5e1; border-radius:6px; padding:6px 10px; background:#fff; width:100%; color:#9ca3af; margin-top:4px; }
+  ul { margin:6px 0 10px 18px; padding:0; } li { margin:2px 0; }
+  .table { width:900px; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.08); font-size:13.5px; overflow:hidden; }
+  .tr { display:grid; grid-template-columns:130px 180px 90px 220px 1fr; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); align-items:center; }
+  .th { background:#f8fafc; font-weight:600; color:var(--muted); }
+  .badge { font-size:12px; padding:2px 8px; border-radius:10px; }
+  .b-ok { background:#dcfce7; color:#166534; } .b-w { background:#fef3c7; color:#92400e; } .b-d { background:#fee2e2; color:#991b1b; }
+  .closing { background:var(--dsoft); }
+  .card { width:520px; background:#fff; border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,.08); padding:16px 18px; font-size:14px; border:1px solid #fecaca; }
+  .card h3 { margin:0 0 6px; color:var(--danger); font-size:15px; }
+  .phone { width:360px; background:#fff; border-radius:22px; box-shadow:0 18px 40px rgba(0,0,0,.18); padding:16px; font-size:14px; }
+  ol { color:var(--muted); font-size:14px; line-height:1.7; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-105-刪除組織.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-105 刪除組織：平台方不用先清使用者、組織自己也能刪，30 天內可以復原</h1>
+  <p>使用者 12/20：「怎麼刪除租戶，不是暫停就可以刪嗎？租戶本身可以刪除嗎？」現在要先把底下帳號一個個移掉才能刪；組織自己刪不了；「暫停」其實沒擋登入。照業界做法：刪除＝停用＋30 天內可復原，到期才真的清資料。</p>
+</header>
+
+<section>
+  <h2 class="s">平台：租戶管理「⋯ → 刪除」（不用先清使用者）</h2>
+  <div class="row">
+    <div class="modal">
+      <div class="mh">刪除「曾昭明的工作區」？</div>
+      <div class="mb">
+        刪除後：
+        <ul>
+          <li>這家 2 個帳號馬上登出、登不進去，不再寄信、不跑排程</li>
+          <li>30 天內（到 2027/1/19）可以在這裡「復原」，資料與帳號照原樣回來</li>
+          <li>到期後資料、檔案全部清掉，不能再救回</li>
+        </ul>
+        請輸入這家的代碼 <b>mtpbggab</b> 確認
+        <div class="in">mtpbggab</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn d">刪除</span></div>
+    </div>
+  </div>
+  <h2 class="s">刪除後的列表：「已終止」，寫清除日、可復原</h2>
+  <div class="table">
+    <div class="tr th"><span>代碼</span><span>名稱</span><span>狀態</span><span>說明</span><span>操作</span></div>
+    <div class="tr"><span>acme</span><span>範例公司</span><span><span class="badge b-ok">啟用中</span></span><span></span><span>⋯</span></div>
+    <div class="tr"><span>appreview</span><span>商店審核</span><span><span class="badge b-w">已暫停</span></span><span>成員登不進去（平台可以代理進去看）</span><span>⋯</span></div>
+    <div class="tr closing"><span>mtpbggab</span><span>曾昭明的工作區</span><span><span class="badge b-d">已終止</span></span><span>2027/1/19 清除資料 · 組織自己刪的</span><span><span class="btn p">復原</span></span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">組織自己刪：組織資訊最下面（只有組織擁有者看得到）</h2>
+  <div class="row">
+    <div class="card">
+      <h3>刪除組織</h3>
+      刪除後所有成員馬上登出、登不進去；30 天內可以聯絡我們復原，之後資料全部清掉。要留資料請先匯出會議記錄與文件。
+      <div style="margin-top:10px"><span class="btn d">刪除組織…</span></div>
+    </div>
+    <div class="modal">
+      <div class="mh">刪除「曾昭明的工作區」？</div>
+      <div class="mb">所有成員（2 位）馬上登出；30 天內（到 2027/1/19）可以聯絡我們復原，之後全部清掉。<br>請輸入組織名稱確認<div class="in">曾昭明的工作區</div></div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn d">刪除組織</span></div>
+    </div>
+    <div class="phone">
+      <b>組織資訊</b><div style="color:#6b7280;font-size:13px">…（名稱、統編、聯絡方式）</div>
+      <div class="card" style="width:auto;margin-top:12px"><h3>刪除組織</h3>30 天內可以聯絡我們復原。<div style="margin-top:8px"><span class="btn d">刪除組織…</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">規則</h2>
+  <ol>
+    <li>刪除（平台或組織擁有者）：狀態改「已終止」，記下誰、什麼時候、從哪裡刪、清除日（30 天後）；這家啟用中的帳號全部停用並登出（記下是哪些人，復原時照原樣回來）；統編記下來（擋同一個統編再試用）。平台與這家的稽核都記一筆。</li>
+    <li>平台方自己（host）、示範組織不能刪；組織自己刪只有擁有者可以、要打組織名稱、不能在代理登入時做。</li>
+    <li>復原（平台，清除日之前）：狀態回到刪除前、停用的帳號回來；記稽核。</li>
+    <li>每天排程：已終止、過了清除日的組織整家清掉（沿用臨時組織的清除），平台稽核記一筆。</li>
+    <li>「暫停」補上真的效果：這家的成員登入與每支 API 都擋，寫「組織已暫停，請聯絡我們」；平台方照樣可以代理進去看。已終止的同樣擋，寫「組織已刪除」。</li>
+  </ol>
+</section>
+</body>
+</html>

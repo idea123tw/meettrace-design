@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-96 掃 QR Code 登入</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6779; --line:#dfe5ee; --tint:#eaf3fc; --warn:#fff4e5; --ok:#067647; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:15px; margin:22px 32px 4px; } p.why { font-size:12.5px; color:var(--soft); margin:0 32px 10px; line-height:1.55; max-width:1320px; }
+  .frame { margin:0 32px 8px; border-radius:12px; overflow:hidden; border:1px solid #c9d1db; background:#fff; }
+  .qr { display:block; width:100%; height:auto; }
+  /* 網頁登入頁（Flutter Web 寬版） */
+  .wide { display:grid; grid-template-columns: 3fr 2fr; min-height:640px; }
+  .hero { background:linear-gradient(160deg,#e8f2fc,#f6f9fd); padding:48px; display:flex; flex-direction:column; justify-content:center; }
+  .hero h3 { font-size:30px; margin:0 0 10px; } .hero p { color:#3b4658; font-size:15px; margin:0; line-height:1.6; max-width:28em; }
+  .hero .ill { margin-top:28px; height:260px; border-radius:20px; background:radial-gradient(ellipse at 50% 60%, #cfe3f7, transparent 70%); display:flex; align-items:center; justify-content:center; color:#6a87a8; font-size:13px; }
+  .form { padding:40px 56px; }
+  .form h3 { margin:0 0 4px; font-size:22px; } .muted { color:var(--soft); font-size:13.5px; }
+  .in { height:44px; border:1px solid #c3ccd8; border-radius:10px; padding:0 12px; display:flex; align-items:center; color:#8a94a3; font-size:14px; margin-top:10px; }
+  .btn { height:44px; border-radius:22px; background:var(--brand); color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px; margin-top:14px; }
+  .btn.ghost { background:#fff; color:var(--brand); border:1px solid #9cc3e8; }
+  .btn.danger { background:#fff; color:#b42318; border:1px solid #f1b5ae; }
+  .or { display:flex; align-items:center; gap:12px; color:var(--soft); font-size:12.5px; margin:18px 0 12px; } .or::before,.or::after { content:""; flex:1; border-top:1px solid var(--line); }
+  .qrcard { display:flex; gap:16px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:14px; background:#fbfdff; }
+  .qrbox { width:132px; flex:none; position:relative; border-radius:8px; background:#fff; padding:4px; border:1px solid var(--line); }
+  .qrcard ol { margin:0; padding-left:18px; font-size:13px; line-height:1.7; }
+  .qrcard .exp { font-size:12px; color:var(--soft); margin-top:6px; }
+  .expired { position:absolute; inset:0; background:rgb(255 255 255 / .9); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; font-size:12px; border-radius:8px; }
+  .expired b { color:var(--brand); border:1px solid #9cc3e8; border-radius:14px; padding:3px 10px; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:4px; border-radius:12px; }
+  /* 手機 */
+  .row { display:flex; gap:28px; margin:0 32px 8px; align-items:flex-start; flex-wrap:wrap; }
+  .phone { width:340px; border-radius:30px; border:9px solid #1d2433; background:#fff; overflow:hidden; }
+  .phone .bar { height:52px; display:flex; align-items:center; gap:10px; padding:0 16px; font-weight:700; border-bottom:1px solid var(--line); font-size:15px; }
+  .phone .body { padding:18px; min-height:560px; }
+  .cap { font-size:12.5px; color:var(--soft); margin:8px 4px 0; max-width:340px; line-height:1.5; }
+  .scan { height:340px; border-radius:16px; background:#20262f; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .scan .win { width:210px; height:210px; border-radius:18px; box-shadow:0 0 0 999px rgb(0 0 0 / .45); border:3px solid #fff; }
+  .scan .hint { position:absolute; bottom:14px; left:0; right:0; text-align:center; color:#fff; font-size:13px; }
+  .tile { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .tile i { font-style:normal; width:26px; text-align:center; } .tile small { display:block; color:var(--soft); font-size:12.5px; }
+  .warn { background:var(--warn); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.55; color:#7a4b00; margin:14px 0 4px; }
+  .who { text-align:center; padding:6px 0 10px; } .who .ic { width:64px; height:64px; border-radius:18px; background:var(--tint); margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .who h4 { margin:0; font-size:18px; } .who p { margin:4px 0 0; color:var(--soft); font-size:13px; }
+  /* 網頁對話框 */
+  .webbg { background:#f3f5f8; padding:28px; display:flex; gap:28px; flex-wrap:wrap; }
+  .dlg { width:460px; background:#fff; border-radius:16px; box-shadow:0 10px 30px rgb(20 33 61 / .18); overflow:hidden; }
+  .dlg .hd { background:var(--tint); padding:16px 20px; font-weight:700; display:flex; justify-content:space-between; }
+  .dlg .bd { padding:18px 20px; } .dlg .ft { padding:12px 20px; display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--line); }
+  .pill { height:36px; padding:0 16px; border-radius:18px; display:flex; align-items:center; font-size:14px; font-weight:600; border:1px solid #c3ccd8; }
+  .pill.p { background:var(--brand); color:#fff; border-color:var(--brand); }
+  .center { text-align:center; }
+  .spin { width:28px; height:28px; border-radius:50%; border:3px solid #cfe1f3; border-top-color:var(--brand); margin:30px auto 12px; }
+  .ok { color:var(--ok); font-weight:700; }
+  table.flow { margin:0 32px 18px; border-collapse:collapse; font-size:13px; background:#fff; border-radius:10px; overflow:hidden; }
+  table.flow th, table.flow td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+  table.flow th { background:var(--tint); }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-96-QR登入.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-96 掃 QR Code 登入：網頁、App 互相帶登入</h1>
+  <p>兩個方向，一律在<b>已經登入的那一端</b>看清楚另一端的裝置、IP、地點再按確認（規格 §5.2）。QR Code 只能用一次、60 秒內要掃、掃了 60 秒內要確認；QR Code 只放一次性代碼，換登入還要另一把只留在要登入那一端的鑰匙，旁人偷拍也換不到。登入記進稽核（方式「掃碼登入」）。</p>
+</header>
+
+<table class="flow">
+  <tr><th>方向</th><th>產生 QR Code</th><th>掃的人</th><th>按確認</th><th>登入的是</th></tr>
+  <tr><td>A 電腦網頁登入</td><td>網頁版、管理後台的登入頁（還沒登入）</td><td>已登入的 App：我的帳號 → 掃描登入電腦</td><td>App</td><td>電腦</td></tr>
+  <tr><td>B App 登入</td><td>網頁版的我的帳號 → 讓手機 App 登入（已登入）</td><td>還沒登入的 App：登入頁 → 掃描 QR Code 登入</td><td>電腦</td><td>手機</td></tr>
+</table>
+
+<h2 class="sec">① 網頁版登入頁（寬螢幕）：表單下面多一張「用手機掃描登入」</h2>
+<p class="why">不擠掉帳號密碼：放在社群登入下面，跟 LINE 網頁版一樣寫三步驟。60 秒到了自己換一張新的（最多換 5 次，之後蓋一層「已過期，按一下更新」）。手機瀏覽器（窄螢幕）不顯示：同一支手機掃不到自己的螢幕。管理後台的登入頁同一張卡。</p>
+<div class="frame">
+  <div class="wide">
+    <div class="hero"><h3>開完會，事情自己追</h3><p>會議記錄、決議、追蹤事項一個地方看完。</p><div class="ill">（原本的主視覺）</div></div>
+    <div class="form">
+      <h3>登入</h3><div class="muted">用你的帳號登入議跡</div>
+      <div class="in">帳號或 Email</div><div class="in">密碼</div>
+      <div class="btn">登入</div>
+      <div class="or">或使用</div>
+      <div style="display:flex;gap:10px"><div class="pill" style="flex:1;justify-content:center">Google</div><div class="pill" style="flex:1;justify-content:center">Microsoft</div><div class="pill" style="flex:1;justify-content:center">LINE</div></div>
+      <div class="or">或用手機掃描登入</div>
+      <div class="qrcard mark">
+        <div class="qrbox"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><path transform="scale(4)" class="qrline" stroke="#14213d" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m4 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m5 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h2m3 0h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h3m2 0h5m1 0h2m1 0h4m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h2m1 0h2m7 0h5m-27 1h1m2 0h6m4 0h1m4 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-37 1h3m1 0h2m4 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h2m1 0h2m-35 1h1m1 0h1m2 0h2m1 0h4m1 0h5m1 0h1m1 0h2m3 0h2m2 0h2m3 0h1m-35 1h1m4 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h1m3 0h3m1 0h1m1 0h5m-36 1h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-37 1h2m2 0h1m2 0h4m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m1 0h1m-36 1h1m4 0h5m3 0h3m2 0h4m3 0h1m1 0h3m2 0h5m-37 1h1m1 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m-35 1h3m2 0h6m3 0h1m1 0h2m2 0h3m3 0h1m1 0h2m3 0h1m-35 1h4m1 0h1m1 0h2m4 0h1m3 0h3m3 0h1m1 0h3m3 0h1m2 0h1m-35 1h2m1 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m-37 1h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m3 0h1m-36 1h2m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h5m-34 1h1m1 0h1m1 0h1m5 0h1m3 0h2m1 0h3m1 0h4m1 0h2m4 0h1m1 0h1m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h2m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m-37 1h2m2 0h2m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m4 0h5m-35 1h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m2 0h2m4 0h1m-37 1h1m1 0h1m2 0h1m2 0h2m1 0h1m5 0h3m1 0h1m1 0h1m4 0h1m3 0h3m-35 1h4m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h1m2 0h3m1 0h4m2 0h2m1 0h1m1 0h2m3 0h2m4 0h3m1 0h4m-37 1h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m2 0h4m2 0h7m-27 1h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m4 0h2m3 0h1m1 0h2m-36 1h7m1 0h3m1 0h4m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h4m3 0h1m9 0h4m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m3 0h1m2 0h8m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h3m5 0h5m7 0h2m2 0h1m-37 1h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h1m5 0h1m3 0h1m1 0h2m1 0h5m-37 1h7m1 0h3m2 0h2m5 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1"/></svg>
+</div>
+        <div>
+          <ol><li>打開手機上的議跡 App</li><li>我的帳號 → <b>掃描登入電腦</b></li><li>對準這個 QR Code，在手機上按確認</li></ol>
+          <div class="exp">60 秒後自動更新</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" style="margin-top:12px">
+  <div>
+    <div class="qrcard" style="width:420px;background:#fff">
+      <div class="qrbox"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><path transform="scale(4)" class="qrline" stroke="#14213d" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m4 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m5 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h2m3 0h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h3m2 0h5m1 0h2m1 0h4m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h2m1 0h2m7 0h5m-27 1h1m2 0h6m4 0h1m4 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-37 1h3m1 0h2m4 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h2m1 0h2m-35 1h1m1 0h1m2 0h2m1 0h4m1 0h5m1 0h1m1 0h2m3 0h2m2 0h2m3 0h1m-35 1h1m4 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h1m3 0h3m1 0h1m1 0h5m-36 1h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-37 1h2m2 0h1m2 0h4m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m1 0h1m-36 1h1m4 0h5m3 0h3m2 0h4m3 0h1m1 0h3m2 0h5m-37 1h1m1 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m-35 1h3m2 0h6m3 0h1m1 0h2m2 0h3m3 0h1m1 0h2m3 0h1m-35 1h4m1 0h1m1 0h2m4 0h1m3 0h3m3 0h1m1 0h3m3 0h1m2 0h1m-35 1h2m1 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m-37 1h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m3 0h1m-36 1h2m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h5m-34 1h1m1 0h1m1 0h1m5 0h1m3 0h2m1 0h3m1 0h4m1 0h2m4 0h1m1 0h1m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h2m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m-37 1h2m2 0h2m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m4 0h5m-35 1h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m2 0h2m4 0h1m-37 1h1m1 0h1m2 0h1m2 0h2m1 0h1m5 0h3m1 0h1m1 0h1m4 0h1m3 0h3m-35 1h4m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h1m2 0h3m1 0h4m2 0h2m1 0h1m1 0h2m3 0h2m4 0h3m1 0h4m-37 1h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m2 0h4m2 0h7m-27 1h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m4 0h2m3 0h1m1 0h2m-36 1h7m1 0h3m1 0h4m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h4m3 0h1m9 0h4m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m3 0h1m2 0h8m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h3m5 0h5m7 0h2m2 0h1m-37 1h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h1m5 0h1m3 0h1m1 0h2m1 0h5m-37 1h7m1 0h3m2 0h2m5 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1"/></svg>
+<div class="expired">已過期<b>按一下更新</b></div></div>
+      <div><ol><li>打開手機上的議跡 App</li><li>我的帳號 → <b>掃描登入電腦</b></li><li>對準這個 QR Code，在手機上按確認</li></ol></div>
+    </div>
+    <p class="cap">換了 5 次都沒人掃：蓋一層「已過期」，按一下才再產生（不讓沒人看的分頁一直打 API）。</p>
+  </div>
+  <div>
+    <div class="qrcard" style="width:420px;background:#fff">
+      <div class="qrbox"><div style="height:124px;display:flex;align-items:center;justify-content:center;font-size:40px">📱</div></div>
+      <div><b>已掃描</b><div class="muted" style="margin-top:4px">請在手機上按「確認登入」。<br>不是你掃的？<span style="color:var(--brand)">重新產生</span></div></div>
+    </div>
+    <p class="cap">手機掃到了：QR 換成「已掃描，請在手機上確認」，確認後直接進首頁；手機按「不是我」就換一張新的並寫「手機上拒絕了」。</p>
+  </div>
+</div>
+
+<h2 class="sec">② App：我的帳號 → 掃描登入電腦 → 確認</h2>
+<p class="why">掃描畫面只有一個取景框與一句提示；掃到別的東西（不是議跡的 QR Code）照樣留在掃描畫面、下面跳一句「這不是議跡的登入 QR Code」。確認頁把要登入的那台寫清楚，並提醒別掃別人傳來的 QR Code（防 QR 釣魚）。</p>
+<div class="row">
+  <div><div class="phone"><div class="bar">‹ 我的帳號</div><div class="body">
+    <div class="tile"><i>👤</i><div>王小明<small>ming · 議跡測試組織</small></div></div>
+    <div class="tile mark"><i>⌗</i><div>掃描登入電腦<small>用這支手機幫電腦上的網頁登入</small></div></div>
+    <div class="tile"><i>🔔</i><div>通知設定</div></div>
+    <div class="tile"><i>🌐</i><div>語言</div></div>
+    <div class="tile"><i>🔒</i><div>變更密碼</div></div>
+  </div></div><p class="cap">「我的帳號」多一列「掃描登入電腦」（只有 App 有；網頁版這裡是 ③ 的「讓手機 App 登入」）。</p></div>
+  <div><div class="phone"><div class="bar">‹ 掃描登入電腦</div><div class="body">
+    <div class="scan"><div class="win"></div><div class="hint">對準電腦登入頁上的 QR Code</div></div>
+    <p class="muted" style="margin-top:14px;line-height:1.6">在電腦上打開議跡網頁版或管理後台的登入頁，登入表單下面就有 QR Code。</p>
+  </div></div><p class="cap">要相機權限；拒絕了就寫「需要相機才能掃描」並給「打開設定」。</p></div>
+  <div><div class="phone"><div class="bar">‹ 確認登入</div><div class="body">
+    <div class="who"><div class="ic">💻</div><h4>要登入這台電腦嗎？</h4><p>登入後就是你的帳號：王小明</p></div>
+    <div class="tile"><i>🖥</i><div>Chrome · Windows<small>裝置</small></div></div>
+    <div class="tile"><i>📍</i><div>Taipei, TW<small>地點（大概，依 IP 判斷）· 203.0.113.24</small></div></div>
+    <div class="tile"><i>🕒</i><div>剛剛 14:32<small>QR Code 產生時間</small></div></div>
+    <div class="warn">只在你自己眼前的電腦上操作。有人傳 QR Code 給你、叫你掃，請按「不是我」。</div>
+    <div class="btn">確認登入</div>
+    <div class="btn danger">不是我</div>
+  </div></div><p class="cap">確認後：「已登入電腦」打勾畫面，回我的帳號。過期了：「QR Code 已過期，請在電腦上重新整理」。</p></div>
+</div>
+
+<h2 class="sec">③ 網頁版：我的帳號 → 讓手機 App 登入</h2>
+<p class="why">電腦已經登入，手機還沒：對話框顯示 QR Code；手機掃了以後對話框換成手機的資料，由電腦這邊按確認。</p>
+<div class="webbg">
+  <div class="dlg"><div class="hd">讓手機 App 登入<span>✕</span></div><div class="bd">
+    <div style="display:flex;gap:16px;align-items:center"><div class="qrbox" style="width:160px"><svg class="qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 164" class="segno"><path transform="scale(4)" class="qrline" stroke="#14213d" d="M2 2.5h7m1 0h2m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m4 0h7m-37 1h1m5 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m5 0h1m1 0h4m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h2m3 0h1m2 0h3m2 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h3m2 0h5m1 0h2m1 0h4m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-27 1h2m1 0h2m7 0h5m-27 1h1m2 0h6m4 0h1m4 0h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h3m-37 1h3m1 0h2m4 0h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h2m1 0h2m-35 1h1m1 0h1m2 0h2m1 0h4m1 0h5m1 0h1m1 0h2m3 0h2m2 0h2m3 0h1m-35 1h1m4 0h1m1 0h2m1 0h1m3 0h3m1 0h1m1 0h1m3 0h3m1 0h1m1 0h5m-36 1h2m2 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-37 1h2m2 0h1m2 0h4m1 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m3 0h2m1 0h1m-36 1h1m4 0h5m3 0h3m2 0h4m3 0h1m1 0h3m2 0h5m-37 1h1m1 0h1m2 0h1m2 0h1m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m-35 1h3m2 0h6m3 0h1m1 0h2m2 0h3m3 0h1m1 0h2m3 0h1m-35 1h4m1 0h1m1 0h2m4 0h1m3 0h3m3 0h1m1 0h3m3 0h1m2 0h1m-35 1h2m1 0h1m2 0h1m1 0h1m2 0h2m3 0h2m1 0h2m1 0h2m3 0h2m1 0h1m2 0h1m2 0h1m-37 1h1m2 0h1m3 0h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h2m2 0h2m1 0h1m3 0h1m-36 1h2m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h1m2 0h1m2 0h5m-34 1h1m1 0h1m1 0h1m5 0h1m3 0h2m1 0h3m1 0h4m1 0h2m4 0h1m1 0h1m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h2m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m-37 1h2m2 0h2m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m2 0h2m1 0h1m4 0h5m-35 1h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m2 0h2m4 0h1m-37 1h1m1 0h1m2 0h1m2 0h2m1 0h1m5 0h3m1 0h1m1 0h1m4 0h1m3 0h3m-35 1h4m1 0h2m1 0h1m3 0h4m1 0h1m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h3m-37 1h1m2 0h3m1 0h4m2 0h2m1 0h1m1 0h2m3 0h2m4 0h3m1 0h4m-37 1h1m1 0h1m1 0h3m1 0h1m2 0h1m3 0h2m1 0h2m2 0h4m2 0h7m-27 1h1m1 0h1m1 0h1m1 0h2m1 0h4m1 0h1m4 0h2m3 0h1m1 0h2m-36 1h7m1 0h3m1 0h4m1 0h4m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m1 0h4m3 0h1m9 0h4m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m4 0h3m1 0h1m3 0h1m2 0h8m2 0h2m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h3m5 0h5m7 0h2m2 0h1m-37 1h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h1m5 0h1m3 0h1m1 0h2m1 0h5m-37 1h7m1 0h3m2 0h2m5 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m2 0h1"/></svg>
+</div>
+    <ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.75"><li>手機打開議跡 App</li><li>登入頁按<b>掃描 QR Code 登入</b></li><li>對準這裡，回到電腦按確認</li></ol></div>
+    <p class="muted" style="margin:12px 0 0">60 秒內有效，只能用一次。</p>
+  </div><div class="ft"><div class="pill">關閉</div></div></div>
+
+  <div class="dlg"><div class="hd">讓手機 App 登入<span>✕</span></div><div class="bd">
+    <div class="who"><div class="ic">📱</div><h4>要讓這支手機登入嗎？</h4><p>登入後就是你的帳號：王小明</p></div>
+    <div class="tile"><i>📱</i><div>Samsung SM-S9180 · Android App<small>裝置</small></div></div>
+    <div class="tile"><i>📍</i><div>Taipei, TW<small>地點（大概，依 IP 判斷）· 203.0.113.77</small></div></div>
+    <div class="warn">不是你手上的手機就按「不是我」。</div>
+  </div><div class="ft"><div class="pill">不是我</div><div class="pill p">確認登入</div></div></div>
+</div>
+
+<h2 class="sec">④ App 登入頁：掃描 QR Code 登入 → 等電腦確認</h2>
+<p class="why">手機沒登入：登入按鈕下面一顆「掃描 QR Code 登入」。掃了之後顯示「請在電腦上按確認」，電腦確認後直接進首頁；電腦按「不是我」或逾時就說清楚、回登入頁。</p>
+<div class="row">
+  <div><div class="phone"><div class="bar">議跡</div><div class="body">
+    <h3 style="margin:0 0 4px">登入</h3><div class="muted">用你的帳號登入議跡</div>
+    <div class="in">帳號或 Email</div><div class="in">密碼</div>
+    <div class="btn">登入</div>
+    <div class="btn ghost mark">⌗ 掃描 QR Code 登入</div>
+    <p class="muted center" style="margin-top:10px">電腦上已經登入了？在網頁版「我的帳號 → 讓手機 App 登入」</p>
+  </div></div></div>
+  <div><div class="phone"><div class="bar">‹ 掃描 QR Code 登入</div><div class="body">
+    <div class="scan"><div class="win"></div><div class="hint">對準電腦上「讓手機 App 登入」的 QR Code</div></div>
+  </div></div></div>
+  <div><div class="phone"><div class="bar">‹ 掃描 QR Code 登入</div><div class="body center">
+    <div class="spin"></div>
+    <h4 style="margin:0 0 6px">請在電腦上按「確認登入」</h4>
+    <p class="muted">電腦上會看到這支手機的名稱。<br>60 秒內沒確認就要重新掃描。</p>
+    <div class="btn ghost" style="margin-top:26px">取消</div>
+  </div></div><p class="cap">電腦拒絕：「電腦上按了不是我」；逾時：「已逾時，請重新掃描」。都給「重新掃描」。</p></div>
+</div>
+
+<h2 class="sec">⑤ 手機相機直接掃</h2>
+<p class="why">QR Code 的內容是 <code>https://meettrace.idea123.com.tw/open/staff/qr-login?c=…</code>：裝了 App 的手機用系統相機掃也會打開 App 的確認頁（App Links／Universal Links）；沒裝 App 會到官網再轉網頁版，寫「請用議跡 App 掃描」並給下載連結。</p>
+<div style="height:24px"></div>
+</body>
+</html>

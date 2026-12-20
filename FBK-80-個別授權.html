@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-80 個別授權</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --err:#b42318; --esoft:#fef3f2; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; font-size:14px; width:520px; }
+  .card h3 { margin:0 0 12px; font-size:16px; }
+  label.f { display:block; color:var(--muted); font-size:13px; margin:10px 0 4px; }
+  .in { border:1px solid #cbd5e1; border-radius:6px; padding:7px 10px; background:#fff; }
+  .dd { border:1px solid var(--line); border-radius:6px; margin-top:4px; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+  .dd div { padding:8px 10px; border-top:1px solid var(--line); } .dd div:first-child { border-top:0; } .dd small { color:var(--muted); margin-left:8px; }
+  .ops { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+  .op { display:flex; gap:8px; align-items:center; } .box { width:16px; height:16px; border:1.5px solid #94a3b8; border-radius:3px; display:inline-block; }
+  .box.on { background:var(--primary); border-color:var(--primary); } .op.off { color:#9ca3af; } .op.off .box { background:#f3f4f6; border-color:#d1d5db; }
+  .hint { color:var(--muted); font-size:13px; margin-top:8px; line-height:1.6; }
+  .err { background:var(--esoft); color:var(--err); border-radius:6px; padding:8px 10px; font-size:13px; margin-top:10px; }
+  .btn { display:inline-block; background:var(--primary); color:#fff; border-radius:6px; padding:7px 16px; margin-top:12px; }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:18px; font-size:14px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1100px; margin-top:12px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-80-個別授權.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-80 個別授權：看得出能授權什麼、錯在哪</h1>
+  <p>回報：組織管理員想授權自己看會議，按了只跳「欄位不正確」；挑人時名單讀不到。原因有三：①後端不准授權給自己（你有的你本來就做得到），畫面沒說；②只列你做得到的項目，看不出為什麼少了「看內容」；③挑人用的名單要「帳號管理」權限，一般人讀不到。</p>
+</header>
+<section>
+  <h2 class="s">後台：會議資料 › 個別授權</h2>
+  <div class="row">
+    <div class="card">
+      <h3>新增授權</h3>
+      <label class="f">被授權人</label>
+      <div class="in">王</div>
+      <div class="dd"><div>王小明<small>業務部 · 專員</small></div><div>王大同<small>研發部 · 工程師</small></div></div>
+      <label class="f">可以做的事</label>
+      <div class="ops">
+        <span class="op"><i class="box on"></i>看基本資料</span>
+        <span class="op off" title="你在這場會議沒有這個權限"><i class="box"></i>看內容</span>
+        <span class="op off"><i class="box"></i>下載文件</span>
+        <span class="op"><i class="box"></i>看追蹤事項</span>
+      </div>
+      <div class="hint">灰色的項目（看內容、下載文件）你在這場會議自己沒有，所以不能授權；要請主席、記錄人或主辦單位主管來授權。</div>
+      <label class="f">授權原因</label><div class="in">協助追蹤客戶案件</div>
+      <span class="btn">授權</span>
+    </div>
+    <div class="card">
+      <h3>錯誤說清楚</h3>
+      <div class="err">不能授權給自己：你本來就做得到你有的項目</div>
+      <div class="err">到期時間要在現在之後</div>
+      <div class="err">請填授權原因</div>
+      <div class="hint">後端回「欄位不正確」時，帶著欄位與原因（例如 grantee_id／self），畫面照欄位翻成一句話；查不到才用通用句。名單改用「組織成員」（看得到組織的人都讀得到），並且不列自己。</div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="s">App：會議 › 存取 › 授權</h2>
+  <div class="row">
+    <div class="phone">
+      <b>授權</b>
+      <label class="f">被授權人</label><div class="in">選擇人員</div>
+      <div class="err">不能授權給自己：你本來就做得到你有的項目</div>
+      <label class="f">可以做的事</label>
+      <div class="op"><i class="box on"></i>看基本資料</div>
+      <div class="op off"><i class="box"></i>看內容</div>
+      <div class="op off"><i class="box"></i>下載文件</div>
+      <div class="hint">灰色的項目（看內容、下載文件）你在這場會議自己沒有，所以不能授權；要請主席、記錄人或主辦單位主管來授權。</div>
+    </div>
+  </div>
+  <div class="note">組織管理員要自己看得到內容：見 FBK-81（管理員自動看得到「一般」機密等級的會議）。這張票只處理「授權畫面看得懂、送得出去」。</div>
+</section>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-92 封存了解得開</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --bg:#f3f5f8; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e9edf2; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1240px; }
+  .board { display:grid; grid-template-columns: 700px 380px; gap:24px; padding:18px 32px 12px; }
+  h2 { font-size:15px; margin:0 0 4px; } .why { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:18px; }
+  .ph { display:flex; align-items:flex-start; justify-content:space-between; padding:14px 16px; gap:10px; }
+  .ph h3 { margin:0; font-size:18px; } .ph .sub { font-size:12px; color:var(--muted); margin-top:4px; }
+  .acts { display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .tag { font-size:11.5px; padding:2px 8px; border-radius:10px; background:#eef1f5; color:#475569; }
+  .btn { font-size:12.5px; padding:6px 11px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; white-space:nowrap; }
+  .btn.pri { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .notice { margin:0 16px 14px; padding:10px 12px; border-radius:8px; background:#f1f5f9; border:1px solid #dbe3ec; font-size:12.5px; line-height:1.6; display:flex; gap:8px; }
+  .notice i { font-style:normal; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#f8fafc; color:var(--muted); font-weight:600; padding:8px 12px; }
+  td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:middle; }
+  .ic { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:6px; border:1px solid var(--line); font-size:13px; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:2px; border-radius:6px; }
+  .dlg { background:#fff; border-radius:12px; box-shadow:0 10px 30px rgb(0 0 0 / .18); width:440px; padding:18px 20px; margin-bottom:18px; }
+  .dlg h4 { margin:0 0 8px; font-size:16px; } .dlg p { margin:0 0 8px; font-size:13px; line-height:1.6; }
+  .dlg ul { margin:0 0 10px; padding-left:18px; font-size:12.5px; line-height:1.7; color:#334155; }
+  .dlg .d { font-size:12px; color:var(--muted); }
+  .dlg .foot { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+  .phone { background:#fff; border:1px solid var(--line); border-radius:22px; padding:12px 14px; margin-bottom:18px; }
+  .bar { display:flex; justify-content:space-between; font-weight:600; font-size:14px; padding:4px 2px 10px; }
+  .menu { position:relative; margin-left:auto; width:210px; border:1px solid var(--line); border-radius:10px; box-shadow:0 6px 16px rgb(0 0 0 / .12); font-size:13px; background:#fff; }
+  .menu div { padding:9px 12px; } .menu div + div { border-top:1px solid #f1f5f9; }
+  .meta { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  ul.notes { margin:0 32px 28px; font-size:13px; color:var(--muted); } ul.notes li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-92-解除封存.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-92　封存了解得開：後台、App 都有「解除封存」</h1>
+  <p>12/19 範例電子被封存後找不到地方解除（後端有，畫面沒做）。改法：①已封存的會議頁上方有「解除封存」按鈕和一條說明（只能看不能改、從這裡解除）；
+  沒權限的人寫要找誰。②列表操作欄：已封存的那一列換成「解除封存」。③封存的確認框寫清楚封存後哪些不能做、以後從哪裡解除。
+  ④App 的「⋯」選單加「封存」「解除封存」，已封存的會議上方同一條說明。黃色虛線是新增的地方。</p>
+</header>
+<div class="board">
+  <div>
+    <h2>① 後台：已封存的會議頁</h2>
+    <p class="why">有權限（主席、記錄人、主辦單位主管、組織管理員，而且角色有「封存會議」）：按鈕＋說明。解除後回到「已發布」，可以再修改。</p>
+    <div class="card">
+      <div class="ph">
+        <div><h3>12 月營運週會</h3><div class="sub">MT-2026-0142 · 2026-12-18 14:00 · 週會 · 營運部</div></div>
+        <div class="acts"><span class="tag">已封存</span><span class="btn pri mark">↺ 解除封存</span><span class="btn">⟳ 重新整理</span></div>
+      </div>
+      <div class="notice mark"><i>🗄</i><div>這場已封存，內容只能看、不能改。要修改的話先按「解除封存」，會回到「已發布」。</div></div>
+    </div>
+    <p class="why">沒權限的人：沒有按鈕，說明改寫要找誰。</p>
+    <div class="card">
+      <div class="ph">
+        <div><h3>12 月營運週會</h3><div class="sub">MT-2026-0142 · 2026-12-18 14:00 · 週會 · 營運部</div></div>
+        <div class="acts"><span class="tag">已封存</span><span class="btn">⟳ 重新整理</span></div>
+      </div>
+      <div class="notice mark"><i>🗄</i><div>這場已封存，內容只能看、不能改。要修改請找主席、記錄人、主辦單位主管或組織管理員解除封存。</div></div>
+    </div>
+
+    <h2>② 後台：會議列表</h2>
+    <p class="why">已發布的列照舊是「封存」；已封存的列換成「解除封存」。狀態篩選本來就有「已封存」（不動）。</p>
+    <div class="card">
+      <table>
+        <tr><th>會議</th><th>日期</th><th>狀態</th><th style="width:90px">操作</th></tr>
+        <tr><td>12 月營運週會</td><td>2026-12-18</td><td><span class="tag">已封存</span></td><td><span class="ic mark" title="解除封存">↺</span></td></tr>
+        <tr><td>範例電子專案啟動會</td><td>2026-12-16</td><td><span class="tag">已發布</span></td><td><span class="ic" title="封存">🗄</span></td></tr>
+        <tr><td>產品規劃討論</td><td>2026-12-20</td><td><span class="tag">待編修</span></td><td><span class="ic">🗑</span></td></tr>
+      </table>
+    </div>
+
+    <h2>③ 封存、解除封存的確認框</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap">
+      <div class="dlg mark" style="width:340px">
+        <h4>封存會議</h4>
+        <p>要封存「範例電子專案啟動會」嗎？</p>
+        <p class="d">已發布的會議記錄是正式紀錄，不能刪除。封存後：</p>
+        <ul><li>會議資料、與會者、會議記錄都不能再改，也不能重新發布</li><li>不能指派追蹤事項、不能刪文件</li><li>還是看得到、下載得到</li></ul>
+        <p class="d">要再修改時，到這場會議頁上方或會議列表（狀態選「已封存」）按「解除封存」。</p>
+        <div class="foot"><span class="btn">取消</span><span class="btn pri">封存</span></div>
+      </div>
+      <div class="dlg" style="width:330px">
+        <h4>解除封存</h4>
+        <p>要解除封存「12 月營運週會」嗎？</p>
+        <p class="d">會回到「已發布」，有權限的人可以再修改會議資料和會議記錄。</p>
+        <div class="foot"><span class="btn">取消</span><span class="btn pri">解除封存</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <h2>④ App：已封存的會議</h2>
+    <p class="why">右上「⋯」：已發布的多「封存」、已封存的多「解除封存」（有權限才出現；確認框文字跟後台一樣）。上方一條同樣的說明。</p>
+    <div class="phone">
+      <div class="bar"><span>‹</span><span>12 月營運週會</span><span>⋯</span></div>
+      <div class="menu">
+        <div>👥 與會者</div><div>📄 來源</div><div class="mark">↺ 解除封存</div><div>🕘 狀態歷史</div>
+      </div>
+      <div style="height:10px"></div>
+      <div class="meta"><span class="tag">已封存</span>　2026-12-18 · MT-2026-0142</div>
+      <div class="notice mark" style="margin:0 0 10px"><i>🗄</i><div>這場已封存，內容只能看、不能改。要修改的話從右上「⋯」解除封存。</div></div>
+      <div class="meta">會議資訊　記錄　確認事項　文件</div>
+    </div>
+    <div class="phone">
+      <div class="bar"><span>‹</span><span>12 月營運週會</span><span>⋯</span></div>
+      <div class="meta"><span class="tag">已封存</span>　2026-12-18 · MT-2026-0142</div>
+      <div class="notice mark" style="margin:0 0 10px"><i>🗄</i><div>這場已封存，內容只能看、不能改。要修改請找主席、記錄人、主辦單位主管或組織管理員解除封存。</div></div>
+      <div class="meta">沒權限的人：「⋯」裡沒有解除封存</div>
+    </div>
+  </div>
+</div>
+<ul class="notes">
+  <li>能不能解除由後端判斷：跟封存同一個權限（<code>meeting:archive</code>＋這場會議的「封存」操作）；後台會議頁、App 用這場會議回傳的可做操作決定顯示，列表照角色權限</li>
+  <li>解除封存在審計日誌記「狀態變更」（後端本來就有）</li>
+  <li>App 原本也沒有封存：一起補上，確認框文字跟後台共用同一套說法</li>
+</ul>
+</body>
+</html>

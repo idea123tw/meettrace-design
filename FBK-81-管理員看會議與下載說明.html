@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-81 管理員看會議與下載說明</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --info:#175cd3; --isoft:#eff8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; font-size:14px; width:540px; }
+  .card h3 { margin:0 0 10px; font-size:16px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; } th { text-align:left; color:var(--muted); font-weight:500; background:#f9fafb; } th, td { padding:7px 8px; border-top:1px solid var(--line); }
+  .y { color:#047857; font-weight:600; } .n { color:#9ca3af; }
+  .hint { background:var(--isoft); color:var(--info); border-radius:6px; padding:9px 12px; font-size:13px; line-height:1.6; margin:8px 0; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-size:12px; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .phone { width:360px; background:#fff; border:1px solid var(--line); border-radius:24px; padding:18px; font-size:14px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1100px; margin-top:12px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-81-管理員看會議與下載說明.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-81 組織管理員看「一般」的會議；不能下載時說原因與辦法</h1>
+  <p>回報：admin 加了角色、加成參與人都不能下載，看不懂規則。使用者 12/19 決定：<b>組織管理員自動看得到、下載得了「一般」機密等級的會議</b>（限指定人員照舊看不到）。做法照常見 SaaS 的「管理員可存取組織資料」，但跟主辦單位主管一樣看定案的內容：發布後才看得到記錄、逐字稿、才能下載。</p>
+</header>
+<section>
+  <h2 class="s">1. 規則（規格 D46）</h2>
+  <div class="row">
+    <div class="card">
+      <h3>組織管理員能做什麼</h3>
+      <table>
+        <tr><th>機密等級</th><th>看得到會議</th><th>發布後看記錄、逐字稿、播放</th><th>下載</th><th>封存</th><th>改、刪</th></tr>
+        <tr><td>一般</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="n">—</td></tr>
+        <tr><td>內部機密</td><td colspan="5" class="n">照舊：要是參與人、主辦單位成員或被個別授權</td></tr>
+        <tr><td>限指定人員</td><td colspan="5" class="n">照舊：只有指定人員與被個別授權的人</td></tr>
+      </table>
+      <p style="margin-top:10px">新權限 <code>meeting:admin_access</code> 只給組織管理員角色；角色也補上 <code>meeting:download</code>。既有組織部署時由權限同步補上。</p>
+    </div>
+    <div class="card">
+      <h3>發布前（組織管理員打開會議）</h3>
+      <div class="hint">你是組織管理員：一般的會議發布後就看得到會議記錄、逐字稿和文件，也能下載；發布前要看，請主席或記錄人在「授權」授權你。</div>
+      <p>同一位置原本只有主辦單位主管那一句；改成依身分顯示。</p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="s">2. 不能下載時：原因＋辦法（後台：文件、來源）</h2>
+  <div class="row">
+    <div class="card">
+      <h3>文件</h3>
+      <table><tr><th>文件</th><th>版本</th><th></th></tr>
+        <tr><td>會議記錄.docx</td><td>正式版 v2</td><td><span class="btn">預覽</span></td></tr></table>
+      <div class="hint">有些正式文件你不能下載：下載給主席、記錄人，主辦單位主管、組織管理員（一般的會議）在發布後可以下載。其他人請主席、記錄人或主辦單位主管在「授權」授權你「下載附件」。你在這場會議是參與人。</div>
+    </div>
+    <div class="card">
+      <h3>來源（錄音）</h3>
+      <table><tr><th>檔案</th><th>長度</th><th></th></tr>
+        <tr><td>客戶會議.m4a</td><td>58:12</td><td><span class="btn p">▶ 播放</span></td></tr></table>
+      <div class="hint">可以播放，不能下載錄音。下載給主席、記錄人，主辦單位主管、組織管理員（一般的會議）在發布後可以下載。其他人請主席、記錄人或主辦單位主管在「授權」授權你「下載錄音」。你在這場會議是參與人。</div>
+    </div>
+  </div>
+</section>
+<section>
+  <h2 class="s">3. App</h2>
+  <div class="row">
+    <div class="phone">
+      <b>會議 › 文件</b>
+      <div class="hint">有些正式文件你不能下載：……其他人請主席、記錄人或主辦單位主管在「權限」授權你「下載附件」。你在這場會議是參與人。</div>
+      <b>會議 › 概況（發布前、組織管理員）</b>
+      <div class="hint">你是組織管理員：一般的會議發布後就看得到會議記錄、逐字稿和文件，也能下載；發布前要看，請主席或記錄人在「權限」授權你。</div>
+    </div>
+  </div>
+  <div class="note">App 的分頁叫「權限」、後台叫「授權」，句子裡用各自的名稱。管理員自己就是主席或記錄人時照原本的身分（關係由強到弱取第一個）。</div>
+</section>
+</body>
+</html>

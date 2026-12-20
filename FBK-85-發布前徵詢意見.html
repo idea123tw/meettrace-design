@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-85 發布前徵詢意見</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --ok:#047857; --oksoft:#ecfdf5; --info:#0369a1; --isoft:#e0f2fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:16px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1180px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:560px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .modal.sm { width:440px; }
+  .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:#f5f9ff; border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; line-height:1.7; } .mf { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-size:12.5px; background:#fff; white-space:nowrap; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.sm { padding:2px 8px; font-size:12px; }
+  .lbl { font-size:13px; font-weight:600; margin:10px 0 4px; }
+  .in { border:1px solid #cbd5e1; border-radius:6px; padding:5px 10px; background:#fff; display:inline-block; min-width:160px; font-size:13px; color:#374151; }
+  .chk { display:flex; gap:8px; align-items:center; margin:4px 0; font-size:13.5px; } .chk i { font-style:normal; width:15px; height:15px; border:1.5px solid var(--primary); border-radius:3px; display:inline-block; background:var(--primary); }
+  .chk i.off { background:#fff; }
+  .sub { color:var(--muted); font-size:12.5px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; font-size:14px; width:700px; }
+  .head { display:flex; gap:8px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--line); } .head h3 { margin:0; font-size:15px; flex:1; }
+  .sec { padding:10px 16px; border-bottom:1px solid var(--line); } .sec b { display:block; margin-bottom:4px; }
+  .sec .act { float:right; }
+  .cm { padding:10px 16px; border-bottom:1px solid var(--line); font-size:13.5px; }
+  .cm .who { font-weight:600; } .cm .meta { color:var(--muted); font-size:12px; }
+  .q { border-left:3px solid #cbd5e1; padding-left:8px; color:#4b5563; margin:4px 0; }
+  .sug { background:var(--oksoft); color:var(--ok); border-radius:6px; padding:4px 8px; margin:4px 0; }
+  .tag { font-size:12px; border-radius:999px; padding:0 8px; }
+  .t-w { background:var(--wsoft); color:var(--warn); } .t-ok { background:var(--oksoft); color:var(--ok); } .t-n { background:#f3f4f6; color:#4b5563; } .t-i { background:var(--isoft); color:var(--info); }
+  .alert { border-radius:6px; padding:8px 12px; font-size:13px; margin:0 16px 10px; }
+  .a-i { background:var(--isoft); color:var(--info); } .a-w { background:var(--wsoft); color:var(--warn); }
+  .ext { width:420px; background:#fff; border:1px solid var(--line); border-radius:16px; font-size:14px; overflow:hidden; }
+  .ext .top { background:var(--primary); color:#fff; padding:14px 16px; } .ext .top b { display:block; font-size:16px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1180px; margin-top:14px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; } td { padding:5px 4px; border-bottom:1px solid var(--line); }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-85-發布前徵詢意見.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-85 發布前徵詢意見：參與人（含外部人員）提意見，記錄人採用，記錄人發布</h1>
+  <p>使用者 12/19 決定：記錄人按「徵詢意見」選人、設截止；內部的人登入留意見、提出修改文字；外部的人收 Email 臨時連結（不用帳號、有期限、可撤銷、記開啟），只看得到這份草稿；記錄人逐筆採用／不採用，最後由記錄人發布。機密會議不能開外部連結。規格 §8.6、D47。</p>
+</header>
+<section>
+  <h2 class="s">1. 記錄人：會議資料 › 會議記錄 › 「徵詢意見」</h2>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><span>徵詢意見</span><span>✕</span></div>
+      <div class="mb">
+        <div class="lbl">內部參與人（登入後在議跡留意見）</div>
+        <div class="chk"><i></i>王主席</div><div class="chk"><i></i>林業務</div><div class="chk"><i class="off"></i>陳工程師</div>
+        <div class="lbl">外部人員（收 Email 臨時連結，不用帳號）</div>
+        <table><tr><td>範例電子 張經理</td><td>chang@example.com</td><td style="text-align:right">✕</td></tr></table>
+        <span class="btn sm">＋ 從參與人帶入</span> <span class="btn sm">＋ 新增</span>
+        <div class="lbl">截止時間</div><span class="in">2026-12-23 18:00</span>
+        <div class="lbl">說明</div><span class="in" style="width:100%">請看一下決議與待辦是否正確，有要補的直接寫建議改成。</span>
+        <div class="sub" style="margin-top:8px">只會給看這份草稿記錄；逐字稿、錄音、其他文件不會給外部人員。</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">送出</span></div>
+    </div>
+    <div class="modal sm">
+      <div class="mh"><span>徵詢意見</span><span>✕</span></div>
+      <div class="mb">
+        <div class="alert a-w" style="margin:0 0 8px">這場是「內部機密」，不能加外部人員。</div>
+        <div class="sub">機密會議只能徵詢內部參與人。</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="s">2. 記錄人：會議記錄上方的「意見」卡</h2>
+  <div class="row">
+    <div class="card">
+      <div class="head"><h3>意見</h3><span class="tag t-w">2 則待處理</span><span class="sub">截止 12/23 18:00</span><span class="btn sm">邀請的人</span><span class="btn sm">結束徵詢</span></div>
+      <div class="cm">
+        <span class="who">範例電子 張經理</span> <span class="tag t-i">外部</span> <span class="meta">· 決議事項 · 12/21 10:12</span>
+        <div class="q">報價有效期限到 12 月底</div>
+        <div>我們這邊確認的是到 1/15，請修正。</div>
+        <div class="sug">建議改成：報價有效期限到 1 月 15 日</div>
+        <span class="btn sm p">採用</span> <span class="btn sm">不採用</span> <span class="btn sm">複製建議文字</span>
+      </div>
+      <div class="cm">
+        <span class="who">林業務</span> <span class="meta">· 整份 · 12/21 09:40</span>
+        <div>待辦少了「寄樣品給範例電子」。</div>
+        <span class="btn sm p">採用</span> <span class="btn sm">不採用</span>
+      </div>
+      <div class="cm"><span class="who">王主席</span> <span class="meta">· 討論事項 · 12/20 17:05</span> <span class="tag t-ok">已採用</span>
+        <div>第二點講的是範例電子的倉庫，不是我們的。</div></div>
+    </div>
+    <div class="modal sm">
+      <div class="mh"><span>邀請的人</span><span>✕</span></div>
+      <div class="mb">
+        <table>
+          <tr><td>王主席</td><td class="sub">已留 1 則</td><td></td></tr>
+          <tr><td>範例電子 張經理 <span class="tag t-i">外部</span></td><td class="sub">開過 3 次 · 最後 12/21</td><td style="text-align:right"><span class="btn sm">撤銷連結</span></td></tr>
+          <tr><td>林業務</td><td class="sub">還沒看</td><td></td></tr>
+        </table>
+        <span class="btn sm">＋ 加人</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="s">3. 被邀請的內部參與人（後台、App 的會議記錄）</h2>
+  <div class="row">
+    <div class="card">
+      <div class="alert a-i" style="margin:12px 16px">林記錄人請你在 12/23 18:00 前看過這份記錄、留意見。<b>意見只是建議，由記錄人決定採不採用。</b></div>
+      <div class="sec"><span class="act"><span class="btn sm">留意見</span></span><b>決議事項</b>1. 報價有效期限到 12 月底</div>
+      <div class="sec"><span class="act"><span class="btn sm">留意見</span></span><b>討論事項</b>……</div>
+      <div class="cm"><span class="who">我留的意見</span> <span class="meta">· 討論事項</span> <span class="tag t-ok">已採用</span></div>
+    </div>
+    <div class="modal sm">
+      <div class="mh"><span>對「決議事項」留意見</span><span>✕</span></div>
+      <div class="mb">
+        <div class="lbl">引用的文字（選填）</div><span class="in" style="width:100%">報價有效期限到 12 月底</span>
+        <div class="lbl">意見 *</div><span class="in" style="width:100%;height:56px">我們這邊確認的是到 1/15</span>
+        <div class="lbl">建議改成（選填）</div><span class="in" style="width:100%">報價有效期限到 1 月 15 日</span>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">送出</span></div>
+    </div>
+  </div>
+
+  <h2 class="s">4. 外部人員：Email 臨時連結（手機、電腦都能開，不用登入）</h2>
+  <div class="row">
+    <div class="ext">
+      <div class="top"><b>範例電子需求訪談 會議記錄（草稿）</b>2026-12-15 · 林記錄人請你在 12/23 18:00 前留意見</div>
+      <div class="sec"><span class="act"><span class="btn sm">留意見</span></span><b>決議事項</b>1. 報價有效期限到 12 月底</div>
+      <div class="sec"><span class="act"><span class="btn sm">留意見</span></span><b>待辦事項</b>……</div>
+      <div class="cm"><span class="who">你留的意見（1）</span><div class="sub">決議事項 · 待處理</div></div>
+      <div class="sub" style="padding:10px 16px">這是草稿，以記錄人發布的版本為準。連結 12/23 18:00 到期。</div>
+    </div>
+    <div class="ext">
+      <div class="top"><b>這個連結已經不能用了</b></div>
+      <div class="mb">徵詢已經結束（記錄已發布）、到期或被撤銷。需要的話請聯絡寄信給你的人。</div>
+    </div>
+  </div>
+  <div class="note">
+    <b>規則</b>：同一場同時只有一個徵詢；發布或封存時自動結束、外部連結失效；沒處理完的意見不擋發布（發布確認寫還有幾則）。
+    採用只是標記，記錄人自己改記錄（留版本）；「複製建議文字」方便貼進編輯器。外部連結只存雜湊，Email 寄出、建立時顯示一次可複製。
+    App：記錄人看得到意見並處理；被邀請的內部參與人可以留意見；外部頁在網頁版（跟文件分享頁同一套）。
+  </div>
+</section>
+</body>
+</html>

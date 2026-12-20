@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-93 測試寄信模式講清楚</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e9edf2; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1240px; }
+  .board { display:grid; grid-template-columns: 600px 560px; gap:24px; padding:18px 32px 12px; }
+  h2 { font-size:15px; margin:0 0 4px; } .why { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:18px; padding:16px; }
+  .card h3 { margin:0 0 10px; font-size:16px; }
+  .alert { padding:9px 12px; border-radius:8px; font-size:12.5px; line-height:1.6; margin-bottom:10px; }
+  .ok { background:#ecfdf3; color:#067647; } .warn { background:#fffaeb; color:#93370d; border:1px solid #fedf89; }
+  .info { background:#eff8ff; color:#175cd3; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#f8fafc; color:var(--muted); font-weight:600; padding:7px 10px; }
+  td { padding:7px 10px; border-top:1px solid var(--line); vertical-align:middle; }
+  .code { font-family:Consolas,monospace; font-size:11.5px; color:#475569; }
+  .tag { font-size:11px; padding:2px 7px; border-radius:9px; background:#eef1f5; color:#475569; white-space:nowrap; }
+  .tag.w { background:#fffaeb; color:#93370d; } .tag.g { background:#ecfdf3; color:#067647; }
+  .btn { font-size:12.5px; padding:6px 11px; border-radius:7px; border:1px solid #cbd5e1; background:#fff; white-space:nowrap; display:inline-block; }
+  .btn.pri { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .mark { outline:2px dashed #f59e0b; outline-offset:2px; border-radius:6px; }
+  .toast { width:360px; background:#fff; border-left:4px solid #f79009; box-shadow:0 6px 18px rgb(0 0 0 / .12); border-radius:8px; padding:10px 12px; font-size:12.5px; line-height:1.55; }
+  .toast b { display:block; margin-bottom:2px; }
+  .phone { background:#fff; border:1px solid var(--line); border-radius:22px; padding:14px; width:300px; display:inline-block; vertical-align:top; margin-right:12px; }
+  .sheet h4 { margin:0 0 8px; font-size:15px; } .linkbox { border:1px solid var(--line); border-radius:8px; padding:8px; font-size:11px; margin:6px 0; word-break:break-all; }
+  .sw { display:inline-block; width:34px; height:19px; border-radius:10px; background:#cbd5e1; position:relative; vertical-align:middle; }
+  .sw::after { content:""; position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%; background:#fff; }
+  .sw.on { background:var(--primary); } .sw.on::after { left:17px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); font-size:13px; }
+  .row small { display:block; color:var(--muted); font-size:11.5px; }
+  ul.notes { margin:0 32px 28px; font-size:13px; color:var(--muted); } ul.notes li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-93-測試寄信講清楚.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-93　測試寄信模式：信被改寄時直接講，給連結自己傳；平台看得到哪些組織真的寄</h1>
+  <p>12/19 「曾昭明的工作區」邀請兩次都沒收到：平台在測試寄信模式，這家不在「真的寄」名單，信改寄到平台測試信箱，畫面卻寫「已寄出」。
+  改法：①邀請、重寄、徵詢連結被改寄時寫「測試模式：信已改寄到平台測試信箱，對方收不到」，連結直接給（複製、LINE）；
+  ②平台寄信設定（系統參數的「寄信」群組）多一張卡：列出每個組織真的寄還是改寄，一家一個開關；新註冊的組織要不要自動加入也是一個開關（預設關）。黃色虛線是新增的地方。</p>
+</header>
+<div class="board">
+  <div>
+    <h2>① 後台：邀請成員送出後</h2>
+    <p class="why">原本只有「沒填 Email」的才列連結。現在改寄、寄不出去的也列，上面一條黃色說明；標籤分清楚是哪一種。</p>
+    <div class="card">
+      <h3>邀請成員</h3>
+      <div class="alert ok">已送出 2 位：0 位寄了邀請信；2 位請把連結傳給對方。</div>
+      <div class="alert warn mark">測試寄信模式：信已改寄到平台的測試信箱，對方收不到。請複製連結或用 LINE 傳給對方（平台方把這個組織加入「真的寄」名單後就會照常寄）。</div>
+      <table>
+        <tr><th>姓名</th><th>連結</th><th></th><th>操作</th></tr>
+        <tr><td>王小明</td><td class="code">https://meettrace.idea123.com.tw/invite/k3P…</td><td><span class="tag w mark">測試模式改寄</span></td><td>⧉ ↗</td></tr>
+        <tr><td>李大華</td><td class="code">https://meettrace.idea123.com.tw/invite/9xQ…</td><td><span class="tag">沒有 Email</span></td><td>⧉ ↗</td></tr>
+      </table>
+      <p class="why" style="margin-top:8px">連結 7 天內有效……（原本的說明）</p>
+      <div style="text-align:right"><span class="btn pri">完成</span></div>
+    </div>
+
+    <h2>② 後台：重寄邀請</h2>
+    <p class="why">被改寄：新連結自動複製到剪貼簿，提示寫清楚（舊連結已失效）。</p>
+    <div class="toast mark"><b>測試寄信模式：信已改寄到平台測試信箱</b>對方收不到。新的邀請連結已複製，請自己傳給 wang@example.com。</div>
+
+    <h2 style="margin-top:22px">③ 徵詢意見的外部連結</h2>
+    <p class="why">原本「已寄出／沒寄出」兩種標籤；多一種「測試模式改寄」，跟沒寄出一樣跳出連結讓人複製。</p>
+    <div class="card">
+      <table>
+        <tr><th>對象</th><th>Email</th><th>結果</th></tr>
+        <tr><td>Olivia Park</td><td>olivia@example.com</td><td><span class="tag w mark">測試模式改寄，請複製連結</span></td></tr>
+        <tr><td>陳經理</td><td>chen@example.com</td><td><span class="tag g">已寄出</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <h2>④ 平台：寄信群組多一張「哪些組織真的寄」</h2>
+    <p class="why">測試模式下才有意義；改成正式模式時整張卡寫「全部照常寄」。開關直接存（不用再改逗號分隔的代碼）。</p>
+    <div class="card mark">
+      <h3>哪些組織真的寄</h3>
+      <div class="alert info">目前是<b>測試寄信模式</b>：沒開的組織，信一律改寄到測試信箱（qa@example.com）。</div>
+      <div class="row"><div>新註冊的組織自動加入<small>開著的話，自助註冊建好的組織直接真的寄；關著要平台方一家一家開</small></div><span class="sw"></span></div>
+      <div class="row"><div>平台自己的信（host）<small>註冊驗證、密碼重設、平台通知</small></div><span class="sw on"></span></div>
+      <div class="row"><div>議跡示範組織 <span class="code">demo</span><small>2026-10-11 建立</small></div><span class="sw on"></span></div>
+      <div class="row"><div>曾昭明的工作區 <span class="code">mtpbggab</span><small>2026-12-19 建立 · 自助註冊</small></div><span class="sw"></span></div>
+      <div class="row"><div>範例工業螺絲 <span class="code">nylok</span><small>2026-12-02 建立</small></div><span class="sw"></span></div>
+      <p class="why" style="margin:8px 0 0">搜尋框＋只看「真的寄」的篩選；組織多時分頁。</p>
+    </div>
+
+    <h2>⑤ App：邀請被改寄</h2>
+    <div class="phone">
+      <div class="sheet">
+        <h4>邀請已建立</h4>
+        <div class="alert warn mark">測試寄信模式：信已改寄到平台測試信箱，對方收不到。請把連結傳給對方。</div>
+        <b style="font-size:13px">王小明</b>
+        <div class="linkbox code">https://meettrace.idea123.com.tw/invite/k3P…</div>
+        <span class="btn">⧉ 複製連結</span> <span class="btn">↗ 分享</span>
+        <div style="margin-top:10px"><span class="btn pri" style="display:block;text-align:center">完成</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<ul class="notes">
+  <li>判斷「被改寄」在寄信那一層（mail_guard），所以邀請、重寄、徵詢連結都吃同一套；回應多一個 <code>mail_redirected</code></li>
+  <li>測試信箱只在平台這張卡顯示（平台方本來就看得到這個參數），組織的畫面只寫「平台測試信箱」，看不到地址</li>
+  <li>「新註冊的組織自動加入」：新參數 <code>mail_live_new_tenants</code>（平台專屬、預設關）；開著時自助註冊建好就把代碼加進 <code>mail_live_tenants</code></li>
+</ul>
+</body>
+</html>

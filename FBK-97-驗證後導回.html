@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-97 Email 驗證後導回原來的地方</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6779; --line:#dfe5ee; --tint:#eaf3fc; --ok:#067647; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:15px; margin:22px 32px 4px; } p.why { font-size:12.5px; color:var(--soft); margin:0 32px 10px; line-height:1.55; max-width:1320px; }
+  table.flow { margin:6px 32px 10px; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:13px; }
+  table.flow th, table.flow td { border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; }
+  table.flow th { background:var(--tint); }
+  .row { display:flex; gap:28px; margin:0 32px 8px; align-items:flex-start; flex-wrap:wrap; }
+  /* 電腦瀏覽器 */
+  .desk { width:620px; border-radius:12px; overflow:hidden; border:1px solid #c9d1db; background:#fff; }
+  .desk .chrome { height:34px; background:#eef1f5; display:flex; align-items:center; padding:0 12px; gap:6px; font-size:12px; color:var(--soft); }
+  .desk .chrome i { width:10px; height:10px; border-radius:50%; background:#cfd6df; display:inline-block; }
+  .desk .chrome span { margin-left:12px; background:#fff; border-radius:6px; padding:3px 10px; flex:1; }
+  .site-nav { height:52px; border-bottom:1px solid var(--line); display:flex; align-items:center; padding:0 24px; font-weight:700; gap:8px; }
+  .site-nav b { color:var(--brand); }
+  .page { padding:40px 56px 48px; text-align:center; }
+  /* 手機瀏覽器 */
+  .phone { width:340px; border-radius:30px; border:9px solid #1d2433; background:#fff; overflow:hidden; }
+  .phone .chrome { height:40px; background:#eef1f5; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--soft); }
+  .phone .site-nav { height:46px; padding:0 16px; }
+  .phone .page { padding:28px 20px 32px; min-height:470px; }
+  .icon { width:56px; height:56px; border-radius:50%; background:#e7f6ee; color:var(--ok); font-size:30px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-weight:700; }
+  .page h3 { font-size:24px; margin:0 0 10px; }
+  .lead { font-size:15px; line-height:1.7; color:#3b4658; margin:0 auto 20px; max-width:30em; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 28px; border-radius:24px; background:var(--brand); color:#fff; font-weight:700; font-size:16px; }
+  .btn.block { display:flex; width:100%; }
+  .alt { display:block; margin-top:14px; color:var(--brand); font-size:14px; font-weight:600; }
+  .note { font-size:13px; color:var(--soft); line-height:1.6; margin:16px auto 0; max-width:30em; }
+  .cap { font-size:12.5px; color:var(--soft); margin:8px 4px 0; max-width:620px; line-height:1.5; }
+  .cap.p { max-width:340px; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:4px; border-radius:24px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-97-驗證後導回.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-97 Email 驗證後導回原來的地方</h1>
+  <p>12/19 回報：網頁註冊點了驗證信，被導到像 App 的畫面。做法：註冊時記下「從哪裡註冊」（網頁／App），驗證頁照它決定「開始使用」去哪裡。
+     驗證信的連結本身不變（官網 /register/verify），重寄的信也照同一筆記錄走。</p>
+</header>
+
+<h2 class="sec">從哪裡註冊 → 驗證完成去哪裡</h2>
+<table class="flow">
+  <tr><th>註冊的地方</th><th>記成</th><th>在電腦點驗證信</th><th>在手機點驗證信</th></tr>
+  <tr><td>官網註冊頁</td><td>web</td><td colspan="2">「開始使用」→ 網頁版直接登入（跟現在一樣，畫面文字講明是網頁版）</td></tr>
+  <tr><td>App 的「註冊保留資料」、App 的社群一鍵註冊</td><td>app</td><td>網頁版直接登入，另外提示「到手機打開 App 用 Email 登入」</td><td>「打開 App」直接在 App 裡登入；沒裝 App：Android 自動退回網頁版，iPhone 按下面的「用網頁版」</td></tr>
+  <tr><td>網頁版的「註冊保留資料」、網頁的社群一鍵註冊</td><td>web</td><td colspan="2">同官網註冊</td></tr>
+  <tr><td>舊資料（這次以前）</td><td>（空）</td><td colspan="2">當網頁</td></tr>
+</table>
+
+<h2 class="sec">① 網頁註冊（電腦）</h2>
+<p class="why">跟現在一樣到網頁版，說明改成「進入網頁版」，不會讓人以為跑到 App。</p>
+<div class="row">
+  <div>
+    <div class="desk">
+      <div class="chrome"><i></i><i></i><i></i><span>meettrace.idea123.com.tw/register/verify</span></div>
+      <div class="site-nav"><b>議跡</b> MeetTrace</div>
+      <div class="page">
+        <div class="icon">✓</div>
+        <h3>組織已建立</h3>
+        <p class="lead">Email 驗證完成，你的議跡組織已經建好了。按「開始使用」進入網頁版，先邀請同事、設定組織。</p>
+        <span class="btn">開始使用</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">② App 註冊，在手機點驗證信</h2>
+<p class="why">主要按鈕是「打開 App」：帶一次性登入權杖回 App 直接登入（Android 用 intent 連結，沒裝 App 自動退回網頁版；iPhone 用 App 的網址）。下面一行給沒裝 App 的人。</p>
+<div class="row">
+  <div>
+    <div class="phone">
+      <div class="chrome">meettrace.idea123.com.tw</div>
+      <div class="site-nav"><b>議跡</b></div>
+      <div class="page">
+        <div class="icon">✓</div>
+        <h3>組織已建立</h3>
+        <p class="lead">Email 驗證完成，你的議跡組織已經建好了。按「打開 App」回到 App，直接登入。</p>
+        <span class="btn block mark">打開 App</span>
+        <span class="alt">沒有裝 App？用網頁版</span>
+        <p class="note">這台手機沒裝 App 的話，用網頁版也一樣，帳號是同一個。</p>
+      </div>
+    </div>
+    <p class="cap p">按了「打開 App」→ App 的登入轉場頁 → 首頁。權杖 10 分鐘內有效、只能用一次。</p>
+  </div>
+  <div>
+    <div class="phone">
+      <div class="chrome">meettrace.idea123.com.tw</div>
+      <div class="site-nav"><b>議跡</b></div>
+      <div class="page">
+        <div class="icon">✓</div>
+        <h3>已經驗證過了</h3>
+        <p class="lead">這個連結先前已經驗證過，組織已經建好了。請用註冊時的 Email 與密碼登入。</p>
+        <span class="btn block">打開 App</span>
+        <span class="alt">在網頁版登入</span>
+      </div>
+    </div>
+    <p class="cap p">重複點連結（沒有登入權杖）：「打開 App」到 App 的登入頁。</p>
+  </div>
+</div>
+
+<h2 class="sec">③ App 註冊，在電腦點驗證信</h2>
+<p class="why">電腦沒有 App 可開：照樣用網頁版直接登入，另外告訴他回手機怎麼接著用。</p>
+<div class="row">
+  <div>
+    <div class="desk">
+      <div class="chrome"><i></i><i></i><i></i><span>meettrace.idea123.com.tw/register/verify</span></div>
+      <div class="site-nav"><b>議跡</b> MeetTrace</div>
+      <div class="page">
+        <div class="icon">✓</div>
+        <h3>組織已建立</h3>
+        <p class="lead">Email 驗證完成，你的議跡組織已經建好了。按「開始使用」進入網頁版，先邀請同事、設定組織。</p>
+        <span class="btn">開始使用</span>
+        <p class="note">你是在 App 註冊的：回到手機打開議跡 App，用註冊的 Email 登入就能接著用。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">密碼重設、邀請信（一起檢查，不改）</h2>
+<p class="why">重設密碼與邀請的連結是網頁版的 /reset-password、/invite：同一個人會在電腦和手機兩邊用，寄信的時候不知道他要在哪裡開。
+   網頁版在電腦和手機都能用，設好密碼後兩邊都用同一組帳密登入，維持網頁版。</p>
+</body>
+</html>

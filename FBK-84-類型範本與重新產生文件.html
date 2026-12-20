@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-84 改類型換範本、重新產生文件、範本加進輸出組合</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; --info:#0369a1; --isoft:#e0f2fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1150px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:480px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .modal.w { width:560px; }
+  .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:#f5f9ff; border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; line-height:1.7; } .mf { padding:12px 18px; border-top:1px solid var(--line); text-align:right; }
+  .btn { display:inline-block; border:1px solid #cbd5e1; border-radius:6px; padding:5px 12px; font-size:13px; background:#fff; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .chk { display:flex; gap:8px; align-items:flex-start; margin:8px 0; } .chk i { font-style:normal; width:16px; height:16px; border:1.5px solid var(--primary); border-radius:3px; display:inline-block; margin-top:3px; flex:none; text-align:center; line-height:13px; color:#fff; background:var(--primary); font-size:11px; }
+  .chk i.off { background:#fff; }
+  .sub { color:var(--muted); font-size:12.5px; }
+  ul { margin:6px 0 0 18px; padding:0; color:var(--muted); font-size:13px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; font-size:14px; width:640px; }
+  .head { display:flex; gap:8px; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line); } .head h3 { margin:0; font-size:16px; flex:1; }
+  .doc { display:grid; grid-template-columns:1fr 70px 90px; padding:9px 16px; border-bottom:1px solid var(--line); font-size:13px; }
+  .tag { font-size:12px; border-radius:999px; padding:0 8px; background:var(--isoft); color:var(--info); justify-self:start; }
+  .warn { background:var(--wsoft); color:var(--warn); border-radius:6px; padding:8px 12px; font-size:13px; margin-top:8px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1150px; margin-top:14px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-84-類型範本與重新產生文件.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-84 會議用的不是公司範本：改類型跟著換、能只重產文件、上傳範本後加進輸出組合</h1>
+  <p>範例電子那場建立時是「部門會議」，後來改成「客戶會議」，但記錄範本與要產出的文件都還是部門會議帶進來的；客戶會議的輸出組合也沒放公司上傳的範本，所以產出的都是系統預設版面。</p>
+</header>
+<section>
+  <h2 class="s">1. 改會議類型（會議資料 › 編輯）</h2>
+  <p>還沒整理會議記錄（草稿、處理中）：直接換成新類型的記錄範本與要產出的文件，不問。已經整理過（待編修、待審核）：存檔時問一次。已發布：不換（文件到「文件」按「重新產生文件」）。</p>
+  <div class="row">
+    <div class="modal">
+      <div class="mh"><span>會議類型改成「客戶會議」</span><span>✕</span></div>
+      <div class="mb">
+        這場的會議記錄已經整理過了。
+        <div class="chk"><i>✓</i><span>一起換成「客戶會議」的記錄範本與要產出的文件<br><span class="sub">要產出的文件改成客戶會議的輸出組合，下次產草稿、發布就照新的；已經整理好的記錄內容不會變，要照新範本的段落整理得重新產生會議記錄（會再扣點）。</span></span></div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">儲存</span></div>
+    </div>
+  </div>
+
+  <h2 class="s">2. 只重新產生文件（會議資料 › 文件）</h2>
+  <p>用目前的範本重新排版：不重跑 AI 整理、不改會議記錄的內容與版本。發布前重產草稿、發布後重產正式版（發布的那一版）。新的取代舊的那份；只放文件區，不會再寄出或上傳到雲端。封存的不能重產（先解除封存）。</p>
+  <div class="row">
+    <div class="card">
+      <div class="head"><h3>文件</h3><span class="btn">重新產生文件</span></div>
+      <div class="doc"><span>範例電子_會議記錄_外部版.docx</span><span>正式版</span><span class="tag">產生中</span></div>
+      <div class="doc"><span>範例電子_會議記錄_外部版.pdf</span><span>正式版</span><span class="tag">產生中</span></div>
+    </div>
+    <div class="modal">
+      <div class="mh"><span>重新產生文件</span><span>✕</span></div>
+      <div class="mb">
+        用目前的範本把這場的 2 份正式版文件重新排版。
+        <ul><li>不重跑 AI 整理，會議記錄的內容與版本不變</li><li>新的取代文件區裡舊的那份；不會再寄出、不會再上傳到雲端</li></ul>
+        <div class="chk"><i class="off"></i><span>改用「客戶會議」目前的輸出組合（預設不勾）<br><span class="sub">會議類型的輸出組合換過範本、或會議改過類型時勾這個；之後發布後修改也照這份。</span></span></div>
+        <div class="warn">其中 1 份是 AI 產生的，會再扣點。</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span> <span class="btn p">重新產生</span></div>
+    </div>
+  </div>
+
+  <h2 class="s">3. 上傳範本之後（文件設定 › 範本）</h2>
+  <p>上傳成功後查一次：哪些輸出組合還沒用到這份範本。有就跳出來，勾了按「加進去」：組合裡同種類、同格式的那份換成這份範本；沒有就新增一份。</p>
+  <div class="row">
+    <div class="modal w">
+      <div class="mh"><span>「會議記錄（外部版）」還沒用在這些輸出組合</span><span>✕</span></div>
+      <div class="mb">
+        <div class="chk"><i>✓</i><span>客戶會議<br><span class="sub">會議記錄 DOCX：系統預設 → 這份</span></span></div>
+        <div class="chk"><i class="off"></i><span>部門會議<br><span class="sub">會議記錄 DOCX：會議記錄（內部版） → 這份</span></span></div>
+        <div class="chk"><i class="off"></i><span>專案週會<br><span class="sub">新增一份 會議記錄 DOCX</span></span></div>
+        <span class="sub">已經建立的會議不會跟著變；要套到某一場，到那場的「文件」按「重新產生文件」並勾「改用目前的輸出組合」。</span>
+      </div>
+      <div class="mf"><span class="btn">先不要</span> <span class="btn p">加進去</span></div>
+    </div>
+  </div>
+  <div class="note">
+    <b>App</b>：編輯會議改類型時同樣問（第 1 點）。重新產生文件、範本管理在後台做（App 沒有範本管理；文件分頁照樣看得到產生中、產好的檔）。<br>
+    <b>扣點</b>：FBK-91 做完後，重新產生的確認框直接顯示大約幾點；現在先說「AI 產生的會再扣點」。
+  </div>
+</section>
+</body>
+</html>

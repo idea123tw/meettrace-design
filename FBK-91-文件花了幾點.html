@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-91 文件花了幾點</title>
+<style>
+  :root { --primary:#0078D4; --ink:#1f2933; --muted:#6b7785; --line:#e3e8ef; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#e9edf2; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p { margin:0; color:var(--muted); font-size:14px; line-height:1.6; max-width:1200px; }
+  .board { display:grid; grid-template-columns: 660px 380px; gap:24px; padding:18px 32px 12px; }
+  h2 { font-size:15px; margin:0 0 4px; } .why { font-size:12.5px; color:var(--muted); margin:0 0 10px; line-height:1.55; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:18px; }
+  .card-head { padding:12px 16px; font-weight:600; font-size:14px; border-bottom:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; background:#f8fafc; color:var(--muted); font-weight:600; padding:8px 12px; }
+  td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  .tag { font-size:11px; padding:1px 7px; border-radius:99px; margin-left:4px; }
+  .info { background:#e0f2fe; color:#075985; } .warn { background:#fef3c7; color:#92400e; }
+  .pts { font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .mark { outline:2px dashed #f59e0b; outline-offset:2px; border-radius:6px; }
+  .modal { background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .mh { background:#eef6fd; padding:14px 16px; font-weight:600; }
+  .mb { padding:14px 16px; font-size:13px; line-height:1.6; }
+  .alert { background:#fff7e6; border:1px solid #fcd9a6; color:#7c4a03; border-radius:8px; padding:8px 10px; font-size:12.5px; margin-top:8px; }
+  .mf { padding:10px 16px; border-top:1px solid var(--line); text-align:right; }
+  .btn { display:inline-block; padding:6px 14px; border-radius:8px; font-size:13px; margin-left:6px; border:1px solid #c5ced9; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .phone { background:#fff; border:1px solid var(--line); border-radius:22px; padding:14px; }
+  .doc { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:13px; }
+  .doc b { display:block; } .doc .meta { font-size:11.5px; color:var(--muted); }
+  ul { margin:0 32px 28px; font-size:13px; color:var(--muted); } li { margin:3px 0; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-91-文件花了幾點.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-91　用 AI 產生的文件，顯示大約花了幾點</h1>
+  <p>文件每一份在種類底下多一行小字，寫法跟工作室一樣：平台的 AI 服務「扣 N 點」；組織用自己的 AI 服務也照價目算出來，寫「約 N 點（用自己的 AI 服務，未扣點）」；
+  合併列印寫「合併列印，不扣點」。AI 沒成功改用合併列印的照舊寫原因，有花到點的照實寫。重新產生之前先寫「大約會再扣 N 點」。點數從實際用量算（每一次 AI 呼叫都記在點數帳本、帶著產生文件的工作）。</p>
+</header>
+<div class="board">
+  <div>
+    <h2>後台・會議的文件</h2>
+    <p class="why">黃色虛線是新增的那一行。舊的文件（記錄用量之前產的）沒有數字，只留原本的「AI 產生」標籤。</p>
+    <div class="card">
+      <div class="card-head">正式版文件</div>
+      <table>
+        <tr><th>文件種類</th><th>檔案</th><th>格式</th><th>放在</th></tr>
+        <tr><td>會議記錄 <span class="tag info">AI 產生</span><div class="pts mark">扣 38 點</div></td><td>董事會會議記錄.docx</td><td>DOCX</td><td>議跡空間</td></tr>
+        <tr><td>待辦清單 <span class="tag info">AI 產生</span><div class="pts mark">約 21 點（用自己的 AI 服務，未扣點）</div></td><td>待辦清單.xlsx</td><td>XLSX</td><td>議跡空間</td></tr>
+        <tr><td>簽到表<div class="pts mark">合併列印，不扣點</div></td><td>簽到表.pdf</td><td>PDF</td><td>議跡空間</td></tr>
+        <tr><td>會議通知 <span class="tag warn">改用合併列印</span><div class="pts mark">合併列印，不扣點</div></td><td>會議通知.docx<div class="pts">範本讀不懂，改用合併列印</div></td><td>DOCX</td><td>議跡空間</td></tr>
+      </table>
+    </div>
+    <h2>後台・重新產生文件</h2>
+    <p class="why">原本只寫「會再扣點」，改成先算好大約幾點；用自己的 AI 服務寫不扣點。</p>
+    <div class="modal">
+      <div class="mh">重新產生正式版</div>
+      <div class="mb">會用目前的範本重新產生 4 份正式版，舊的那幾份留在版本紀錄。
+        <div class="alert mark">其中 2 份是 AI 產生的，大約會再扣 76 點。</div>
+      </div>
+      <div class="mf"><span class="btn">取消</span><span class="btn p">重新產生</span></div>
+    </div>
+  </div>
+  <div>
+    <h2>App・文件分頁</h2>
+    <p class="why">卡片的標籤底下同一行字。</p>
+    <div class="phone">
+      <div class="doc"><b>會議記錄</b><span class="meta">DOCX · v3 · AI 產生</span><div class="pts mark">扣 38 點</div></div>
+      <div class="doc"><b>簽到表</b><span class="meta">PDF · v3</span><div class="pts mark">合併列印，不扣點</div></div>
+    </div>
+    <div style="height:16px"></div>
+    <h2>App・另外產一份</h2>
+    <p class="why">另外產的一律合併列印：面板裡多寫一句不扣點。</p>
+    <div class="phone">
+      <b style="font-size:14px">另外產一份文件</b>
+      <p class="why" style="margin-top:6px">發布前產的是草稿…只放在文件區，不會送到其他地方。</p>
+      <div class="pts mark">用合併列印產生，不扣點。</div>
+    </div>
+  </div>
+</div>
+<ul>
+  <li>數字是這一份的工作實際記到的點數（含 AI 失敗前已經呼叫的那一次）；平台 1 點的價錢、模型單價照點數規則（PTS-01）。</li>
+  <li>「另外產一份」是合併列印，不花點數。文件設定的「試產」看的是排版，這張不動（自訂種類的段落若用 AI 整理，扣點照點數規則記在帳本）。</li>
+</ul>
+</body>
+</html>

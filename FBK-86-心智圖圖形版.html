@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-86 心智圖：會議語言＋圖形版</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --warn:#b45309; --wsoft:#fff7ed; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:16px 0 6px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1180px; }
+  .row { display:flex; gap:24px; align-items:flex-start; flex-wrap:wrap; }
+  .modal { width:1100px; background:#fff; border-radius:10px; box-shadow:0 18px 40px rgba(0,0,0,.18); font-size:14px; }
+  .mh { display:flex; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--line); font-weight:600; background:#f5f9ff; border-radius:10px 10px 0 0; }
+  .mb { padding:14px 18px; } .mf { padding:12px 18px; border-top:1px solid var(--line); display:flex; gap:8px; justify-content:flex-end; }
+  .btn { display:inline-flex; align-items:center; gap:4px; border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; font-size:12.5px; background:#fff; white-space:nowrap; }
+  .btn.p { background:var(--primary); color:#fff; border-color:var(--primary); } .btn.ic { padding:4px 8px; }
+  .alert { border-radius:6px; padding:8px 12px; font-size:13px; margin-bottom:10px; background:var(--wsoft); color:var(--warn); }
+  .bar { display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .seg { display:inline-flex; border:1px solid #cbd5e1; border-radius:6px; overflow:hidden; }
+  .seg span { padding:4px 12px; font-size:12.5px; } .seg span.on { background:var(--soft); color:var(--primary); font-weight:600; }
+  .sp { flex:1; }
+  .canvas { border:1px solid var(--line); border-radius:8px; background:#fbfcfe; height:430px; position:relative; overflow:hidden;
+            background-image:radial-gradient(#e5e7eb 1px, transparent 1px); background-size:18px 18px; }
+  .zoom { position:absolute; right:10px; bottom:10px; display:flex; flex-direction:column; gap:4px; }
+  .zoom span { width:30px; height:30px; display:flex; align-items:center; justify-content:center; background:#fff; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; }
+  .pct { position:absolute; left:10px; bottom:10px; font-size:12px; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:6px; padding:2px 8px; }
+  .tree { font-size:14px; line-height:1.9; } .tree ul { list-style:none; margin:0; padding-left:22px; border-left:1px dashed #d1d5db; } .tree > ul { border:none; padding-left:0; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .phone { width:360px; height:720px; background:#fff; border-radius:28px; border:8px solid #111827; overflow:hidden; font-size:14px; display:flex; flex-direction:column; }
+  .ph-top { padding:12px 14px; border-bottom:1px solid var(--line); font-weight:600; display:flex; gap:10px; align-items:center; }
+  .ph-body { flex:1; padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .ph-canvas { flex:1; border:1px solid var(--line); border-radius:10px; background:#fbfcfe; position:relative; overflow:hidden; }
+  .ph-bottom { padding:10px; border-top:1px solid var(--line); display:flex; gap:8px; }
+  .ph-bottom span { flex:1; text-align:center; border:1px solid #cbd5e1; border-radius:8px; padding:8px 0; font-size:13px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1180px; margin-top:14px; }
+  svg text { font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-86-心智圖圖形版.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-86 工作室心智圖：照會議語言產生＋圖形版</h1>
+  <p>12/19 範例電子：中文會議做出全英文心智圖，連會議室名稱都翻成英文。改用 NotebookLM 互動式產法，指示寫明「全部用會議語言、人名地名會議室照原文」，九種產出都帶。畫面加「圖形版」：中間是會議主題往兩邊分支，點節點收合、滾輪或按鈕縮放、拖曳移動，可下載 PNG／SVG；跟原本的樹狀清單切換（記住上次選的）。規格 §8A.8。</p>
+</header>
+
+<section>
+  <h2 class="s">1. 後台：工作室 › 心智圖（圖形版，預設）</h2>
+  <div class="modal">
+    <div class="mh"><span>心智圖</span><span>✕</span></div>
+    <div class="mb">
+      <div class="alert">AI 產生、未經人確認，內容以會議記錄為準。</div>
+      <div class="bar">
+        <span class="seg"><span class="on">圖形</span><span>清單</span></span>
+        <span class="btn">全部展開</span><span class="btn">全部收合</span>
+        <span class="sp"></span>
+        <span class="btn">↓ PNG</span><span class="btn">↓ SVG</span>
+      </div>
+      <div class="canvas">
+        <svg width="1062" height="430" viewBox="0 0 1062 430">
+          <!-- 連線（右邊） -->
+          <g fill="none" stroke-width="2">
+            <path d="M600 215 C 640 215, 640 90, 680 90" stroke="#2563eb"/>
+            <path d="M600 215 C 640 215, 640 215, 680 215" stroke="#059669"/>
+            <path d="M600 215 C 640 215, 640 330, 680 330" stroke="#d97706"/>
+            <path d="M820 90 C 845 90, 845 60, 870 60" stroke="#2563eb" stroke-width="1.5"/>
+            <path d="M820 90 C 845 90, 845 120, 870 120" stroke="#2563eb" stroke-width="1.5"/>
+            <path d="M820 215 C 845 215, 845 190, 870 190" stroke="#059669" stroke-width="1.5"/>
+            <path d="M820 215 C 845 215, 845 240, 870 240" stroke="#059669" stroke-width="1.5"/>
+          <!-- 連線（左邊） -->
+            <path d="M462 215 C 422 215, 422 110, 382 110" stroke="#7c3aed"/>
+            <path d="M462 215 C 422 215, 422 300, 382 300" stroke="#db2777"/>
+            <path d="M242 110 C 217 110, 217 80, 192 80" stroke="#7c3aed" stroke-width="1.5"/>
+            <path d="M242 110 C 217 110, 217 140, 192 140" stroke="#7c3aed" stroke-width="1.5"/>
+          </g>
+          <!-- 中心 -->
+          <rect x="452" y="190" width="158" height="50" rx="12" fill="#0078d4"/>
+          <text x="531" y="221" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">12/19 系統導入週會</text>
+          <!-- 第一層 -->
+          <g font-size="13.5">
+            <rect x="680" y="72" width="140" height="36" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="750" y="95" text-anchor="middle">一、上線時程</text>
+            <rect x="680" y="197" width="140" height="36" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="750" y="220" text-anchor="middle">二、權限與帳號</text>
+            <rect x="680" y="312" width="140" height="36" rx="8" fill="#fff7ed" stroke="#d97706"/><text x="750" y="335" text-anchor="middle">三、教育訓練 ▸ 3</text>
+            <rect x="242" y="92" width="140" height="36" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="312" y="115" text-anchor="middle">四、資料轉換</text>
+            <rect x="242" y="282" width="140" height="36" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="312" y="305" text-anchor="middle">五、待確認事項 ▸ 2</text>
+          </g>
+          <!-- 第二層 -->
+          <g font-size="12.5" fill="#374151">
+            <rect x="870" y="46" width="170" height="28" rx="6" fill="#fff" stroke="#bfdbfe"/><text x="880" y="65">決議：1/15 正式上線</text>
+            <rect x="870" y="106" width="170" height="28" rx="6" fill="#fff" stroke="#bfdbfe"/><text x="880" y="125">待辦：林經理 · 12/26</text>
+            <rect x="870" y="176" width="170" height="28" rx="6" fill="#fff" stroke="#a7f3d0"/><text x="880" y="195">決議：主管看全部門</text>
+            <rect x="870" y="226" width="170" height="28" rx="6" fill="#fff" stroke="#a7f3d0"/><text x="880" y="245">待辦：建帳號 · 陳工程師</text>
+            <rect x="22" y="66" width="170" height="28" rx="6" fill="#fff" stroke="#ddd6fe"/><text x="32" y="85">舊系統匯出在 A 會議室</text>
+            <rect x="22" y="126" width="170" height="28" rx="6" fill="#fff" stroke="#ddd6fe"/><text x="32" y="145">待辦：對照表 · 王主任</text>
+          </g>
+        </svg>
+        <div class="pct">100%</div>
+        <div class="zoom"><span>＋</span><span>－</span><span>⤢</span></div>
+      </div>
+      <p class="muted" style="margin-top:6px">點有 ▸ 的節點展開（數字是底下幾項），再點收合；滾輪縮放、拖曳空白處移動；⤢ 符合畫面。一開始展開兩層，跟清單一樣。</p>
+    </div>
+    <div class="mf"><span class="btn" style="margin-right:auto">↻ 重新產生</span><span class="btn p">關閉</span></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">2. 後台：切到「清單」（原本的樹，預設展開兩層）</h2>
+  <div class="modal" style="width:620px">
+    <div class="mh"><span>心智圖</span><span>✕</span></div>
+    <div class="mb">
+      <div class="bar"><span class="seg"><span>圖形</span><span class="on">清單</span></span><span class="btn">全部展開</span><span class="btn">全部收合</span></div>
+      <div class="tree"><ul><li>▾ <b>12/19 系統導入週會</b>
+        <ul><li>▾ 一、上線時程<ul><li>決議：1/15 正式上線</li><li>待辦：林經理 · 12/26</li></ul></li>
+        <li>▾ 二、權限與帳號<ul><li>▸ 決議：主管看全部門 <span class="muted">（2）</span></li></ul></li>
+        <li>▸ 三、教育訓練 <span class="muted">（3）</span></li></ul></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="s">3. App：會議 › 工作室 › 心智圖</h2>
+  <div class="row">
+    <div class="phone">
+      <div class="ph-top">← <span>心智圖</span></div>
+      <div class="ph-body">
+        <div class="alert" style="margin:0">AI 產生、未經人確認</div>
+        <div style="display:flex; justify-content:center"><span class="seg"><span class="on">圖形</span><span>清單</span></span></div>
+        <div class="ph-canvas">
+          <svg width="324" height="420" viewBox="0 0 324 420">
+            <g fill="none" stroke-width="2">
+              <path d="M110 210 C 130 210, 130 120, 150 120" stroke="#2563eb"/>
+              <path d="M110 210 C 130 210, 130 210, 150 210" stroke="#059669"/>
+              <path d="M110 210 C 130 210, 130 300, 150 300" stroke="#d97706"/>
+              <path d="M250 120 C 262 120, 262 100, 274 100" stroke="#2563eb" stroke-width="1.5"/>
+              <path d="M250 120 C 262 120, 262 140, 274 140" stroke="#2563eb" stroke-width="1.5"/>
+            </g>
+            <rect x="10" y="190" width="100" height="40" rx="10" fill="#0078d4"/><text x="60" y="215" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">系統導入週會</text>
+            <g font-size="11.5">
+              <rect x="150" y="106" width="100" height="28" rx="7" fill="#eff6ff" stroke="#2563eb"/><text x="200" y="124" text-anchor="middle">上線時程</text>
+              <rect x="150" y="196" width="100" height="28" rx="7" fill="#ecfdf5" stroke="#059669"/><text x="200" y="214" text-anchor="middle">權限與帳號 ▸</text>
+              <rect x="150" y="286" width="100" height="28" rx="7" fill="#fff7ed" stroke="#d97706"/><text x="200" y="304" text-anchor="middle">教育訓練 ▸</text>
+              <rect x="274" y="88" width="60" height="24" rx="5" fill="#fff" stroke="#bfdbfe"/><text x="280" y="104" font-size="10.5">決議：1/15</text>
+              <rect x="274" y="128" width="60" height="24" rx="5" fill="#fff" stroke="#bfdbfe"/><text x="280" y="144" font-size="10.5">待辦：林</text>
+            </g>
+          </svg>
+        </div>
+        <span class="muted" style="text-align:center">兩指縮放、拖曳移動；點節點展開／收合</span>
+      </div>
+      <div class="ph-bottom"><span>符合畫面</span><span>分享圖片</span></div>
+    </div>
+    <div class="note" style="max-width:520px; margin-top:0">
+      <b>決定（照業界常見做法）</b><br>
+      · 手機畫面窄，第一層只往右長（中心在左），後台寬才往兩邊長。<br>
+      · 預設圖形版；切換會記住（後台記在瀏覽器、App 記在手機）。<br>
+      · 下載：後台 PNG（2 倍解析度、白底）與 SVG，檔名「會議名稱-心智圖」；App「分享圖片」交給系統分享（存相簿、傳 LINE）。下載跟其他會議檔案一樣要有下載權限。<br>
+      · 匯出的圖照目前展開的樣子；要整張就先按「全部展開」。<br>
+      · 分支顏色照第一層輪流用 6 色（分類色），節點文字最多兩行，太長的結尾「…」，滑過看全文。<br>
+      · 分享頁（FBK-88）用同一個元件。
+    </div>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-83 發布後文件分頁更新</title>
+<style>
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --primary:#0078d4; --soft:#eff6ff; --info:#0369a1; --isoft:#e0f2fe; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:#e9edf3; padding-bottom:32px; }
+  header, section { padding:20px 40px 4px; } h1 { margin:0 0 6px; font-size:24px; } h2.s { font-size:18px; margin:14px 0 4px; }
+  p { color:var(--muted); margin:0 0 12px; font-size:14px; line-height:1.6; max-width:1100px; }
+  .bar { display:flex; gap:6px; flex-wrap:wrap; background:#f4f6f9; padding:10px; border-radius:8px; max-width:1100px; }
+  .tab { border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font-size:13px; display:inline-flex; gap:6px; align-items:center; }
+  .tab.on { background:var(--soft); border-color:var(--primary); color:var(--primary); }
+  .tab.dim { color:#a1a8b3; }
+  .cnt { background:#e5e7eb; border-radius:999px; padding:0 7px; font-size:12px; }
+  .badge { border-radius:999px; padding:0 8px; font-size:12px; background:var(--isoft); color:var(--info); }
+  .lbl { font-size:13px; font-weight:600; margin:14px 0 6px; }
+  .note { background:#fff; border-left:4px solid var(--primary); padding:10px 14px; border-radius:4px; font-size:13px; line-height:1.7; max-width:1100px; margin-top:12px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-83-發布後文件分頁更新.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header>
+  <h1>FBK-83 發布後畫面沒更新：「文件」分頁還是灰的、「正式文件」還是 0</h1>
+  <p>原因：正式文件是發布後在背景產生的（一場通常十幾秒到一兩分鐘）。畫面只在按下發布當下讀一次，那時還沒有產好的檔，所以停在 0、分頁是灰的，要自己重新整理。
+  「建議事項」分頁也是灰的：頁籤上的數字是「還沒決定的」，全部確認完變成 0，被當成「沒內容」。</p>
+</header>
+<section>
+  <h2 class="s">1. 今天（發布後）</h2>
+  <div class="bar">
+    <span class="tab">來源 <span class="cnt">2</span></span><span class="tab">逐字稿</span><span class="tab dim">建議事項</span>
+    <span class="tab on">會議記錄</span><span class="tab">翻譯版</span><span class="tab dim">文件</span><span class="tab">授權</span><span class="tab">紀錄</span>
+  </div>
+  <h2 class="s">2. 改成：還有文件在產生時，頁籤標「產生中」，每 5 秒自己再讀一次</h2>
+  <div class="lbl">產生中</div>
+  <div class="bar">
+    <span class="tab">來源 <span class="cnt">2</span></span><span class="tab">逐字稿</span><span class="tab">建議事項</span>
+    <span class="tab on">會議記錄</span><span class="tab">翻譯版</span><span class="tab">文件 <span class="badge">產生中</span></span><span class="tab">授權</span><span class="tab">紀錄</span>
+  </div>
+  <div class="lbl">產好了（不用重新整理）</div>
+  <div class="bar">
+    <span class="tab">來源 <span class="cnt">2</span></span><span class="tab">逐字稿</span><span class="tab">建議事項</span>
+    <span class="tab on">會議記錄</span><span class="tab">翻譯版</span><span class="tab">文件 <span class="cnt">2</span></span><span class="tab">授權</span><span class="tab">紀錄</span>
+  </div>
+  <div class="note">
+    <b>規則</b><br>
+    ・後端的會議詳細多回「還在排隊或產生中的文件數」；大於 0 時頁籤標「產生中」（藍色小籤，跟文件列表的「產生中」同一個字），每 5 秒重讀一次會議，數到 0 就停，文件分頁的列表也跟著重讀。<br>
+    ・離開這頁就停，不會在背景一直問。<br>
+    ・建議事項：有還沒決定的才標數字（橘色）；都決定了就不標數字，但<b>不會變灰</b>。<br>
+    ・翻譯版：頁籤沒有數字、程式裡沒有變灰的條件，不用改；之後再看到灰的請截圖給我。<br>
+    ・App：文件分頁本來就會在產生中自己重讀，頁籤沒有數字，不用改。
+  </div>
+</section>
+</body>
+</html>
