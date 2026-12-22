@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-134 用 Email 登入不用組織代碼</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6472; --line:#dfe5ee; --tint:#eaf3fc; --bad:#c42b31; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p, p.why { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:16px; margin:24px 32px 4px; } p.why { font-size:13px; margin:0 32px 10px; }
+  .row { display:flex; gap:22px; margin:0 32px 18px; align-items:flex-start; flex-wrap:wrap; }
+  .lbl { font-size:13px; color:var(--soft); margin:0 0 6px; }
+  .panel { width:420px; background:#fff; border-radius:12px; padding:28px; }
+  h3 { margin:0 0 4px; font-size:22px; } .lead { margin:0 0 18px; color:var(--soft); font-size:14px; line-height:1.55; }
+  .f { margin-bottom:14px; } .f label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .in { height:48px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; padding:0 14px; display:flex; align-items:center; font-size:15px; color:#8a94a6; } .in.v { color:var(--ink); }
+  .hint { font-size:13px; color:var(--soft); margin-top:4px; }
+  .link { color:var(--brand); font-size:14px; font-weight:600; text-align:right; margin:-4px 0 14px; } .link.c { text-align:center; margin:14px 0 0; }
+  .btn { height:48px; border-radius:8px; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; }
+  .err { background:#fde7e6; color:var(--bad); border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+  .org { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:#fff; }
+  .org.last { border:2px solid var(--brand); padding:13px; }
+  .av { width:42px; height:42px; border-radius:10px; background:var(--tint); color:#005a9e; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .org b { display:block; font-size:15px; } .org small { color:var(--soft); font-size:13px; } .org .t { flex:1; min-width:0; }
+  .tag { background:var(--tint); color:#005a9e; border-radius:99px; padding:3px 10px; font-size:12px; white-space:nowrap; } .go { color:#94a3b8; font-size:20px; }
+  .phone { width:360px; height:700px; background:#fff; border:10px solid #1f2937; border-radius:38px; overflow:hidden; display:flex; flex-direction:column; }
+  .hero { height:150px; background:linear-gradient(180deg,#cfe3f7,#eef5fc); padding:18px; font-weight:700; color:#005a9e; }
+  .card { flex:1; margin-top:-24px; background:#fff; border-radius:24px 24px 0 0; padding:22px 20px; }
+  .phone .in, .phone .btn, .phone .org { border-radius:14px; }
+  .note { margin:0 32px 28px; font-size:14px; line-height:1.75; background:#fff; border-radius:10px; padding:14px 18px; max-width:1320px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-134-Email登入免組織代碼.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top">
+  <h1>FBK-134　用 Email 登入不用組織代碼</h1>
+  <p>打 Email 就只要密碼。同一個 Email 在好幾個組織、密碼都對時，多一步選組織；打帳號名稱（像 admin）才會問組織代碼。</p>
+</header>
+
+<h2 class="sec">1. 後台登入頁</h2>
+<p class="why">「組織代碼」預設不出現。離開帳號欄時，打的不是 Email 才長出來（打字中不閃）；改成 Email 就收起來。從組織自己的網址進來的照舊不問。</p>
+<div class="row">
+  <div><p class="lbl">① 預設、用 Email</p><div class="panel"><h3>登入管理後台</h3><p class="lead">用 Email 和密碼登入</p>
+    <div class="f"><label>Email 或帳號</label><div class="in v">amy@example.com</div></div>
+    <div class="f"><label>密碼</label><div class="in v">••••••••••</div></div><div class="link">忘記密碼？</div><div class="btn">登入</div></div></div>
+  <div><p class="lbl">② 打的是帳號名稱</p><div class="panel"><h3>登入管理後台</h3><p class="lead">用 Email 和密碼登入</p>
+    <div class="f"><label>Email 或帳號</label><div class="in v">admin</div></div>
+    <div class="f"><label>組織代碼</label><div class="in v">acme01</div><div class="hint">用帳號名稱登入才需要；這個瀏覽器會記住上次的</div></div>
+    <div class="f"><label>密碼</label><div class="in v">••••••••••</div></div><div class="link">忘記密碼？</div><div class="btn">登入</div></div></div>
+  <div><p class="lbl">③ 好幾個組織的密碼都對</p><div class="panel"><h3>要進哪個組織？</h3><p class="lead">amy@example.com 在 3 個組織有帳號</p>
+    <div class="org last"><div class="av">範</div><div class="t"><b>範例公司</b><small>組織管理員</small></div><span class="tag">上次</span><span class="go">›</span></div>
+    <div class="org"><div class="av">A</div><div class="t"><b>Amy 的工作區</b><small>組織管理員 · 12/18 登入過</small></div><span class="go">›</span></div>
+    <div class="org"><div class="av">合</div><div class="t"><b>合作夥伴有限公司</b><small>一般成員 · 還沒登入過</small></div><span class="go">›</span></div>
+    <div class="link c">用別的帳號登入</div></div></div>
+</div>
+
+<h2 class="sec">2. App</h2>
+<p class="why">同一套規則。「這支手機登入過的帳號」照舊先出現；選組織蓋在登入卡上，按返回回到表單，Email 還在。</p>
+<div class="row">
+  <div><p class="lbl">④ 預設</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><h3>登入</h3><p class="lead">用 Email 和密碼登入</p>
+    <div class="f"><label>Email 或帳號</label><div class="in v">amy@example.com</div></div><div class="f"><label>密碼</label><div class="in v">••••••••••</div></div>
+    <div class="link">忘記密碼？</div><div class="btn">登入</div></div></div></div>
+  <div><p class="lbl">⑤ 選組織</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><h3>要進哪個組織？</h3><p class="lead">amy@example.com 在 2 個組織有帳號</p>
+    <div class="org last"><div class="av">範</div><div class="t"><b>範例公司</b><small>組織管理員</small></div><span class="tag">上次</span></div>
+    <div class="org"><div class="av">A</div><div class="t"><b>Amy 的工作區</b><small>組織管理員</small></div><span class="go">›</span></div>
+    <div class="link c">用別的帳號登入</div></div></div></div>
+  <div><p class="lbl">⑥ 逾時（5 分鐘沒選）</p><div class="panel"><div class="err">選擇組織已逾時，請重新登入</div><p class="lead" style="margin:0">回到表單，Email 留著、密碼清掉。</p></div></div>
+</div>
+
+<div class="note"><b>自審</b><br>
+・密碼都不對、Email 沒註冊、鎖定，畫面上的說法都一樣，不透露有沒有這個帳號。<br>
+・清單只列密碼對、而且進得去的；暫停的組織、停用的帳號不列，只剩它們時才說原因。<br>
+・每一列整塊可點，寫角色才分得出「自己的工作區」跟「公司」；組織代碼不顯示（大多數人不認得）。<br>
+・語言：8 種；組織名稱很長時換行，不截掉。</div>
+</body>
+</html>

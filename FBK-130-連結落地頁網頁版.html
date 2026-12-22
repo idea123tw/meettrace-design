@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>設計稿｜FBK-130 分享連結開網頁後台的分享頁</title>
+<link rel="stylesheet" href="../../web/meettrace-admin/node_modules/primeicons/primeicons.css">
+<style>
+  /* 後台的代幣（web/meettrace-admin/src/styles.scss） */
+  :root {
+    --primary:#0078D4; --primary-dark:#005A9E; --primary-light:#E6F2FA;
+    --success:#22A06B; --warning:#F5A524; --danger:#D93025;
+    --text-primary:#14213D; --text-secondary:#5B6472; --bg-main:#F5F8FC; --border-color:#E3E8EF;
+    --radius-sm:8px; --radius-md:10px; --radius-lg:16px; --shadow-1:0 1px 3px rgb(20 33 61 / .08); --shadow-2:0 8px 24px rgb(20 33 61 / .10);
+    --art: ../../web/meettrace-admin/public/art;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.6 'Noto Sans TC','Microsoft JhengHei',sans-serif; color:var(--text-primary); background:#fff; }
+  .doc { max-width:1360px; margin:0 auto; padding:32px 24px 80px; }
+  .doc > h1 { font-size:24px; margin:0 0 4px; }
+  .lead { color:var(--text-secondary); margin:0 0 8px; max-width:960px; }
+  .doc > h2 { font-size:19px; margin:48px 0 6px; padding-top:16px; border-top:1px solid var(--border-color); }
+  .why { color:var(--text-secondary); margin:0 0 14px; max-width:1000px; }
+  .why b { color:var(--text-primary); }
+  .stage { display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; background:#EEF2F7; border-radius:var(--radius-lg); padding:24px; }
+  .cap { font-size:12px; color:var(--text-secondary); margin:0 0 6px; }
+  .review { margin-top:28px; background:#FFFBEA; border:1px solid #F5D77A; border-radius:var(--radius-md); padding:12px 18px; }
+  .review h3 { margin:0 0 6px; font-size:15px; }
+  .review li { margin:2px 0; }
+
+  /* ── 瀏覽器框 ── */
+  .browser { background:#fff; border-radius:12px; box-shadow:var(--shadow-2); overflow:hidden; }
+  .chrome { height:34px; background:#E9EDF2; display:flex; align-items:center; gap:6px; padding:0 12px; }
+  .chrome i.dot { width:10px; height:10px; border-radius:50%; background:#C9D1DB; display:inline-block; }
+  .chrome .url { margin-left:10px; flex:1; height:22px; background:#fff; border-radius:11px; font-size:12px; color:var(--text-secondary); display:flex; align-items:center; padding:0 12px; gap:6px; }
+  .desk { width:1240px; }
+  .desk .screen { height:780px; }
+  .phone { width:390px; border-radius:28px; border:8px solid #1d2430; }
+  .phone .chrome { height:44px; }
+  .phone .screen { height:760px; }
+  .screen { background:var(--bg-main); overflow:hidden; display:flex; flex-direction:column; }
+
+  /* ── 分享頁本體 ── */
+  .topbar { height:56px; flex:none; background:#fff; border-bottom:1px solid var(--border-color); display:flex; align-items:center; padding:0 24px; gap:12px; }
+  .org-mark { width:32px; height:32px; border-radius:8px; background:var(--primary-light); color:var(--primary); font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .org-name { font-weight:600; font-size:15px; }
+  .org-sub { font-size:12px; color:var(--text-secondary); }
+  .topbar .end { margin-left:auto; display:flex; align-items:center; gap:12px; }
+  .locale { height:30px; padding:0 10px; border:1px solid var(--border-color); border-radius:8px; display:inline-flex; align-items:center; gap:6px; font-size:13px; background:#fff; }
+  .body { flex:1; overflow:hidden; padding:24px; }
+  .col { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+  .col.wide { max-width:1200px; }
+  .card { background:#fff; border-radius:var(--radius-lg); box-shadow:var(--shadow-1); padding:20px; }
+  .head { display:flex; gap:16px; align-items:center; }
+  .head img { width:56px; height:56px; flex:none; }
+  .head h1 { font-size:22px; margin:0; line-height:1.3; }
+  .head .meta { color:var(--text-secondary); font-size:13px; margin-top:2px; }
+  .head .acts { margin-left:auto; display:flex; gap:8px; flex:none; }
+  .pills { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .tag { display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:600; }
+  .tag-ai { background:#FFF4E0; color:#8A5300; }
+  .tag-time { background:#EEF2F7; color:var(--text-secondary); font-weight:500; }
+  .tag-draft { background:#FDECEC; color:#B3261E; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border-color); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; color:var(--text-primary); white-space:nowrap; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .btn-sm { height:28px; padding:0 10px; font-size:13px; }
+  .alert { display:flex; gap:10px; align-items:flex-start; border-radius:var(--radius-md); padding:10px 14px; font-size:13px; }
+  .alert-warning { background:#FFF8EB; border:1px solid #F6D49A; color:#6B4A00; }
+  .alert i { margin-top:3px; }
+  .foot { text-align:center; color:var(--text-secondary); font-size:12px; padding:4px 0 0; }
+  .foot a { color:var(--text-secondary); }
+  .foot .brand { display:inline-flex; align-items:center; gap:6px; color:var(--text-primary); font-weight:600; }
+  .foot .brand img { height:18px; }
+
+  /* 語音播放器 */
+  .player { display:flex; flex-direction:column; gap:14px; }
+  .player-main { display:flex; align-items:center; gap:18px; }
+  .play { width:64px; height:64px; border-radius:50%; background:var(--primary); color:#fff; border:none; display:flex; align-items:center; justify-content:center; font-size:22px; flex:none; box-shadow:0 6px 16px rgb(0 120 212 / .3); }
+  .skip { width:40px; height:40px; border-radius:50%; border:1px solid var(--border-color); background:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--text-secondary); flex:none; }
+  .track { flex:1; }
+  .bar { height:6px; border-radius:3px; background:#E3E8EF; position:relative; }
+  .bar .done { position:absolute; inset:0 auto 0 0; width:34%; background:var(--primary); border-radius:3px; }
+  .bar .knob { position:absolute; left:34%; top:50%; width:14px; height:14px; margin:-7px; border-radius:50%; background:#fff; border:3px solid var(--primary); }
+  .times { display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-top:6px; font-variant-numeric:tabular-nums; }
+  .player-tools { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .seg { display:inline-flex; border:1px solid var(--border-color); border-radius:8px; overflow:hidden; background:#fff; }
+  .seg span { padding:3px 10px; font-size:13px; border-right:1px solid var(--border-color); }
+  .seg span:last-child { border-right:none; }
+  .seg span.on { background:var(--primary-light); color:var(--primary); font-weight:600; }
+  .vol { display:flex; align-items:center; gap:8px; color:var(--text-secondary); margin-left:auto; }
+  .vol .bar { width:90px; }
+  .vol .bar .done { width:70%; }
+  .chapters { border-top:1px solid var(--border-color); padding-top:12px; font-size:13px; color:var(--text-secondary); }
+
+  /* 心智圖 */
+  .tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .tools .end { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .map { height:470px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#FBFCFE; position:relative; margin-top:12px; overflow:hidden; }
+  .map svg { position:absolute; inset:0; }
+  .zoom { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; background:#fff; border:1px solid var(--border-color); border-radius:8px; overflow:hidden; }
+  .zoom span { width:32px; height:30px; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border-color); color:var(--text-secondary); }
+  .zoom span:last-child { border-bottom:none; }
+  .hint { font-size:12px; color:var(--text-secondary); }
+
+  /* PDF、圖片、報告 */
+  .pdf { height:500px; border:1px solid var(--border-color); border-radius:var(--radius-md); background:#525659; display:flex; flex-direction:column; align-items:center; gap:14px; padding:16px; overflow:hidden; }
+  .pdf .page { width:620px; height:350px; background:#fff; border-radius:2px; position:relative; padding:28px 36px; flex:none; }
+  .pdf .page h4 { margin:0 0 10px; font-size:20px; color:#1d3557; }
+  .pdf .page .ln { height:9px; background:#E6EAF0; border-radius:4px; margin:9px 0; }
+  .wm { position:absolute; right:12px; bottom:10px; font-size:11px; color:#B07A00; background:#FFF6E0; padding:1px 8px; border-radius:4px; }
+  .article { max-width:760px; margin:0 auto; font-size:15px; line-height:1.85; }
+  .article h2 { font-size:20px; margin:4px 0 8px; }
+  .article h3 { font-size:16px; margin:16px 0 4px; }
+  .article p { margin:0 0 10px; }
+
+  /* 失效 */
+  .center { flex:1; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .gone { max-width:520px; text-align:center; }
+  .gone > img { width:140px; }
+  .gone h1 { font-size:20px; margin:8px 0 6px; }
+  .gone p { color:var(--text-secondary); margin:0 0 6px; }
+
+  /* 手機版的頁面差異 */
+  .phone .topbar { padding:0 14px; height:52px; }
+  .phone .body { padding:12px; }
+  .phone .head { flex-wrap:wrap; }
+  .phone .head img { width:48px; height:48px; }
+  .phone .head h1 { font-size:19px; }
+  .phone .head .acts { margin:0; width:100%; }
+  .phone .head .acts .btn { flex:1; justify-content:center; }
+  .phone .card { padding:16px; }
+
+  /* 流程圖 */
+  .flow { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .node { background:#fff; border:1px solid var(--border-color); border-radius:12px; padding:12px 16px; min-width:200px; box-shadow:var(--shadow-1); }
+  .node b { display:block; margin-bottom:2px; }
+  .node small { color:var(--text-secondary); }
+  .arrow { color:var(--text-secondary); font-size:20px; }
+  .branch { display:flex; flex-direction:column; gap:12px; }
+  table.cmp { border-collapse:collapse; width:100%; background:#fff; border-radius:12px; overflow:hidden; font-size:13px; }
+  table.cmp th, table.cmp td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--border-color); vertical-align:top; }
+  table.cmp th { background:#F7F9FC; font-weight:600; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-130-連結落地頁網頁版.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<div class="doc">
+  <h1>FBK-130　分享連結開網頁後台的分享頁（手機有裝 App 才開 App）</h1>
+  <p class="lead">
+    以前分享連結是 <code>/app/studio-share?token=…</code>：開的是 App 的網頁版（Flutter），深色、窄、App 的操作方式，而且沒有設計過。
+    改成 <b>網頁後台自己的公開頁</b> <code>/admin/studio-share?token=…</code>、<code>/admin/share?token=…</code>：
+    跟後台同一套外觀（淺色、白底卡片、主色 #0078D4、3D 插圖），用滑鼠的操作；手機瀏覽器也有窄版。
+    手機上點連結時，<b>有裝議跡 App 由手機系統直接開 App 的分享頁</b>（Android App Links、iOS Universal Links），沒裝就是這一頁。
+  </p>
+  <p class="lead">共通的骨架：頂端一條白色窄列（左：分享的組織；右：語言）→ 標題卡（3D 圖、種類、檔名與大小、「AI 產生・未經確認」、連結到什麼時候有效、下載）→
+    一行 AI 提醒 → 內容卡（照種類換）→ 頁尾一行（只看得到這一份、由議跡提供、條款與隱私權）。沒有後台的側欄與頂欄，看的人不用登入。</p>
+
+  <!-- ───────────────────────── 1 ───────────────────────── -->
+  <h2>1. 語音摘要（電腦）：使用者截圖的那一頁重做</h2>
+  <p class="why">
+    舊頁面：深色底、標題擠在左上、只有右上一顆「播放」，按了才跳出瀏覽器的原生播放器；內容區一大片空白。
+    新的：<b>播放器就是頁面的主角</b>，打開就看得到長度與進度：大顆播放鈕、往回／往前 15 秒、拖曳進度、倍速（0.75～2 倍，會議摘要常用 1.25、1.5）、音量；
+    下載放標題卡右邊（次要動作）。內容寬 960，筆電不用捲。
+  </p>
+  <div class="stage">
+    <div>
+      <p class="cap">1440 寬的筆電，Chrome</p>
+      <div class="browser desk">
+        <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url"><i class="pi pi-lock" style="font-size:10px"></i>meettrace.idea123.com.tw/admin/studio-share?token=THwGEN…</div></div>
+        <div class="screen">
+          <div class="topbar">
+            <div class="org-mark">示</div>
+            <div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">分享了一份會議的 AI 摘要給您</div></div>
+            <div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中 <i class="pi pi-angle-down" style="font-size:11px"></i></span></div>
+          </div>
+          <div class="body">
+            <div class="col">
+              <div class="card">
+                <div class="head">
+                  <img loading=lazy src="_assets/admin/art/icons/audio_summary.webp" alt="">
+                  <div>
+                    <h1>語音摘要</h1>
+                    <div class="meta">客戶會議：職能評鑑系統測試確認-語音摘要.m4a · 762 KB · 約 6 分 20 秒</div>
+                    <div class="pills"><span class="tag tag-ai"><i class="pi pi-sparkles"></i> AI 產生・未經確認</span><span class="tag tag-time"><i class="pi pi-clock"></i> 連結到 12/28（一）15:16 有效</span></div>
+                  </div>
+                  <div class="acts"><button class="btn"><i class="pi pi-download"></i> 下載</button></div>
+                </div>
+              </div>
+              <div class="alert alert-warning"><i class="pi pi-exclamation-triangle"></i><div>這是 AI 依會議記錄自動產生的，沒有經過人工確認；內容以正式的會議記錄為準。</div></div>
+              <div class="card player">
+                <div class="player-main">
+                  <span class="skip">-15</span>
+                  <button class="play"><i class="pi pi-play" style="margin-left:4px"></i></button>
+                  <span class="skip">+15</span>
+                  <div class="track">
+                    <div class="bar"><div class="done"></div><div class="knob"></div></div>
+                    <div class="times"><span>2:09</span><span>6:20</span></div>
+                  </div>
+                </div>
+                <div class="player-tools">
+                  <span class="hint">播放速度</span>
+                  <span class="seg"><span>0.75</span><span>1</span><span class="on">1.25</span><span>1.5</span><span>2</span></span>
+                  <span class="hint">空白鍵播放／暫停，← → 前後 15 秒</span>
+                  <span class="vol"><i class="pi pi-volume-up"></i><span class="bar"><span class="done"></span></span></span>
+                </div>
+              </div>
+              <div class="foot">只看得到這一份，看不到會議的其他內容　·　<span class="brand"><img loading=lazy src="_assets/admin/favicon.svg" alt="">議跡 MeetTrace</span> 提供　·　<a>服務條款</a>　·　<a>隱私權政策</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 2 ───────────────────────── -->
+  <h2>2. 同一頁在手機瀏覽器（沒裝 App 的人）</h2>
+  <p class="why">
+    同一個網址、同一份程式，窄螢幕（≤ 640）換排法：頂端列變矮、組織名單行截斷；標題卡的下載鈕變成整列；播放器的工具換行、音量交給手機（不畫音量條）。
+    <b>不跳「下載 App」的橫幅、不問要不要開 App</b>：有裝 App 的人根本不會到這一頁（系統直接開 App，見第 7 節），沒裝的人是來聽內容的。
+  </p>
+  <div class="stage">
+    <div>
+      <p class="cap">390 寬的手機，Safari／Chrome</p>
+      <div class="browser phone">
+        <div class="chrome"><div class="url"><i class="pi pi-lock" style="font-size:10px"></i>meettrace.idea123.com.tw</div></div>
+        <div class="screen">
+          <div class="topbar">
+            <div class="org-mark">示</div>
+            <div style="min-width:0"><div class="org-name" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px">示範顧問股份有限公司</div><div class="org-sub">分享了一份 AI 摘要給您</div></div>
+            <div class="end"><span class="locale"><i class="pi pi-globe"></i></span></div>
+          </div>
+          <div class="body">
+            <div class="col" style="gap:12px">
+              <div class="card">
+                <div class="head">
+                  <img loading=lazy src="_assets/admin/art/icons/audio_summary.webp" alt="">
+                  <div style="min-width:0;flex:1">
+                    <h1>語音摘要</h1>
+                    <div class="meta">762 KB · 約 6 分 20 秒</div>
+                  </div>
+                  <div class="pills" style="width:100%;margin:0"><span class="tag tag-ai"><i class="pi pi-sparkles"></i> AI 產生・未經確認</span><span class="tag tag-time">到 12/28 15:16 有效</span></div>
+                  <div class="acts"><button class="btn"><i class="pi pi-download"></i> 下載</button></div>
+                </div>
+              </div>
+              <div class="alert alert-warning"><i class="pi pi-exclamation-triangle"></i><div>AI 依會議記錄自動產生，沒有經過人工確認；以正式的會議記錄為準。</div></div>
+              <div class="card player">
+                <div class="player-main" style="justify-content:center">
+                  <span class="skip">-15</span>
+                  <button class="play"><i class="pi pi-pause"></i></button>
+                  <span class="skip">+15</span>
+                </div>
+                <div class="track">
+                  <div class="bar"><div class="done"></div><div class="knob"></div></div>
+                  <div class="times"><span>2:09</span><span>6:20</span></div>
+                </div>
+                <div class="player-tools" style="justify-content:center">
+                  <span class="seg"><span>0.75</span><span>1</span><span class="on">1.25</span><span>1.5</span><span>2</span></span>
+                </div>
+              </div>
+              <div class="foot">只看得到這一份 · 議跡 MeetTrace 提供<br><a>服務條款</a> · <a>隱私權政策</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:560px">
+      <p class="cap">檔名去哪了</p>
+      <div class="card" style="font-size:13px">
+        電腦版在種類下面寫完整檔名（裡面有會議名稱，收到的人用來認是哪一場）；手機寬度放不下，改成點標題卡展開看完整檔名。
+        <br><br>
+        <b>不加會議名稱、日期、出席人等欄位</b>：分享頁的原則是「只看得到這一份」（後端 <code>SharedStudioOut</code> 只給組織、種類、檔名、大小、到期與內容），這次不放寬。
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 3 ───────────────────────── -->
+  <h2>3. 心智圖（電腦）：寬版，圖佔滿剩下的高度</h2>
+  <p class="why">
+    心智圖、資料表、簡報這三種內容本身就寬，內容區放寬到 1200。工具一列在圖上方：圖形／清單、全部展開、全部收合、整張放進畫面，右邊下載 PNG、SVG。
+    圖的高度＝視窗扣掉上面幾列（至少 480），用滑鼠的提示寫「滾輪縮放、拖曳移動、點節點展開收合」；手機寫「兩指縮放」。
+    圖用後台站內已經有的心智圖元件（<code>mind-map-graph</code>，FBK-86），分享頁跟站內長得一樣。
+  </p>
+  <div class="stage">
+    <div class="browser desk">
+      <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url"><i class="pi pi-lock" style="font-size:10px"></i>meettrace.idea123.com.tw/admin/studio-share?token=Mx9…</div></div>
+      <div class="screen">
+        <div class="topbar">
+          <div class="org-mark">示</div>
+          <div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">分享了一份會議的 AI 摘要給您</div></div>
+          <div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中 <i class="pi pi-angle-down" style="font-size:11px"></i></span></div>
+        </div>
+        <div class="body">
+          <div class="col wide">
+            <div class="card" style="padding:14px 20px">
+              <div class="head">
+                <img loading=lazy src="_assets/admin/art/icons/mind_map.webp" alt="" style="width:44px;height:44px">
+                <div>
+                  <h1 style="font-size:19px">心智圖</h1>
+                  <div class="meta">客戶會議：職能評鑑系統測試確認-心智圖</div>
+                </div>
+                <div class="pills" style="margin:0 0 0 12px"><span class="tag tag-ai"><i class="pi pi-sparkles"></i> AI 產生・未經確認</span><span class="tag tag-time"><i class="pi pi-clock"></i> 連結到 12/28 有效</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="tools">
+                <span class="seg"><span class="on">圖形</span><span>清單</span></span>
+                <button class="btn btn-sm">全部展開</button><button class="btn btn-sm">全部收合</button><button class="btn btn-sm"><i class="pi pi-expand"></i> 整張放進畫面</button>
+                <span class="end"><span class="hint">滾輪縮放、拖曳移動、點節點展開收合</span><button class="btn btn-sm"><i class="pi pi-download"></i> PNG</button><button class="btn btn-sm"><i class="pi pi-download"></i> SVG</button></span>
+              </div>
+              <div class="map">
+                <svg viewBox="0 0 1150 470" preserveAspectRatio="xMidYMid meet">
+                  <g fill="none" stroke-width="2.5">
+                    <path d="M575 235 C 470 235, 470 110, 360 110" stroke="#0078D4"/>
+                    <path d="M575 235 C 470 235, 470 235, 360 235" stroke="#22A06B"/>
+                    <path d="M575 235 C 470 235, 470 360, 360 360" stroke="#F5A524"/>
+                    <path d="M575 235 C 690 235, 690 120, 790 120" stroke="#8B5CF6"/>
+                    <path d="M575 235 C 690 235, 690 250, 790 250" stroke="#E5487D"/>
+                    <path d="M575 235 C 690 235, 690 370, 790 370" stroke="#0EA5A4"/>
+                    <path d="M230 110 C 190 110, 190 70, 150 70" stroke="#0078D4" stroke-width="1.5"/>
+                    <path d="M230 110 C 190 110, 190 150, 150 150" stroke="#0078D4" stroke-width="1.5"/>
+                    <path d="M930 120 C 970 120, 970 85, 1010 85" stroke="#8B5CF6" stroke-width="1.5"/>
+                    <path d="M930 120 C 970 120, 970 155, 1010 155" stroke="#8B5CF6" stroke-width="1.5"/>
+                  </g>
+                  <g font-size="14" font-family="Noto Sans TC, Microsoft JhengHei" text-anchor="middle">
+                    <rect x="480" y="210" width="190" height="50" rx="25" fill="#0078D4"/><text x="575" y="240" fill="#fff" font-weight="700" font-size="15">職能評鑑系統測試確認</text>
+                    <rect x="230" y="92" width="130" height="36" rx="10" fill="#E6F2FA"/><text x="295" y="115" fill="#14213D">測試範圍</text>
+                    <rect x="230" y="217" width="130" height="36" rx="10" fill="#E8F6EE"/><text x="295" y="240" fill="#14213D">發現的問題</text>
+                    <rect x="230" y="342" width="130" height="36" rx="10" fill="#FFF4E0"/><text x="295" y="365" fill="#14213D">上線時程</text>
+                    <rect x="790" y="102" width="140" height="36" rx="10" fill="#F1EBFE"/><text x="860" y="125" fill="#14213D">權限與帳號</text>
+                    <rect x="790" y="232" width="140" height="36" rx="10" fill="#FDECF2"/><text x="860" y="255" fill="#14213D">報表需求</text>
+                    <rect x="790" y="352" width="140" height="36" rx="10" fill="#E3F6F6"/><text x="860" y="375" fill="#14213D">下一步 ▸ 3</text>
+                    <text x="95" y="74" fill="#5B6472" font-size="13">評鑑表單</text><text x="95" y="154" fill="#5B6472" font-size="13">匯入名單</text>
+                    <text x="1065" y="89" fill="#5B6472" font-size="13">主管角色</text><text x="1065" y="159" fill="#5B6472" font-size="13">單一登入</text>
+                  </g>
+                </svg>
+                <div class="zoom"><span><i class="pi pi-plus"></i></span><span><i class="pi pi-minus"></i></span><span><i class="pi pi-expand"></i></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 4 ───────────────────────── -->
+  <h2>4. 其他七種的內容卡（電腦，只畫內容卡；標題卡、提醒、頁尾同第 1 節）</h2>
+  <p class="why">
+    跟後台站內的工作室檢視（<code>meeting-studio-viewer</code>）同一套畫法，把它的內容區抽成共用元件，站內對話框與分享頁一起用：
+    兩邊長得一樣，以後改一邊不會漏另一邊。差別只有分享頁沒有「重新產生」，下載走分享連結的檔案網址（簡報、資訊圖表有浮水印）。
+  </p>
+  <div class="stage" style="flex-direction:column;gap:20px">
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <div style="width:640px">
+        <p class="cap">簡報（PDF）：框裡直接翻頁看，右上下載 PDF；每頁右下有「AI 產生・未經確認」浮水印（後端印的）</p>
+        <div class="card"><div class="pdf"><div class="page"><h4>職能評鑑系統　測試確認</h4><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:78%"></div><span class="wm">AI 產生・未經確認</span></div><div class="page" style="height:120px"></div></div></div>
+      </div>
+      <div style="width:540px">
+        <p class="cap">資訊圖表（PNG）：整張縮到卡片寬，點一下看原尺寸（另開分頁）</p>
+        <div class="card" style="display:flex;justify-content:center"><img loading=lazy src="_assets/admin/art/icons/infographic.webp" alt="" style="width:260px;opacity:.9"></div>
+        <p class="cap" style="margin-top:14px">報告（Markdown）：文章排版，行寬最多 760、行高 1.85，好讀</p>
+        <div class="card"><div class="article"><h2>測試確認報告</h2><p>本次會議確認職能評鑑系統第一階段的測試結果，主要範圍為評鑑表單、名單匯入與主管審核流程……</p><h3>發現的問題</h3><p>1. 匯入名單時部門代碼對不到……</p></div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:20px;flex-wrap:wrap">
+      <div style="width:420px">
+        <p class="cap">測驗：一題一題作答，選了就看對錯與說明；上面題號與分數</p>
+        <div class="card" style="font-size:13px">
+          <div style="display:flex;justify-content:space-between"><span>第 2 / 8 題</span><span class="tag tag-time" style="background:var(--primary-light);color:var(--primary)">答對 1 / 1</span></div>
+          <p style="font-weight:600;margin:10px 0">名單匯入失敗最常見的原因是？</p>
+          <div style="border:1px solid var(--success);background:#E8F5EC;border-radius:8px;padding:6px 10px;margin-bottom:6px">A　部門代碼對不到 <i class="pi pi-check"></i></div>
+          <div style="border:1px solid var(--border-color);border-radius:8px;padding:6px 10px;margin-bottom:6px">B　Email 重複</div>
+          <div style="display:flex;justify-content:space-between;margin-top:12px"><button class="btn btn-sm">上一題</button><button class="btn btn-sm btn-primary">下一題</button></div>
+        </div>
+      </div>
+      <div style="width:380px">
+        <p class="cap">學習卡：置中一張大卡，點一下翻面，← → 換張</p>
+        <div class="card"><div style="border:1px solid var(--primary);background:var(--primary-light);border-radius:16px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px"><small style="color:var(--text-secondary)">背面</small><span style="font-size:17px">主管審核在評鑑送出後 3 個工作天內完成</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px"><button class="btn btn-sm">上一張</button>3 / 12<button class="btn btn-sm btn-primary">下一張</button></div></div>
+      </div>
+      <div style="width:400px">
+        <p class="cap">資料表：後台的表格樣式，可以點表頭排序；右上下載 CSV</p>
+        <div class="card" style="padding:0;overflow:hidden;font-size:13px">
+          <table class="cmp"><tr><th>項目 ↕</th><th>負責 ↕</th><th>期限 ↕</th></tr><tr><td>修正部門代碼</td><td>王經理</td><td>12/24</td></tr><tr><td>主管角色權限</td><td>陳小姐</td><td>12/27</td></tr><tr><td>單一登入設定</td><td>李工程師</td><td>01/05</td></tr></table>
+        </div>
+        <p class="cap" style="margin-top:14px">影片：16:9 播放器（瀏覽器原生控制列），最高到視窗高度的 70%</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 5 ───────────────────────── -->
+  <h2>5. 文件分享（會議記錄 PDF、Word）</h2>
+  <p class="why">
+    同一套骨架，標題用文件的 3D 圖（PDF／Word／試算表／簡報各一張）＋檔名。PDF 在框裡直接看；Word、Excel 這類瀏覽器看不了的，內容卡寫「這個格式要下載後用 ○○ 打開」，下載是主要按鈕。
+    草稿（還沒發布、FBK-43）多一個紅色「草稿，內容還會改」。文件不是 AI 摘要，<b>不掛</b>「AI 產生・未經確認」。
+  </p>
+  <div class="stage">
+    <div class="browser desk" style="width:1000px">
+      <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url"><i class="pi pi-lock" style="font-size:10px"></i>meettrace.idea123.com.tw/admin/share?token=3bQk9x…</div></div>
+      <div class="screen" style="height:640px">
+        <div class="topbar">
+          <div class="org-mark">示</div>
+          <div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">分享了一份會議文件給您</div></div>
+          <div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中 <i class="pi pi-angle-down" style="font-size:11px"></i></span></div>
+        </div>
+        <div class="body">
+          <div class="col" style="max-width:880px">
+            <div class="card">
+              <div class="head">
+                <img loading=lazy src="_assets/admin/art/icons/doc_pdf.webp" alt="">
+                <div>
+                  <h1 style="font-size:19px">會議記錄_職能評鑑系統測試確認.pdf</h1>
+                  <div class="meta">PDF · 184 KB</div>
+                  <div class="pills"><span class="tag tag-draft"><i class="pi pi-pencil"></i> 草稿，內容還會改</span><span class="tag tag-time"><i class="pi pi-clock"></i> 連結到 12/28（一）15:16 有效</span></div>
+                </div>
+                <div class="acts"><button class="btn"><i class="pi pi-external-link"></i> 在新分頁開</button><button class="btn btn-primary"><i class="pi pi-download"></i> 下載</button></div>
+              </div>
+            </div>
+            <div class="card" style="padding:12px"><div class="pdf" style="height:300px"><div class="page" style="width:520px;height:270px"><h4 style="font-size:17px">會議記錄</h4><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:82%"></div><div class="ln" style="width:50%"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 6 ───────────────────────── -->
+  <h2>6. 連結打不開（過期、撤銷、找不到）</h2>
+  <p class="why">置中一張卡，插圖＋一句發生什麼事＋該怎麼辦。不提供任何別的入口（不放登入、不放官網大按鈕），只在頁尾留「議跡 MeetTrace 提供」。三種寫法：</p>
+  <div class="stage">
+    <div class="browser desk" style="width:760px">
+      <div class="chrome"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="url">meettrace.idea123.com.tw/admin/studio-share?token=…</div></div>
+      <div class="screen" style="height:440px">
+        <div class="center">
+          <div class="card gone">
+            <img loading=lazy src="_assets/admin/art/empty/not_found.webp" alt="">
+            <h1>這個分享連結已經過期</h1>
+            <p>分享的人設定的有效期限已經過了。</p>
+            <p>請向分享給您的人要一個新的連結。</p>
+            <div class="foot" style="margin-top:14px"><span class="brand"><img loading=lazy src="_assets/admin/favicon.svg" alt="">議跡 MeetTrace</span> 提供</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="width:600px">
+      <table class="cmp">
+        <tr><th>情況（後端）</th><th>標題</th><th>說明</th></tr>
+        <tr><td>過期 410 <code>DOC_SHARE_EXPIRED</code></td><td>這個分享連結已經過期</td><td>請向分享給您的人要一個新的連結。</td></tr>
+        <tr><td>撤銷 410 <code>DOC_SHARE_REVOKED</code></td><td>分享的人已經停用這個連結</td><td>如果還需要，請向分享給您的人再要一次。</td></tr>
+        <tr><td>其他 404 <code>DOC_SHARE_UNAVAILABLE</code></td><td>這個連結打不開</td><td>網址可能不完整（複製時少了一段），或內容已經刪除。</td></tr>
+        <tr><td>連不上、5xx</td><td>暫時打不開</td><td>伺服器暫時無法回應，請稍後再試。［重試］</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── 7 ───────────────────────── -->
+  <h2>7. 手機上點連結：有裝 App 開 App、沒裝開網頁</h2>
+  <p class="why">
+    網頁<b>不偵測、不跳轉、不彈窗</b>。判斷交給手機系統：網域上宣告「這幾種網址交給議跡 App」（<code>/.well-known/assetlinks.json</code>、<code>apple-app-site-association</code>），
+    App 也宣告它認這幾種網址。有裝 App 的手機，點連結時系統直接開 App、不經過瀏覽器；沒裝的就是瀏覽器開這一頁。這是 Google 雲端硬碟、YouTube、LINE 的做法。
+  </p>
+  <div class="stage" style="flex-direction:column">
+    <div class="flow">
+      <div class="node"><b>收到分享連結</b><small>LINE、Email、簡訊<br>https://…/admin/studio-share?token=…</small></div>
+      <span class="arrow">→</span>
+      <div class="branch">
+        <div class="flow"><div class="node"><b>手機有裝議跡 App（這版以後）</b><small>系統直接開 App</small></div><span class="arrow">→</span><div class="node"><b>App 自己的分享頁</b><small>原生畫面，不經過瀏覽器</small></div></div>
+        <div class="flow"><div class="node"><b>手機沒裝 App、或 App 是舊版</b><small>舊版 App 不認 /admin/ 的網址</small></div><span class="arrow">→</span><div class="node"><b>瀏覽器開網頁的分享頁</b><small>第 2 節的手機版</small></div></div>
+        <div class="flow"><div class="node"><b>電腦</b><small>&nbsp;</small></div><span class="arrow">→</span><div class="node"><b>網頁的分享頁</b><small>第 1、3～6 節</small></div></div>
+      </div>
+    </div>
+    <table class="cmp" style="margin-top:20px">
+      <tr><th>要改的地方</th><th>改成</th></tr>
+      <tr><td>後端產生的網址（<code>share_url</code>）</td><td><code>&lt;後台網址&gt;/studio-share?token=</code>、<code>&lt;後台網址&gt;/share?token=</code>（新的 <code>brand.admin_url()</code>，讀 <code>PUBLIC_WEB_BASE_URL</code>）</td></tr>
+      <tr><td>Android（<code>prod/AndroidManifest.xml</code>）</td><td><code>autoVerify</code> 的 intent-filter 多兩個 <code>pathPrefix</code>：<code>/admin/studio-share</code>、<code>/admin/share</code></td></tr>
+      <tr><td>iOS（後端 <code>app_links.py</code> 的 <code>IOS_COMPONENTS</code>）</td><td>多兩條 <code>/admin/studio-share*</code>、<code>/admin/share*</code></td></tr>
+      <tr><td>App 的網址對照（<code>web_links.dart</code>）</td><td><code>/admin/studio-share?token=</code> → App 的工作室分享頁、<code>/admin/share?token=</code> → App 的文件分享頁</td></tr>
+      <tr><td>以前發出去的 <code>/app/…</code> 連結</td><td>照舊能開（Flutter 那兩頁留著、App 照舊認 <code>/app/*</code>），只是不再產新的</td></tr>
+      <tr><td>網頁的分享頁</td><td>後台的公開路由 <code>share</code>、<code>studio-share</code>（跟 <code>login</code>、<code>privacy</code> 同一層，不掛登入守門、不進選單），不顯示示範模式或試用橫幅</td></tr>
+    </table>
+  </div>
+
+  <!-- ───────────────────────── 8（FBK-131） ───────────────────────── -->
+  <h2>8. 外部人員回報任務 <code>/admin/task-link</code>（FBK-131）</h2>
+  <p class="why">收到連結的人多半用手機、只來一次：<b>一欄 640 寬</b>，先看要做什麼、什麼時候到期，再填進度、說明、附件，一顆送出。
+    以前發的 <code>/app/…</code> 照舊能開。送出後同一頁變成「已收到您的回報」；事項已結案就只顯示結案說明，不給表單。</p>
+  <div class="stage">
+    <div><p class="cap">手機：可以回報</p><div class="browser phone"><div class="screen"><div class="topbar"><span class="org-mark">示</span><div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">請您回報一件事項的進度</div></div><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div>
+      <div class="body"><div class="col">
+        <div class="hint">王顧問 您好，示範顧問股份有限公司 請您協助以下事項，並在這裡回報進度。</div>
+        <div class="card"><b style="font-size:18px">提供部門代碼對照表</b><div class="pills"><span class="tag" style="background:#E6F2FA;color:#005A9E">處理中</span><span class="tag tag-ai"><i class="pi pi-clock"></i> 2 天後到期</span></div><p class="hint">ACT-012・期限 12/24 (四)</p><div>請把人資系統的部門代碼整理成 Excel。</div></div>
+        <div class="card"><b>回報目前的進度</b><div class="seg" style="display:flex;margin:12px 0"><span style="flex:1;text-align:center">尚未開始</span><span class="on" style="flex:1;text-align:center">處理中</span><span style="flex:1;text-align:center">已完成</span></div>
+          <div class="bar"><div class="done" style="width:60%"></div><div class="knob" style="left:60%"></div></div><p class="hint">說明</p><div style="height:64px;border:1px solid var(--border-color);border-radius:8px"></div><p class="hint">附件（選填，最多 10 個）</p><span class="btn"><i class="pi pi-upload"></i> 選擇檔案</span><div style="margin-top:14px"><span class="btn btn-primary" style="width:100%;justify-content:center;height:44px">送出回報</span></div></div>
+      </div></div></div></div></div>
+    <div><p class="cap">手機：送出之後（結案時同一個位置寫「這件事項已經結案」）</p><div class="browser phone"><div class="screen"><div class="topbar"><span class="org-mark">示</span><div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">請您回報一件事項的進度</div></div><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div>
+      <div class="body"><div class="col"><div class="card"><b style="font-size:18px">提供部門代碼對照表</b><p class="hint">ACT-012・期限 12/24 (四)</p></div>
+        <div class="card"><b>您送過的回報</b><p class="hint">2026/12/22 (二) 11:00・60%</p>已整理完成</div>
+        <div class="card" style="text-align:center"><i class="pi pi-check-circle" style="font-size:32px;color:var(--success)"></i><div><b>已收到您的回報</b></div><span class="hint">如果還有進度要補充，請向寄連結給您的人索取新的連結。</span></div>
+      </div></div></div></div></div>
+  </div>
+
+  <!-- ───────────────────────── 9（FBK-131） ───────────────────────── -->
+  <h2>9. 徵詢意見 <code>/admin/minutes-review</code>（FBK-131）</h2>
+  <p class="why">照會議記錄的段落一張卡一段，<b>每段右上角「留意見」</b>，也可以對整份留；留過的意見與採不採用列在最下面。留意見的視窗跟後台站內是同一個。
+    截止後只能看：提醒列變黃、按鈕收起來。</p>
+  <div class="stage">
+    <div><p class="cap">電腦</p><div class="browser" style="width:900px"><div class="screen" style="height:620px"><div class="topbar"><span class="org-mark">示</span><div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">請您看過會議記錄的草稿</div></div><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div>
+      <div class="body"><div class="col">
+        <div class="card head"><div><h1>職能評鑑系統測試確認</h1><div class="pills"><span class="tag tag-draft">會議記錄（草稿）</span><span class="tag tag-time">12/18 (五)</span></div></div><div class="acts"><span class="btn btn-primary"><i class="pi pi-comment"></i> 對整份留意見</span></div></div>
+        <div class="alert" style="background:#EEF6FF;color:#005A9E"><i class="pi pi-info-circle"></i> 陳經理請你在 12/28 18:00 前看過這份會議記錄，有要補充或修正的地方直接留意見。</div>
+        <div class="card"><div style="display:flex;justify-content:space-between"><b>決議事項</b><span class="btn btn-sm"><i class="pi pi-comment"></i> 留意見</span></div>1. 第二階段 1/10 開始</div>
+        <div class="card"><b>我留的意見（1）</b><p class="hint">決議事項・12/21 15:16　<span class="tag" style="background:#E6F6EF;color:#14693F">已採用</span></p>日期應該是 1/15</div>
+      </div></div></div></div></div>
+  </div>
+
+  <!-- ───────────────────────── 10、11（FBK-132） ───────────────────────── -->
+  <h2>10. 接受邀請 <code>/admin/invite</code>（FBK-132）</h2>
+  <p class="why">先看到<b>哪個組織、誰邀請的</b>，再設密碼。規則逐條打勾，打字時不變紅，送出過才標錯。完成就登入、進後台首頁。
+    管理員用 LINE 傳的邀請沒有 Email，多一格「你的帳號」自己取、Email 選填。已接受、撤回、過期用第 6 節的說明卡，多一顆「回登入頁」。</p>
+  <div class="stage"><div><p class="cap">手機</p><div class="browser phone"><div class="screen"><div class="topbar"><span class="org-mark">示</span><div><div class="org-name">示範顧問股份有限公司</div><div class="org-sub">加入組織</div></div><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div><div class="body"><div class="col"><div class="card head"><div><b style="font-size:18px">示範顧問股份有限公司 邀請你加入議跡</b><div class="hint">邀請人：陳經理</div></div></div><div class="card"><p class="hint" style="margin:12px 0 4px">你的帳號</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">ben@example.com</div><p class="hint" style="margin:12px 0 4px">顯示名稱</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">王小明</div><p class="hint" style="margin:12px 0 4px">設定密碼</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">••••••••</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:13px;color:var(--success)"><span><i class="pi pi-check-circle"></i> 至少 8 個字元</span><span><i class="pi pi-check-circle"></i> 含大寫英文字母</span><span><i class="pi pi-check-circle"></i> 含小寫英文字母</span><span><i class="pi pi-check-circle"></i> 含數字</span></div><p class="hint" style="margin:12px 0 4px">再輸入一次密碼</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">••••••••</div><p class="hint">☑ 我已閱讀並同意服務條款與隱私權政策</p><div style="margin-top:16px"><span class="btn btn-primary" style="width:100%;justify-content:center;height:44px">加入並登入</span></div></div></div></div></div></div></div><div><p class="cap">手機：邀請過期</p><div class="browser phone"><div class="screen"><div class="topbar"><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div><div class="body"><div class="col"><div class="card" style="text-align:center;margin-top:120px"><h3>這份邀請不能用了</h3><p class="hint">這份邀請已經過期，請邀請你的人重寄一次。</p><span class="btn btn-primary">回登入頁</span></div></div></div></div></div></div>
+  </div>
+  <h2>11. 重設密碼 <code>/admin/reset-password</code>（FBK-132）</h2>
+  <p class="why">後台登入頁「忘記密碼」寄的信也開這裡。先顯示是哪個帳號，改好後其他裝置全部登出、<b>這裡直接登入</b>，不用再打一次剛設的密碼。</p>
+  <div class="stage"><div><p class="cap">手機</p><div class="browser phone"><div class="screen"><div class="topbar"><div class="end"><span class="locale"><i class="pi pi-globe"></i> 繁中</span></div></div><div class="body"><div class="col"><div class="card"><b style="font-size:18px">重設密碼</b><p class="hint">設好之後，其他裝置都會登出，這裡會直接登入。</p><p class="hint" style="margin:12px 0 4px">帳號</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">ben@example.com</div><p class="hint" style="margin:12px 0 4px">新密碼</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">••••••••</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:13px;color:var(--success)"><span><i class="pi pi-check-circle"></i> 至少 8 個字元</span><span><i class="pi pi-check-circle"></i> 含大寫英文字母</span><span><i class="pi pi-check-circle"></i> 含小寫英文字母</span><span><i class="pi pi-check-circle"></i> 含數字</span></div><p class="hint" style="margin:12px 0 4px">再輸入一次密碼</p><div style="height:36px;line-height:36px;padding:0 10px;border:1px solid var(--border-color);border-radius:8px">••••••••</div><div style="margin-top:16px"><span class="btn btn-primary" style="width:100%;justify-content:center;height:44px">設定新密碼</span></div></div></div></div></div></div></div>
+  </div>
+
+  <div class="review">
+    <h3>自審</h3>
+    <ul>
+      <li>電腦打開分享連結：網址是 <code>/admin/…</code>、外觀是後台的淺色卡片，不是 App 的深色畫面 ✔</li>
+      <li>語音摘要打開就是播放器，不用先找「播放」；長度、進度、倍速一眼看到；下載是次要的白色按鈕 ✔</li>
+      <li>1366×768 筆電：標題卡＋提醒＋播放器＋頁尾約 520 高，不用捲；心智圖的圖吃滿剩下的高度 ✔</li>
+      <li>手機窄版沒有任何「下載 App」的推銷或跳轉；有裝 App 的由系統處理 ✔</li>
+      <li>九種內容跟後台站內的檢視共用一份元件，不會兩邊長得不一樣 ✔</li>
+      <li>「AI 產生・未經確認」在標題卡與提醒列都有（規格 §1.5）；文件分享不掛（那不是 AI 摘要），草稿另外標 ✔</li>
+      <li>看的人看不到會議的其他內容，資料範圍跟現在的公開 API 一樣 ✔</li>
+      <li>任務連結、徵詢意見（第 8、9 節）：手機一欄、主要按鈕滿寬 44 高；送出、結案、截止各有自己的樣子，不會讓人重複送 ✔</li>
+      <li>語言：頂端可以換，預設照瀏覽器語言（後台本來就支援 8 種）✔</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

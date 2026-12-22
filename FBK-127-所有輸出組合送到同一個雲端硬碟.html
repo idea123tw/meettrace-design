@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>FBK-127 所有輸出組合都送到這個雲端硬碟</title><style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .page { width: 760px; }
+  .card { background:#fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .strip { display:flex; gap:8px; margin-bottom: 12px; }
+  .chip { background:#fff; border-radius: 10px; padding: 4px 10px; font-size: 13px; }
+  .chip b { margin-left: 6px; }
+  .alert { display:flex; gap:8px; align-items:flex-start; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  .alert.info { background:#eef6fd; border-color:#bcdcf7; }
+  .alert .txt { flex: 1; }
+  .alert .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; white-space: nowrap; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .icon { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color: var(--muted); border: 1px solid transparent; }
+  .icon.hl { border-color: var(--primary); color: var(--primary); }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align:left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background:#e7f6ec; color:#15803d; }
+  .modal { width: 420px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .mb { padding: 20px; text-align:center; }
+  .mb h3 { margin: 8px 0 4px; font-size: 16px; }
+  .mb p { margin: 0 0 8px; color: var(--muted); font-size: 13px; text-align: left; }
+  .mb ul { text-align:left; font-size: 13px; margin: 0 0 8px; padding-left: 20px; color: var(--muted); }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; }
+  .art { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg,#9fd3ff,#0078D4); margin: 0 auto; }
+  .phone { width: 340px; background:#fff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+  .phone .bar { font-weight: 600; margin-bottom: 12px; }
+  .notice { background:#fff7e6; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
+  .notice .tonal { margin-top: 8px; display:inline-block; background:#e3effb; color: var(--primary); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+  .mcard { border:1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  .menu { border:1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); width: 200px; font-size: 13px; margin: 6px 0 0 auto; background:#fff; }
+  .menu div { padding: 8px 12px; } .menu .on { background:#eef6fd; color: var(--primary); }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+  .review li { margin: 4px 0; }
+  .tag.off { background:#f3f4f6; color:#6b7280; } .tag.red { background:#fdecec; color:#b91c1c; }
+  .mb.l { text-align:left; } .chk { display:flex; gap:8px; align-items:flex-start; font-size:13px; } .btn-danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .menu .red { color:#dc2626; } .tb { color:var(--primary); font-weight:600; font-size:13px; margin-right:14px; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-127-所有輸出組合送到同一個雲端硬碟.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body><div class="wrap">
+<h1>FBK-127　一次讓所有輸出組合都送到這個雲端硬碟</h1>
+<p class="lead">以前要一個組合一個組合打開、一份文件一份文件勾；9 個組合、20 份文件要勾 20 次。</p>
+<h2>1. 「⋯ › 所有輸出組合都送到這裡」：先說會動到哪些</h2>
+<div class="row"><div class="page"><div class="card"><table><tbody><tr><td><b>Google 雲端硬碟（新帳號）</b></td><td>議跡文件</td><td><span class="tag">已連結</span></td><td><span class="icon hl">⋯</span><div class="menu"><div>編輯</div><div><b>所有輸出組合都送到這裡</b></div><div>補送以前的文件</div><div class="red">撤銷連結</div></div></td></tr></tbody></table></div></div>
+<div class="modal"><div class="mb"><div class="art"></div><h3>所有輸出組合都送到這裡</h3><p>3 個輸出組合、9 份文件會改成也送到「Google 雲端硬碟 / 議跡文件」</p><p>已經建立的會議照原本選好的輸出，不會改；之後新建的會議照新的設定。</p><ul><li>週會 · 專案會議 · 董事會</li><li>從「Google 雲端硬碟（舊帳號）」換到這裡：2 份</li><li>本來就送到這裡的 1 份不變</li></ul></div><div class="mf"><button class="btn">取消</button><button class="btn btn-primary">確定</button></div></div></div>
+<h2>2. 第一次選好資料夾：以後的、以前的一起問，兩個都可以不勾</h2>
+<div class="row"><div class="modal"><div class="mb"><div class="art"></div><h3>要把文件存到這裡嗎？</h3><p>「Google 雲端硬碟 / 議跡文件」選好了，勾選要做的：</p><label class="chk"><input type="checkbox" checked> 以後的文件：3 個輸出組合（9 份文件）都送到這裡</label><label class="chk"><input type="checkbox" checked> 以前的文件：也補送 34 份正式文件</label><p>已經建立的會議照原本選好的輸出，不會改。現在不做，之後也能從「⋯」做。</p></div><div class="mf"><button class="btn">先不要</button><button class="btn btn-primary">確定</button></div></div></div>
+<h2>3. 輸出組合的編輯視窗：「雲端硬碟」標題可以全選</h2>
+<div class="row"><div class="page"><div class="card"><table><thead><tr><th>文件</th><th>Email</th><th>雲端硬碟<br><label class="chk"><input type="checkbox" checked> 全部送到「Google 雲端硬碟（新帳號）」</label></th></tr></thead><tbody><tr><td>會議記錄 DOCX</td><td>☐ 寄 Email</td><td>☑ Google 雲端硬碟（新帳號）</td></tr><tr><td>待辦清單 XLSX</td><td>☐ 寄 Email</td><td>☑ Google 雲端硬碟（新帳號）</td></tr></tbody></table></div></div></div>
+<h2>4. App「文件設定 › 雲端硬碟」與輸出組合編輯</h2>
+<div class="row"><div class="phone"><div class="bar">雲端硬碟</div><div class="mcard"><b>Google 雲端硬碟</b> <span class="tag">已連結</span><div style="margin-top:8px"><span class="tb">所有輸出組合都送到這裡</span><span class="tb">補送以前的文件</span></div></div></div><div class="phone"><div class="bar">輸出組合</div><div class="mcard"><span class="tag">✓ 全部送到「Google 雲端硬碟」</span></div><div class="mcard">會議記錄 DOCX</div></div></div>
+<div class="review"><b>自審</b><ul><li>已經有文件送到這個帳號的（只是換資料夾），不再問要不要整批送，免得把刻意只送幾份的蓋掉；補送照樣問</li><li>從別的帳號換過來的，子資料夾、改版做法照舊；別種雲端的位置不動</li><li>撤銷時整批換到別的帳號是 FBK-124 已經做好的</li></ul></div>
+</div></body></html>

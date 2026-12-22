@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>FBK-125 備份放在 Google 的資料夾可以自己選</title><style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .page { width: 760px; }
+  .card { background:#fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .strip { display:flex; gap:8px; margin-bottom: 12px; }
+  .chip { background:#fff; border-radius: 10px; padding: 4px 10px; font-size: 13px; }
+  .chip b { margin-left: 6px; }
+  .alert { display:flex; gap:8px; align-items:flex-start; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  .alert.info { background:#eef6fd; border-color:#bcdcf7; }
+  .alert .txt { flex: 1; }
+  .alert .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; white-space: nowrap; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .icon { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color: var(--muted); border: 1px solid transparent; }
+  .icon.hl { border-color: var(--primary); color: var(--primary); }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align:left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background:#e7f6ec; color:#15803d; }
+  .modal { width: 420px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .mb { padding: 20px; text-align:center; }
+  .mb h3 { margin: 8px 0 4px; font-size: 16px; }
+  .mb p { margin: 0 0 8px; color: var(--muted); font-size: 13px; text-align: left; }
+  .mb ul { text-align:left; font-size: 13px; margin: 0 0 8px; padding-left: 20px; color: var(--muted); }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; }
+  .art { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg,#9fd3ff,#0078D4); margin: 0 auto; }
+  .phone { width: 340px; background:#fff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+  .phone .bar { font-weight: 600; margin-bottom: 12px; }
+  .notice { background:#fff7e6; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
+  .notice .tonal { margin-top: 8px; display:inline-block; background:#e3effb; color: var(--primary); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+  .mcard { border:1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  .menu { border:1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); width: 200px; font-size: 13px; margin: 6px 0 0 auto; background:#fff; }
+  .menu div { padding: 8px 12px; } .menu .on { background:#eef6fd; color: var(--primary); }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+  .review li { margin: 4px 0; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-125-備份放在Google的資料夾.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body><div class="wrap">
+<h1>FBK-125　備份放在 Google 的資料夾可以自己選</h1>
+<p class="lead">以前固定放在硬碟最上層的「議跡 備份／組織名稱」，畫面上不能選。卡片多一行「放在」，資料夾名稱點了到 Google 打開。</p>
+<h2>1. 沒選過：照舊</h2><div class="page"><div class="card" style="padding:16px"><h3>Google 雲端硬碟</h3><p>已連結：owner@example.com</p><p>放在　📁 <b>議跡 備份／範例公司</b>　<span style="color:var(--primary);font-weight:600">更換資料夾</span>　<small>以前的備份留在原本的資料夾，不會搬；清單照樣列得到</small></p><p>自動備份到 Google　<button class="btn">每天凌晨 2 點 ▾</button></p><p>Google 上保留　<button class="btn">最近 4 份 ▾</button></p><button class="btn">立即備份到 Google</button></div></div>
+<h2>2. 選了「自動備份」：備份直接放在裡面，不再多建一層</h2><div class="page"><div class="card" style="padding:16px"><h3>Google 雲端硬碟</h3><p>已連結：owner@example.com</p><p>放在　📁 <b>自動備份</b>　<span style="color:var(--primary);font-weight:600">更換資料夾</span>　<small>以前的備份留在原本的資料夾，不會搬；清單照樣列得到</small></p><p>自動備份到 Google　<button class="btn">每天凌晨 2 點 ▾</button></p><p>Google 上保留　<button class="btn">最近 4 份 ▾</button></p><button class="btn">立即備份到 Google</button></div></div>
+<h2>3. 選的資料夾不見了：退回預設的位置，並提醒</h2><div class="page"><div class="card" style="padding:16px"><h3>Google 雲端硬碟</h3><p>已連結：owner@example.com</p><p style="background:#fff7e6;border:1px solid #f5d38a;border-radius:8px;padding:8px 12px">⚠ 原本選的資料夾「自動備份」不見了或不能再放檔案，已改放「議跡 備份／範例公司」。要換地方請重新選。</p><p>放在　📁 <b>議跡 備份／範例公司</b>　<span style="color:var(--primary);font-weight:600">更換資料夾</span>　<small>以前的備份留在原本的資料夾，不會搬；清單照樣列得到</small></p><p>自動備份到 Google　<button class="btn">每天凌晨 2 點 ▾</button></p><p>Google 上保留　<button class="btn">最近 4 份 ▾</button></p><button class="btn">立即備份到 Google</button></div></div>
+<h2>4. 不是連結的本人：看得到放哪裡，不能換</h2><div class="page"><div class="card" style="padding:16px"><h3>Google 雲端硬碟</h3><p>已連結：owner@example.com</p><p>放在　📁 <b>自動備份</b>　<small>只有連結的人（Amy）能換資料夾</small></p><p>自動備份到 Google　<button class="btn">每天凌晨 2 點 ▾</button></p><p>Google 上保留　<button class="btn">最近 4 份 ▾</button></p><button class="btn">立即備份到 Google</button></div></div>
+<p class="cap">Google 的選擇器用連結的人的帳號開、看得到他整個雲端硬碟，所以跟文件設定一樣只給本人。按「更換資料夾」開的是文件設定那個視窗：選既有的，或建一個新的。</p>
+</div></body></html>

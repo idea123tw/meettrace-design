@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>FBK-124 刪掉撤銷的雲端硬碟、換輸出組合、補送提示</title><style>
+  :root { --primary:#0078D4; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb; --bg:#f3f4f6; --danger:#dc2626; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 14px/1.6 "Microsoft JhengHei","Noto Sans TC",sans-serif; color:var(--text); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .row { display:flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: var(--bg); border-radius: 16px; padding: 20px; }
+  .cap { font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+  .page { width: 760px; }
+  .card { background:#fff; border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 8px; font-size: 15px; }
+  .strip { display:flex; gap:8px; margin-bottom: 12px; }
+  .chip { background:#fff; border-radius: 10px; padding: 4px 10px; font-size: 13px; }
+  .chip b { margin-left: 6px; }
+  .alert { display:flex; gap:8px; align-items:flex-start; background:#fff7e6; border:1px solid #f5d77a; border-radius:10px; padding: 8px 12px; font-size: 13px; margin-bottom: 12px; }
+  .alert.info { background:#eef6fd; border-color:#bcdcf7; }
+  .alert .txt { flex: 1; }
+  .alert .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .btn { height:34px; padding:0 14px; border-radius:8px; border:1px solid var(--border); background:#fff; font:inherit; display:inline-flex; align-items:center; gap:6px; white-space: nowrap; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 13px; }
+  .btn-primary { background:var(--primary); border-color:var(--primary); color:#fff; }
+  .icon { width:28px; height:28px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; color: var(--muted); border: 1px solid transparent; }
+  .icon.hl { border-color: var(--primary); color: var(--primary); }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align:left; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background:#e7f6ec; color:#15803d; }
+  .modal { width: 420px; background:#fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.15); overflow:hidden; }
+  .mb { padding: 20px; text-align:center; }
+  .mb h3 { margin: 8px 0 4px; font-size: 16px; }
+  .mb p { margin: 0 0 8px; color: var(--muted); font-size: 13px; text-align: left; }
+  .mb ul { text-align:left; font-size: 13px; margin: 0 0 8px; padding-left: 20px; color: var(--muted); }
+  .mf { border-top:1px solid var(--border); padding: 12px 20px; display:flex; gap:8px; justify-content:flex-end; }
+  .art { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg,#9fd3ff,#0078D4); margin: 0 auto; }
+  .phone { width: 340px; background:#fff; border-radius: 28px; padding: 16px; box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+  .phone .bar { font-weight: 600; margin-bottom: 12px; }
+  .notice { background:#fff7e6; border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; }
+  .notice .tonal { margin-top: 8px; display:inline-block; background:#e3effb; color: var(--primary); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+  .mcard { border:1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  .menu { border:1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.12); width: 200px; font-size: 13px; margin: 6px 0 0 auto; background:#fff; }
+  .menu div { padding: 8px 12px; } .menu .on { background:#eef6fd; color: var(--primary); }
+  .review { margin-top: 24px; background:#fffbea; border:1px solid #f5d77a; border-radius: 10px; padding: 12px 16px; }
+  .review li { margin: 4px 0; }
+  .tag.off { background:#f3f4f6; color:#6b7280; } .tag.red { background:#fdecec; color:#b91c1c; }
+  .mb.l { text-align:left; } .chk { display:flex; gap:8px; align-items:flex-start; font-size:13px; } .btn-danger { background:var(--danger); border-color:var(--danger); color:#fff; }
+  .menu .red { color:#dc2626; } .tb { color:var(--primary); font-weight:600; font-size:13px; margin-right:14px; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-124-雲端硬碟刪除與換帳號.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body><div class="wrap">
+<h1>FBK-124　撤銷的雲端硬碟可以刪；撤銷時換輸出組合；選好資料夾提示補送</h1>
+<p class="lead">撤銷後的連結以前一直留在清單、什麼都不能做；用到它的輸出組合也看不出要換帳號；連了新帳號也沒有人提醒以前的文件還沒過去。</p>
+<h2>1. 後台「文件設定 › 雲端硬碟」：撤銷的那一列多「刪除」</h2>
+<div class="row"><div class="page"><div class="card"><h3>雲端硬碟連結</h3><table><thead><tr><th>名稱</th><th>資料夾</th><th>狀態</th><th>操作</th></tr></thead><tbody>
+<tr><td><b>Google 雲端硬碟（新帳號）</b></td><td>議跡文件</td><td><span class="tag">已連結</span></td><td><span class="icon">📂</span><span class="icon">⋯</span></td></tr>
+<tr><td><b>Google 雲端硬碟（舊帳號）</b></td><td>—</td><td><span class="tag off">已撤銷</span></td><td><span class="icon hl">⋯</span><div class="menu"><div class="red">🗑 刪除</div></div></td></tr></tbody></table></div></div>
+<div><p class="cap">還有輸出組合用到它：列出是哪幾份</p><div class="modal"><div class="mb"><div class="art"></div><h3>刪除雲端硬碟連結</h3><p>刪除「Google 雲端硬碟（舊帳號）」？</p><ul><li>週會</li><li>專案會議</li></ul><p>這 2 份輸出組合會一併拿掉這個位置，之後只放文件區。已經存過去的檔案不受影響，送出紀錄照樣看得到。</p></div><div class="mf"><button class="btn">取消</button><button class="btn btn-danger">刪除</button></div></div></div></div>
+<h2>2. 撤銷時：同一種雲端還有別的帳號，問要不要換過去</h2>
+<div class="row"><div><p class="cap">有別的帳號：預設勾選</p><div class="modal"><div class="mb"><div class="art"></div><h3>撤銷連結</h3><p>確定要撤銷「Google 雲端硬碟（舊帳號）」的連結嗎？</p><p>用到它的輸出組合：</p><ul><li>週會</li><li>專案會議</li></ul><label class="chk"><input type="checkbox" checked> 這 2 份改送到「Google 雲端硬碟（新帳號）」</label></div><div class="mf"><button class="btn">取消</button><button class="btn btn-danger">撤銷連結</button></div></div></div>
+<div><p class="cap">沒有別的帳號</p><div class="modal"><div class="mb"><div class="art"></div><h3>撤銷連結</h3><p>確定要撤銷「Google 雲端硬碟（舊帳號）」的連結嗎？</p><ul><li>週會</li><li>專案會議</li></ul><p>這 2 份輸出組合之後只放文件區，連結別的帳號後再到輸出組合換過去。已經存好的檔案不受影響。</p></div><div class="mf"><button class="btn">取消</button><button class="btn btn-danger">撤銷連結</button></div></div></div></div>
+<h2>3. 輸出組合：寫出是哪個帳號，不能用的標紅字</h2>
+<div class="row"><div class="page"><div class="card"><table><thead><tr><th>會議</th><th>產出文件</th><th>雲端硬碟</th></tr></thead><tbody>
+<tr><td><b>週會</b></td><td>會議記錄 DOCX、PDF</td><td>Google 雲端硬碟（新帳號）</td></tr>
+<tr><td><b>專案會議</b></td><td>會議記錄 DOCX</td><td>Google 雲端硬碟（舊帳號）<br><span class="tag red">已撤銷，請換一個</span></td></tr>
+<tr><td><b>董事會</b></td><td>會議記錄 PDF</td><td>OneDrive（王經理）<br><span class="tag red">授權失效，請重新連結</span></td></tr></tbody></table><p class="cap">編輯視窗「送到哪裡」的帳號後面也標同樣的紅字</p></div></div></div>
+<h2>4. 選好資料夾之後：還有以前的文件沒送到這裡就問</h2>
+<div class="row"><div><div class="modal"><div class="mb"><div class="art"></div><h3>補送以前的文件</h3><p>要把以前的 34 份正式文件也送到「Google 雲端硬碟 / 議跡文件」嗎？</p><ul><li>每一種文件只送最新的一版，照這個連結的子資料夾規則放</li></ul><p>在背景一份一份送。現在不送，之後也能從「⋯ › 補送以前的文件」送。</p></div><div class="mf"><button class="btn">取消</button><button class="btn btn-primary">補送</button></div></div><p class="cap">沒有要補的：不跳視窗</p></div></div>
+<h2>5. 「錄音放哪裡」：解除的也列出來，可以刪</h2>
+<div class="row"><div class="page"><div class="card"><table><thead><tr><th>位置</th><th>帳號</th><th>狀態</th><th>操作</th></tr></thead><tbody>
+<tr><td><b>Google 雲端硬碟</b></td><td>舊帳號</td><td><span class="tag off">已解除</span><div class="cap">還有 3 個錄音放在這裡，重新連結、搬走後才能刪除</div></td><td><button class="btn btn-sm">重新連結</button></td></tr>
+<tr><td><b>OneDrive</b></td><td>舊帳號</td><td><span class="tag off">已解除</span></td><td><button class="btn btn-sm">重新連結</button> <span class="icon hl">🗑</span></td></tr></tbody></table></div></div></div>
+<h2>6. App「組織管理 › 文件設定」</h2>
+<div class="row"><div class="phone"><div class="bar">雲端硬碟</div><div class="mcard"><b>Google 雲端硬碟（舊帳號）</b> <span class="tag off">已撤銷</span><div style="margin-top:8px"><span class="tb" style="color:#dc2626">刪除</span></div></div></div>
+<div class="phone"><div class="bar">輸出組合</div><div class="mcard"><b>專案會議</b><div style="color:#6b7280">會議記錄 DOCX</div><div>Google 雲端硬碟（舊帳號） <span class="tag red">已撤銷，請換一個</span></div></div></div></div>
+<div class="review"><b>自審</b><ul>
+<li>刪除只出現在已撤銷的那一列；還連著的要先撤銷，後端也擋</li>
+<li>撤銷時只問一個勾選，不讓人在視窗裡挑帳號：同一種雲端有好幾個時換到最近連的那個，名稱寫在勾選旁，要換別的再進輸出組合改</li>
+<li>已建立的會議是照組合複製的，換帳號、刪除時跟著改，不然發布會一直送失敗</li>
+<li>有錄音的連結不給刪除鈕，直接寫還有幾個，不用按了才被擋</li></ul></div>
+</div></body></html>

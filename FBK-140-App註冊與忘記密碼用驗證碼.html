@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>FBK-140 App 註冊與忘記密碼在 App 裡完成</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6472; --line:#dfe5ee; --tint:#eaf3fc; --bad:#c42b31; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p, p.why { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:16px; margin:24px 32px 4px; } p.why { font-size:13px; margin:0 32px 10px; }
+  .row { display:flex; gap:22px; margin:0 32px 18px; align-items:flex-start; flex-wrap:wrap; }
+  .lbl { font-size:13px; color:var(--soft); margin:0 0 6px; }
+  .panel { width:420px; background:#fff; border-radius:12px; padding:28px; }
+  h3 { margin:0 0 4px; font-size:22px; } .lead { margin:0 0 18px; color:var(--soft); font-size:14px; line-height:1.55; }
+  .f { margin-bottom:14px; } .f label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .in { height:48px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; padding:0 14px; display:flex; align-items:center; font-size:15px; color:#8a94a6; } .in.v { color:var(--ink); }
+  .hint { font-size:13px; color:var(--soft); margin-top:4px; }
+  .link { color:var(--brand); font-size:14px; font-weight:600; text-align:right; margin:-4px 0 14px; } .link.c { text-align:center; margin:14px 0 0; }
+  .btn { height:48px; border-radius:8px; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; }
+  .err { background:#fde7e6; color:var(--bad); border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+  .org { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:#fff; }
+  .org.last { border:2px solid var(--brand); padding:13px; }
+  .av { width:42px; height:42px; border-radius:10px; background:var(--tint); color:#005a9e; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .org b { display:block; font-size:15px; } .org small { color:var(--soft); font-size:13px; } .org .t { flex:1; min-width:0; }
+  .tag { background:var(--tint); color:#005a9e; border-radius:99px; padding:3px 10px; font-size:12px; white-space:nowrap; } .go { color:#94a3b8; font-size:20px; }
+  .phone { width:360px; height:700px; background:#fff; border:10px solid #1f2937; border-radius:38px; overflow:hidden; display:flex; flex-direction:column; }
+  .hero { height:150px; background:linear-gradient(180deg,#cfe3f7,#eef5fc); padding:18px; font-weight:700; color:#005a9e; }
+  .card { flex:1; margin-top:-24px; background:#fff; border-radius:24px 24px 0 0; padding:22px 20px; }
+  .phone .in, .phone .btn, .phone .org { border-radius:14px; }
+  .note { margin:0 32px 28px; font-size:14px; line-height:1.75; background:#fff; border-radius:10px; padding:14px 18px; max-width:1320px; }
+  .bar { display:flex; align-items:center; gap:12px; height:52px; padding:0 16px; font-weight:700; font-size:17px; border-bottom:1px solid var(--line); flex:none; }
+  .bd { padding:26px 20px; flex:1; } .ic { width:64px; height:64px; border-radius:50%; background:var(--tint); color:#005a9e; font-size:30px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; } .ic.ok { background:#e5f5ea; color:#1a7f37; }
+  .c { text-align:center; } .bd h3 { font-size:20px; text-align:center; } .bd .lead { text-align:center; } .lead b { color:var(--ink); }
+  .otp { display:flex; gap:8px; margin:6px 0 10px; } .otp i { flex:1; height:56px; border:1px solid #cbd5e1; border-radius:12px; font:700 24px/54px Arial; text-align:center; } .otp i.on { border:2px solid var(--brand); line-height:52px; } .otp.bad i { border-color:var(--bad); }
+  .em { color:var(--bad); font-size:14px; text-align:center; margin:0 0 12px; } .ghost { background:#fff; color:var(--brand); border:1px solid #cbd5e1; margin-top:10px; } .ghost.off, .btn.off { color:#8a94a6; } .btn.off { background:#e8ecf2; }
+  .resume { display:flex; gap:10px; align-items:center; background:var(--tint); border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:16px; } .resume span { flex:1; } .resume b { color:var(--brand); white-space:nowrap; }
+  .rule { font-size:13px; color:#1a7f37; margin:3px 0; }
+  .mail { width:480px; background:#fff; border-radius:12px; overflow:hidden; } .mail .h { background:var(--brand); color:#fff; padding:16px 24px; font-weight:700; } .mail .b { padding:24px; font-size:15px; line-height:1.7; }
+  .code { font:700 34px Consolas,monospace; letter-spacing:10px; text-align:center; background:#eff6fc; border-radius:10px; padding:16px 0 16px 10px; margin:14px 0; } .mail small { color:var(--soft); font-size:13px; display:block; margin-top:8px; }
+</style>
+<script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-140-App註冊與忘記密碼用驗證碼.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head>
+<body>
+<header class="top"><h1>FBK-140　App 註冊與忘記密碼，整段在 App 裡完成</h1>
+<p>從 App 送出的註冊、忘記密碼，信裡只有 6 位數驗證碼，沒有連結。在 App 輸入驗證碼就直接登入，不會跳去網頁。網頁送出的照舊寄連結。</p></header>
+
+<h2 class="sec">1. 註冊</h2>
+<p class="why">填表單（原本的頁，不改）→ 輸入驗證碼 → 直接進首頁。滿 6 碼自動送出，可以整組貼上，手機鍵盤上方會帶出信裡的碼。</p>
+<div class="row">
+<div><p class="lbl">① 送出表單之後</p><div class="phone"><div class="bar">‹ 免費註冊</div><div class="bd"><div class="ic">✉</div><h3>輸入驗證碼</h3><p class="lead">6 位數驗證碼寄到 <b>amy@example.com</b><br>15 分鐘內有效</p><div class="otp "><i class="">4</i><i class="">8</i><i class="">2</i><i class="on"></i><i class=""></i><i class=""></i></div><div class="btn off">確認</div><div class="btn ghost off">48 秒後可以重寄</div><div class="link c">改 Email</div><p class="hint c" style="margin-top:16px">在電腦收信也可以：看信上的碼，回手機輸入。找不到信就看看垃圾郵件匣。</p></div></div></div>
+<div><p class="lbl">② 碼打錯</p><div class="phone"><div class="bar">‹ 免費註冊</div><div class="bd"><div class="ic">✉</div><h3>輸入驗證碼</h3><p class="lead">6 位數驗證碼寄到 <b>amy@example.com</b><br>15 分鐘內有效</p><div class="otp bad"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="em">驗證碼不對，還可以試 4 次</p><div class="btn off">確認</div><div class="btn ghost off">48 秒後可以重寄</div><div class="link c">改 Email</div><p class="hint c" style="margin-top:16px">在電腦收信也可以：看信上的碼，回手機輸入。找不到信就看看垃圾郵件匣。</p></div></div></div>
+<div><p class="lbl">③ 錯 5 次或過期：只能重寄</p><div class="phone"><div class="bar">‹ 免費註冊</div><div class="bd"><div class="ic">✉</div><h3>輸入驗證碼</h3><p class="lead">6 位數驗證碼寄到 <b>amy@example.com</b><br>15 分鐘內有效</p><div class="otp bad"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="em">錯太多次了，請重寄一組新的驗證碼</p><div class="btn off">確認</div><div class="btn ghost">重寄驗證碼</div><div class="link c">改 Email</div><p class="hint c" style="margin-top:16px">在電腦收信也可以：看信上的碼，回手機輸入。找不到信就看看垃圾郵件匣。</p></div></div></div>
+</div>
+<div class="row">
+<div><p class="lbl">④ App 關掉再打開：登入頁上方提醒</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><div class="resume"><span>你有一筆註冊還沒完成<br><small>amy@example.com</small><br><b>繼續</b></span><span style="flex:none;color:#64748b">✕</span></div><h3>登入</h3><p class="lead">用 Email 和密碼登入</p><div class="f"><label>Email 或帳號</label><div class="in"></div></div><div class="f"><label>密碼</label><div class="in"></div></div><div class="link">忘記密碼？</div><div class="btn">登入</div></div></div></div>
+</div>
+
+<h2 class="sec">2. 忘記密碼</h2>
+<p class="why">打 Email → 輸入驗證碼 → 設新密碼 → 直接登入。同一個 Email 在好幾個組織有帳號時，先選要重設哪一個。沒有 Email、用公司帳號登入的說明照舊放在第一步下面。</p>
+<div class="row">
+<div><p class="lbl">⑤ 打 Email</p><div class="phone"><div class="bar">‹ 忘記密碼</div><div class="bd"><p class="lead" style="text-align:left">輸入登入用的 Email，我們寄一組驗證碼給你。</p><div class="f"><label>Email</label><div class="in v">amy@example.com</div></div><div class="btn">寄驗證碼</div><div class="org" style="margin-top:22px;display:block"><b>沒有 Email</b><small>請組織管理員幫你重設密碼。</small></div><div class="org" style="display:block"><b>公司帳號</b><small>用 Google、Microsoft 登入的，直接按登入頁的按鈕。</small></div></div></div></div>
+<div><p class="lbl">⑥ 輸入驗證碼</p><div class="phone"><div class="bar">‹ 忘記密碼</div><div class="bd"><div class="ic">✉</div><h3>輸入驗證碼</h3><p class="lead">如果這個 Email 有帳號，驗證碼已經寄到 <b>amy@example.com</b><br>15 分鐘內有效</p><div class="otp "><i class="">4</i><i class="">8</i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="btn off">確認</div><div class="btn ghost off">48 秒後可以重寄</div><div class="link c">改 Email</div><p class="hint c" style="margin-top:16px">在電腦收信也可以：看信上的碼，回手機輸入。找不到信就看看垃圾郵件匣。</p></div></div></div>
+<div><p class="lbl">⑦ 好幾個組織：選一個</p><div class="phone"><div class="bar">‹ 忘記密碼</div><div class="bd"><h3>要重設哪一個帳號？</h3><p class="lead">每個組織的密碼是分開的</p><div class="org"><div class="av">範</div><div class="t"><b>範例公司</b><small>amy</small></div><span class="go">›</span></div><div class="org"><div class="av">A</div><div class="t"><b>Amy 的工作區</b><small>admin</small></div><span class="go">›</span></div></div></div></div>
+<div><p class="lbl">⑧ 設新密碼</p><div class="phone"><div class="bar">‹ 忘記密碼</div><div class="bd"><h3>設定新密碼</h3><p class="lead">範例公司 · amy</p><div class="f"><label>新密碼</label><div class="in v">••••••••••</div></div><p class="rule">✓ 至少 8 個字　✓ 小寫英文</p><p class="rule">✓ 大寫英文　✓ 數字</p><div class="f" style="margin-top:14px"><label>再輸入一次</label><div class="in v">••••••••••</div></div><p class="hint" style="margin-bottom:14px">設好後其他裝置會登出。</p><div class="btn">設定並登入</div></div></div></div>
+</div>
+
+<h2 class="sec">3. 信（兩種都只有驗證碼，沒有連結、沒有按鈕）</h2>
+<p class="why">收件匣的預覽文字就看得到驗證碼，不用打開信。</p>
+<div class="row">
+<div><p class="lbl">⑨ 註冊</p><div class="mail"><div class="h">議跡 MeetTrace</div><div class="b">Amy 你好，<br>回到議跡 App，輸入這組驗證碼就完成註冊：<div class="code">482915</div>15 分鐘內有效，只能用一次。<small>不是你申請的，忽略這封信即可，不會建立任何帳號。不要把驗證碼告訴任何人。</small></div></div></div>
+<div><p class="lbl">⑩ 重設密碼</p><div class="mail"><div class="h">議跡 MeetTrace</div><div class="b">你好，<br>回到議跡 App，輸入這組驗證碼就能設定新密碼：<div class="code">730268</div>15 分鐘內有效，只能用一次。<small>不是你申請的，忽略這封信即可，你的密碼不會改變。不要把驗證碼告訴任何人。</small></div></div></div>
+</div>
+
+<div class="note"><b>自審</b><br>
+・規則：6 位數、15 分鐘有效、每組最多試 5 次、60 秒後才能重寄。註冊重寄最多 5 次；忘記密碼同一個 Email 一小時 5 次、一天 10 次。<br>
+・忘記密碼不說這個 Email 有沒有帳號：沒有帳號一樣進輸入驗證碼，碼一樣會「不對」、次數一樣遞減。<br>
+・手機上只記「哪一筆、寄到哪個 Email」，不存密碼；24 小時後或按 ✕ 就清掉。<br>
+・臨時試用的「註冊保留資料」也是從 App 送出，一起改成輸入驗證碼。<br>
+・按鈕、格子都在 44px 以上；字放大時格子跟著變高。8 種語言，英文、泰文較長時換行。</div>
+</body>
+</html>
