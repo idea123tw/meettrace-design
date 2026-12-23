@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>FBK-145 登入頁分成兩種方式</title>
+<style>
+  :root { --brand:#0078D4; --ink:#14213d; --soft:#5b6472; --line:#dfe5ee; --tint:#eaf3fc; --bad:#c42b31; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); background:#dfe4ea; }
+  header.top { padding:24px 32px 6px; } header.top h1 { margin:0 0 6px; font-size:22px; }
+  header.top p, p.why { margin:0; color:var(--soft); font-size:14px; line-height:1.6; max-width:1320px; }
+  h2.sec { font-size:16px; margin:24px 32px 4px; } p.why { font-size:13px; margin:0 32px 10px; }
+  .row { display:flex; gap:22px; margin:0 32px 18px; align-items:flex-start; flex-wrap:wrap; }
+  .lbl { font-size:13px; color:var(--soft); margin:0 0 6px; }
+  .panel { width:420px; background:#fff; border-radius:12px; padding:28px; }
+  h3 { margin:0 0 4px; font-size:22px; } .lead { margin:0 0 18px; color:var(--soft); font-size:14px; line-height:1.55; }
+  .f { margin-bottom:14px; } .f label { display:block; font-size:14px; font-weight:600; margin-bottom:6px; }
+  .in { height:48px; border:1px solid #cbd5e1; border-radius:8px; background:#fff; padding:0 14px; display:flex; align-items:center; font-size:15px; color:#8a94a6; } .in.v { color:var(--ink); }
+  .hint { font-size:13px; color:var(--soft); margin-top:4px; }
+  .link { color:var(--brand); font-size:14px; font-weight:600; text-align:right; margin:-4px 0 14px; } .link.c { text-align:center; margin:14px 0 0; }
+  .btn { height:48px; border-radius:8px; background:var(--brand); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; }
+  .err { background:#fde7e6; color:var(--bad); border-radius:8px; padding:12px 14px; font-size:14px; margin-bottom:14px; }
+  .org { display:flex; align-items:center; gap:12px; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; background:#fff; }
+  .org.last { border:2px solid var(--brand); padding:13px; }
+  .av { width:42px; height:42px; border-radius:10px; background:var(--tint); color:#005a9e; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none; }
+  .org b { display:block; font-size:15px; } .org small { color:var(--soft); font-size:13px; } .org .t { flex:1; min-width:0; }
+  .tag { background:var(--tint); color:#005a9e; border-radius:99px; padding:3px 10px; font-size:12px; white-space:nowrap; } .go { color:#94a3b8; font-size:20px; }
+  .phone { width:360px; height:700px; background:#fff; border:10px solid #1f2937; border-radius:38px; overflow:hidden; display:flex; flex-direction:column; }
+  .hero { height:150px; background:linear-gradient(180deg,#cfe3f7,#eef5fc); padding:18px; font-weight:700; color:#005a9e; }
+  .card { flex:1; margin-top:-24px; background:#fff; border-radius:24px 24px 0 0; padding:22px 20px; }
+  .phone .in, .phone .btn, .phone .org { border-radius:14px; }
+  .note { margin:0 32px 28px; font-size:14px; line-height:1.75; background:#fff; border-radius:10px; padding:14px 18px; max-width:1320px; }
+  .bar { display:flex; align-items:center; gap:12px; height:52px; padding:0 16px; font-weight:700; font-size:17px; border-bottom:1px solid var(--line); flex:none; }
+  .bd { padding:26px 20px; flex:1; } .ic { width:64px; height:64px; border-radius:50%; background:var(--tint); color:#005a9e; font-size:30px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; } .ic.ok { background:#e5f5ea; color:#1a7f37; }
+  .c { text-align:center; } .bd h3 { font-size:20px; text-align:center; } .bd .lead { text-align:center; } .lead b { color:var(--ink); }
+  .otp { display:flex; gap:8px; margin:6px 0 10px; } .otp i { flex:1; height:56px; border:1px solid #cbd5e1; border-radius:12px; font:700 24px/54px Arial; text-align:center; } .otp i.on { border:2px solid var(--brand); line-height:52px; } .otp.bad i { border-color:var(--bad); }
+  .em { color:var(--bad); font-size:14px; text-align:center; margin:0 0 12px; } .ghost { background:#fff; color:var(--brand); border:1px solid #cbd5e1; margin-top:10px; } .ghost.off, .btn.off { color:#8a94a6; } .btn.off { background:#e8ecf2; }
+  .resume { display:flex; gap:10px; align-items:center; background:var(--tint); border-radius:14px; padding:12px 14px; font-size:14px; line-height:1.5; margin-bottom:16px; } .resume span { flex:1; } .resume b { color:var(--brand); white-space:nowrap; }
+  .rule { font-size:13px; color:#1a7f37; margin:3px 0; }
+  .mail { width:480px; background:#fff; border-radius:12px; overflow:hidden; } .mail .h { background:var(--brand); color:#fff; padding:16px 24px; font-weight:700; } .mail .b { padding:24px; font-size:15px; line-height:1.7; }
+  .code { font:700 34px Consolas,monospace; letter-spacing:10px; text-align:center; background:#eff6fc; border-radius:10px; padding:16px 0 16px 10px; margin:14px 0; } .mail small { color:var(--soft); font-size:13px; display:block; margin-top:8px; }
+  .two { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 16px; margin:-4px 0 16px; font-size:14px; font-weight:600; color:var(--brand); }
+  .in.bad { border-color:var(--bad); } .fe { color:var(--bad); font-size:13px; margin-top:4px; }
+  .or { display:flex; align-items:center; gap:12px; color:var(--soft); font-size:13px; margin:18px 0 14px; } .or:before,.or:after { content:""; flex:1; height:1px; background:var(--line); }
+  .soc { display:flex; gap:10px; } .soc span { flex:1; height:44px; border:1px solid #cbd5e1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; background:#fff; }
+  .phone { height:640px; } .phone .soc span { border-radius:14px; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-145-登入頁兩種方式.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<header class="top"><h1>FBK-145　登入頁分成兩種方式</h1>
+<p>預設只問 Email 和密碼。沒有 Email 的人按「改用組織帳號登入」，換成組織代碼、帳號、密碼三欄。欄位不再自己跳出來。</p></header>
+<h2 class="sec">1. 管理後台</h2><div class="row"><div><p class="lbl">① 預設：Email＋密碼</p><div class="panel"><h3>登入管理後台</h3><p class="lead">用 Email 和密碼登入</p><div class="f"><label>Email</label><div class="in">name@example.com</div></div><div class="f"><label>密碼</label><div class="in"></div></div><div class="two"><span>改用組織帳號登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div><div><p class="lbl">② 打的不是 Email：不送出，欄位下提示</p><div class="panel"><h3>登入管理後台</h3><p class="lead">用 Email 和密碼登入</p><div class="f"><label>Email</label><div class="in v bad">amy</div><div class="fe">請輸入 Email，或改用組織帳號登入</div></div><div class="f"><label>密碼</label><div class="in v">••••••••</div></div><div class="two"><span>改用組織帳號登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div><div><p class="lbl">③ 按了「改用組織帳號登入」</p><div class="panel"><h3>登入管理後台</h3><p class="lead">用組織代碼、帳號和密碼登入</p><div class="f"><label>組織代碼</label><div class="in v">acme</div></div><div class="f"><label>帳號</label><div class="in">例如 amy</div></div><div class="f"><label>密碼</label><div class="in"></div></div><div class="two"><span>用 Email 登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div></div>
+<h2 class="sec">2. App</h2><div class="row"><div><p class="lbl">① 預設：Email＋密碼</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><h3>登入議跡</h3><p class="lead">用 Email 和密碼登入</p><div class="f"><label>Email</label><div class="in">name@example.com</div></div><div class="f"><label>密碼</label><div class="in"></div></div><div class="two"><span>改用組織帳號登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div></div><div><p class="lbl">② 打的不是 Email：不送出，欄位下提示</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><h3>登入議跡</h3><p class="lead">用 Email 和密碼登入</p><div class="f"><label>Email</label><div class="in v bad">amy</div><div class="fe">請輸入 Email，或改用組織帳號登入</div></div><div class="f"><label>密碼</label><div class="in v">••••••••</div></div><div class="two"><span>改用組織帳號登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div></div><div><p class="lbl">③ 按了「改用組織帳號登入」</p><div class="phone"><div class="hero">議跡 MeetTrace</div><div class="card"><h3>登入議跡</h3><p class="lead">用組織代碼、帳號和密碼登入</p><div class="f"><label>組織代碼</label><div class="in v">acme</div></div><div class="f"><label>帳號</label><div class="in">例如 amy</div></div><div class="f"><label>密碼</label><div class="in"></div></div><div class="two"><span>用 Email 登入</span><span>忘記密碼？</span></div><div class="btn">登入</div><div class="or">或用其他帳號登入</div><div class="soc"><span>Google</span><span>Microsoft</span><span>LINE</span></div></div></div></div></div>
+<div class="note"><b>行為</b><br>・切換時密碼留著、錯誤提示清掉；登入成功後記住這個瀏覽器、這支手機用的方式，下次直接是那一種。<br>・組織代碼先帶上次登入的那一個。<br>・同一個 Email 在好幾個組織：照舊先選組織。<br>・從組織自己的網址進來：不分兩種，一欄「Email 或帳號」，也不用填組織代碼。<br>・社群登入、忘記密碼只在組織帳號那一種才帶組織代碼。</div>
+</body></html>
