@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>設計稿｜FBK-181、FBK-182 服務商別名、讓不讓組織自己加帳號</title><style>
+  :root { --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --primary: #0078d4; --ok: #15803d; --ok-soft: #dcfce7; --warn: #92400e; --warn-soft: #fef3c7; --info-soft: #e6f1fb; --danger: #c42b31; --danger-soft: #fde8e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; color: var(--ink); background: #e9edf3; }
+  header.doc { padding: 28px 40px 8px; } header.doc h1 { margin: 0 0 6px; font-size: 24px; }
+  header.doc p, header.doc li { color: var(--muted); max-width: 1100px; line-height: 1.6; }
+  section.board { padding: 16px 40px 32px; } section.board > h2 { font-size: 18px; margin: 18px 0 4px; }
+  section.board > .why { color: var(--muted); margin: 0 0 16px; max-width: 1100px; line-height: 1.6; font-size: 14px; }
+  .page { width: 1180px; background: #f5f7fa; border-radius: 12px; padding: 16px; font-size: 14px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; } .tab { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; }
+  .tab.on { background: var(--info-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 10px; line-height: 1.6; }
+  table { width: 100%; border-collapse: collapse; } th { text-align: left; font-size: 12.5px; color: var(--muted); padding: 8px 10px; background: #fafbfc; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 10px; border-bottom: 1px solid var(--line); height: 44px; vertical-align: middle; }
+  .btn { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 6px; font-size: 14px; border: 1px solid #d1d5db; background: #fff; }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); } .btn.sm { height: 28px; font-size: 13px; padding: 0 10px; }
+  .in { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; background: #fff; color: #9ca3af; font-size: 13px; }
+  .in.v { color: var(--ink); } .sel { height: 34px; border: 1px solid #d1d5db; border-radius: 6px; padding: 0 10px; display: inline-flex; align-items: center; gap: 8px; background: #fff; font-size: 14px; }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; } .ok { background: var(--ok-soft); color: var(--ok); } .grey { background: #eef2f7; color: #475569; } .amber { background: var(--warn-soft); color: var(--warn); } .info { background: var(--info-soft); color: var(--primary); } .red { background: var(--danger-soft); color: var(--danger); }
+  .code { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); }
+  .modal { width: 640px; background: #fff; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; display: inline-block; vertical-align: top; margin-right: 16px; }
+  .modal .mh { background: var(--info-soft); padding: 16px 20px; font-weight: 600; display: flex; justify-content: space-between; }
+  .modal .mb { padding: 16px 20px; } .modal .mf { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
+  .f { margin-bottom: 12px; } .f label { display: block; font-size: 13px; margin-bottom: 6px; font-weight: 600; } .fh { color: var(--muted); font-size: 12.5px; margin-top: 4px; line-height: 1.5; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } h4 { margin: 14px 0 8px; font-size: 14px; }
+  .new { outline: 2px dashed #f59e0b; outline-offset: 3px; border-radius: 6px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .notes { background: #f5f7fa; border-radius: 8px; padding: 14px; font-size: 13px; color: var(--muted); line-height: 1.8; }
+  .foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; } .foot .grow { flex: 1; font-size: 13px; color: var(--muted); }
+  .radio { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; } .radio.on { border-color: var(--primary); background: #f5faff; }
+  .choice { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; } .choice.on { border-color: var(--primary); background: #f5faff; } .choice b { display: block; margin-bottom: 4px; } .choice p { margin: 0; font-size: 13px; line-height: 1.6; }
+  .phone { width: 360px; background: #f5f7fa; border: 10px solid #111827; border-radius: 36px; padding: 14px 12px; display: inline-block; vertical-align: top; margin-right: 24px; font-size: 13px; }
+  .phone .pt { font-weight: 700; font-size: 16px; margin: 4px 0 10px; } .phone .card { padding: 12px; } .phone .btn { width: 100%; justify-content: center; margin-bottom: 6px; }
+  .note { border-left: 3px solid var(--primary); background: #fff; padding: 10px 14px; margin: 12px 0 0; font-size: 13px; color: #374151; width: 1180px; line-height: 1.6; }
+  .legend { display: inline-block; outline: 2px dashed #f59e0b; padding: 0 6px; border-radius: 4px; }
+</style><script>addEventListener('DOMContentLoaded',function(){if(window.top!==window||location.hash==='#thumb'){return;}var a=document.createElement('a');a.href='book/FBK-181-服務商別名.html';a.textContent='‹ 回設計稿教科書';a.style.cssText='position:fixed;left:12px;top:12px;z-index:2147483647;padding:6px 14px;border-radius:999px;background:#0078D4;color:#fff;font:700 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgb(20 33 61/.25)';document.body.appendChild(a);});</script></head><body>
+<header class="doc"><h1>FBK-181、FBK-182 服務商別名、讓不讓組織自己加帳號</h1>
+<p>平台方可以替每個用途的每家服務商取一個別名（不分語系），組織畫面一律看別名；取了別名就不顯示模型、條款連結改成平台另外填的。平台方也可以決定每家讓不讓組織加自己的帳號、金鑰。<span class="legend">虛線框</span>是這次新增或改的地方。</p></header>
+
+<section class="board"><h2>1. 平台：編輯服務商（FBK-181 別名、給組織看的條款連結；FBK-182 勾勾）</h2>
+<p class="why">別名放在服務商下拉旁邊（同一列），一眼看得出「這家在組織那邊叫什麼」。條款區多一欄「給組織看的條款連結」，原本的條款網址說明改成「平台自己記錄」。「讓組織加自己的帳號／金鑰」放在開放區；Claude Code CLI 本來就只能用平台的，不出現這個勾勾。</p>
+<div class="modal"><div class="mh">編輯「Google NotebookLM」 <span>✕</span></div><div class="mb">
+<div class="row2"><div class="f"><label>服務商 *</label><span class="sel">Google NotebookLM ⌄</span></div>
+<div class="f new"><label>組織看到的名稱</label><div class="in v">議跡語音 AI</div><div class="fh">留空＝用服務商的名稱。取了名稱，組織畫面不顯示模型，一律用預設模型</div></div></div>
+<h4>模型</h4><div class="row2"><div class="f"><label>組織能選的模型</label><div class="in">notebooklm</div></div><div class="f"><label>預設模型</label><div class="in">notebooklm</div></div></div>
+<h4>帳號</h4><p class="fh">這家沒有金鑰，用帳號登入。存好之後在清單按「新增帳號」，可以放好幾個，額度用完會自動換下一個。</p>
+<h4>資料使用條款（規格 §14.4）</h4><div class="row2"><div class="f"><label>條款網址 *</label><div class="in v">https://support.google.com/notebooklm/answer/16164461</div><div class="fh new">平台自己記錄：服務商說明「不以客戶資料訓練模型」的官方頁面，組織看不到</div></div><div class="f"><label>確認日期 *</label><div class="in v">2026/12/17</div></div></div>
+<div class="f new"><label>給組織看的條款連結</label><div class="in v">https://meettrace.idea123.com.tw/privacy</div><div class="fh">組織的設定畫面放這個連結（https）；留空就不放連結</div></div>
+<h4>開放</h4><div class="row2"><label>☑ 開放給組織選</label><label>☑ 設為這個用途的預設</label></div>
+<div class="new" style="margin-top:8px"><label>☐ 讓組織加自己的帳號</label><div class="fh">不勾＝組織只能用平台的帳號、照扣點；組織已經加的留著但不用</div></div>
+</div><div class="mf"><span class="btn">取消</span><span class="btn primary">儲存</span></div></div>
+<div class="modal" style="width:480px"><div class="mh">編輯「Anthropic Claude」（用 API Key 的） <span>✕</span></div><div class="mb">
+<p class="hint">同樣的欄位；勾勾的字換成「讓組織填自己的金鑰」。</p>
+<div class="new"><label>☑ 讓組織填自己的金鑰</label><div class="fh">不勾＝組織只能用平台的金鑰、照扣點</div></div></div></div>
+</section>
+
+<section class="board"><h2>2. 平台：清單</h2>
+<p class="why">服務商欄先寫別名，後面小字標原本的服務商（平台自己認得出是哪一家）。不讓組織自己加的標「只用平台的」；不讓自己加、平台又沒有能用的帳號或金鑰時標紅字「組織選了也不能用」（照樣存得進去）。</p>
+<div class="page"><div class="card" style="padding:0"><table><tr><th>#</th><th>服務商</th><th>模型</th><th>金鑰／帳號</th><th>狀態</th><th>目前狀態</th><th>資料使用條款</th></tr>
+<tr><td>1</td><td class="new"><b>議跡語音 AI</b> <span class="code">Google NotebookLM</span></td><td>notebooklm</td><td><span class="tag ok">3 個帳號・3 個能用</span> <span class="btn sm">＋ 新增帳號</span> <span class="tag grey new">只用平台的</span></td><td><span class="tag ok">開放</span> <span class="tag info">預設</span></td><td><span class="tag ok">正常</span></td><td>條款 12/17</td></tr>
+<tr><td>2</td><td>OpenAI</td><td>不限制</td><td>沒有（組織要填自己的）</td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>條款 12/11</td></tr>
+<tr><td>3</td><td class="new"><b>議跡 AI 進階</b> <span class="code">Gemini（帳號登入）</span></td><td>不限制</td><td><span class="tag red">還沒有帳號</span> <span class="btn sm">＋ 新增帳號</span> <span class="tag red new">組織選了也不能用</span></td><td><span class="tag ok">開放</span></td><td><span class="tag ok">正常</span></td><td>條款 12/20</td></tr>
+</table></div></div></section>
+
+<section class="board"><h2>3. 組織：AI 服務設定（網頁後台）</h2>
+<p class="why">下拉、目前使用、連線成功都寫別名；取了別名不顯示模型欄。條款連結是平台另外填的那個，沒填就不放。左邊是「不讓組織自己加」（沒有新增帳號、沒有金鑰欄），右邊是「讓組織自己加」。</p>
+<div class="page"><div class="tabs"><span class="tab">文字</span><span class="tab on">語音辨識</span><span class="tab">圖片文字辨識</span><span class="tab">工作室</span></div>
+<div class="cols">
+<div class="card"><h3>語音辨識 <span class="tag ok">可以用</span></h3><p class="hint">把會議錄音轉成逐字稿。</p>
+<div class="f new"><label>服務商</label><span class="sel">議跡語音 AI ⌄</span></div>
+<div class="notes">ⓘ 平台方已設定可選的服務商；用平台的帳號，依用量扣 AI 點數。<br>⚠ 這是外部服務：開了「不得送外部 AI」的會議不會送到這裡。<br>📄 <span style="color:var(--primary)" class="new">資料使用條款</span></div>
+<div class="foot"><span class="grow new">目前使用 議跡語音 AI</span><span class="btn">⚡ 測試連線</span><span class="btn primary">儲存</span></div>
+<div class="tag ok new" style="display:block;padding:8px 12px;margin-top:10px">✓ 連線成功：議跡語音 AI，2.2 秒</div></div>
+<div class="card"><h3>語音辨識 <span class="tag ok">可以用</span></h3><p class="hint">讓組織自己加帳號時（FBK-182 勾了）。</p>
+<div class="f"><label>服務商</label><span class="sel">議跡語音 AI ⌄</span></div>
+<div class="f"><label>組織自己的帳號</label><div class="hint">加入組織自己的，就改用自己的、不扣點；可以放好幾個，用完自動換下一個。</div><span class="btn sm">＋ 新增帳號</span></div>
+<div class="modal" style="width:100%;margin-top:6px"><div class="mh new">新增「議跡語音 AI」的帳號 <span>✕</span></div><div class="mb"><p class="hint" style="margin:0">登入步驟照舊（要到 notebooklm.google.com 登入），只有自己準備帳號的組織會看到。</p></div></div></div>
+</div></div>
+<p class="note">文字用途取了別名時同樣不出模型欄；沒取別名的服務商照現在的畫面（模型下拉、扣點倍數、條款連結）。不讓組織填金鑰的 API Key 服務商：金鑰欄整個不出現，提示改成「用平台的金鑰，依用量扣 AI 點數」。</p></section>
+
+<section class="board"><h2>4. 組織：工作室頁籤「用誰的帳號」</h2>
+<p class="why">組織沒有自己的帳號（或平台不讓自己加）：整區不顯示。有自己的帳號才出現，標題與說明的名稱用語音辨識那家的別名。</p>
+<div class="page"><div class="cols">
+<div class="card"><h3>工作室 <span class="tag ok">開啟中</span></h3><p class="hint">開哪幾種、允許分享給外部…（照舊）</p><p class="hint new" style="border:1px dashed #cbd5e1;padding:10px;border-radius:8px">（沒有自己的帳號：這裡沒有「用誰的帳號」）</p></div>
+<div class="card"><h3>工作室 <span class="tag ok">開啟中</span></h3><p class="hint">開哪幾種、允許分享給外部…（照舊）</p>
+<b class="new">用誰的「議跡語音 AI」帳號</b>
+<div class="radio on"><b>有組織自己的帳號就用自己的（不扣點）</b><div class="hint" style="margin:4px 0 0">組織自己的「議跡語音 AI」帳號：已經有 2 個（在「語音辨識」頁籤管理）。語音辨識與工作室共用額度。</div></div>
+<div class="radio"><b>一律用平台的帳號（扣點）</b><div class="hint" style="margin:4px 0 0">自己的帳號留給語音辨識，工作室做再多也不會讓逐字稿排隊。</div></div></div>
+</div></div></section>
+
+<section class="board"><h2>5. 會議頁工作室：額度用完的視窗</h2>
+<p class="why">拿掉「急著要：自己到 NotebookLM 做」整段（下載來源文字、複製提示詞、開啟 NotebookLM），只留等額度恢復；底部取消排隊、繼續等。</p>
+<div class="modal"><div class="mh">AI 的額度用完了 <span>✕</span></div><div class="mb"><p style="margin:0 0 12px">這份簡報已經排隊，不用再按一次。</p>
+<div class="choice on"><b>等額度恢復</b><p>預計 12/25 18:30 自動開始，做好會通知你。到時候額度還是不夠，會再往後排。做好才扣點。</p></div>
+<p class="hint new" style="border:1px dashed #cbd5e1;padding:10px;border-radius:8px">（原本的「急著要：自己到 NotebookLM 做」整段拿掉）</p></div><div class="mf"><span class="btn">取消排隊</span><span class="btn primary">繼續等</span></div></div></section>
+
+<section class="board"><h2>6. 組織：AI 用量頁</h2>
+<p class="why">「依模型」分佈：取了別名的那家只寫別名，不寫模型、不寫服務商代碼（後端回用量時就換好）。</p>
+<div class="page"><div class="card"><h3>近 30 天 依模型</h3><table><tr><th>服務商</th><th>次數</th><th>點數</th></tr>
+<tr><td class="new"><b>議跡語音 AI</b></td><td>42</td><td>336</td></tr>
+<tr><td><b>anthropic</b> <span class="code">claude-sonnet-5-5 · 文字</span></td><td>120</td><td>240</td></tr></table></div></div></section>
+
+<section class="board"><h2>7. App：組織的 AI 設定、工作室、額度用完</h2>
+<p class="why">跟網頁同一套規則：下拉寫別名、取了別名沒有模型欄；不讓自己加就沒有「新增帳號」；工作室沒有自己的帳號就不出「用誰的帳號」；額度用完的底部面板只留繼續等、取消排隊。</p>
+<div class="phone"><div class="pt">AI 設定・語音辨識</div><div class="card"><div class="f new"><label>服務商</label><span class="sel" style="width:100%">議跡語音 AI ⌄</span></div><div class="hint new">目前使用 議跡語音 AI</div><div class="hint new">📄 資料使用條款</div><span class="btn">⚡ 測試連線</span><span class="btn primary">儲存</span></div></div>
+<div class="phone"><div class="pt">AI 設定・工作室</div><div class="card"><b>開哪幾種</b><div class="hint">（照舊）</div><b class="new">用誰的「議跡語音 AI」帳號</b><div class="radio on">有組織自己的帳號就用自己的（不扣點）</div><div class="radio">一律用平台的帳號（扣點）</div><div class="hint new">沒有自己的帳號時，這一區不出現</div></div></div>
+<div class="phone"><div class="pt">AI 的額度用完了</div><div class="card"><p style="margin:0 0 10px">這份簡報已經排隊，不用再按一次。</p><div class="choice on"><b>等額度恢復</b><p>預計 12/25 18:30 自動開始，做好會通知你。</p></div><span class="btn primary">繼續等</span><span class="btn">取消排隊</span></div></div>
+</section>
+</body></html>
